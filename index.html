@@ -1,248 +1,2472 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 学习助手 · 快乐闯关版</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-    <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#7c3aed">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js" defer onerror="window.__sdkLoadFailed=true;"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer onerror="window.__mermaidFailed=true;"></script>
-</head>
-    <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js" defer onerror="window.__sdkLoadFailed=true;"></script>
-</head>
-<body>
-<div class="decor d1">☁️</div>
-<div class="decor d2">⭐</div>
-<div class="decor d3">🌈</div>
-<div class="decor d4">🚀</div>
-<div class="decor d5">🧩</div>
+<html data-page-node-id="s5WGyrPys5YgD81zyqsOd0" lang="zh-CN">
+<head data-page-node-id="lSvrMKrALcREfYl9Aup7Fg">
+<script data-page-node-id="DRNhf2uUsSyDqJ7ryXTltC" src="/page/page_comm/inject.js"></script>
+    <meta data-page-node-id="XH2wYxeZ9tI2JoBkO49o23" charset="UTF-8">
+    <meta data-page-node-id="NQU7jRWvJcJmNFozytwQFt" content="width=device-width, initial-scale=1.0" name="viewport">
+    <title data-page-node-id="ooo28GA12jeWkijennA4qT" data-pnid-children="BOzyMa5qg5P04slWbU3xzb">🚀 学习助手 · 快乐闯关版</title>
+    <style data-page-node-id="9HIAhCMXW09iHl827Gcpal" data-pnid-children="DV05jZmNEXNPt1go0vTEZ1">
+        :root {
+            --purple: #7c3aed;
+            --pink: #ec4899;
+            --orange: #f59e0b;
+            --cyan: #06b6d4;
+            --green: #10b981;
+            --ink: #2d3748;
+            --muted: #718096;
+            --line: #e9e2f5;
+        }
 
-<div class="app">
-    <!-- 顶部 HUD -->
-    <div class="hud">
-        <div class="hud-left">
-            <div class="hud-logo">🚀</div>
-            <div>
-                <h1>学习助手</h1>
-                <div class="subtitle">拍照提问 · 知识闯关 · 快乐学习</div>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #e0c3fc 100%);
+            background-attachment: fixed;
+            color: var(--ink);
+            line-height: 1.55;
+            padding: 18px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* 背景漂浮装饰 */
+        .decor {
+            position: fixed;
+            font-size: 2.2rem;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: floaty 6s ease-in-out infinite;
+        }
+        .decor.d1 { top: 8%; left: 4%; animation-delay: 0s; }
+        .decor.d2 { top: 20%; right: 5%; animation-delay: 1.2s; }
+        .decor.d3 { bottom: 12%; left: 7%; animation-delay: 2.4s; }
+        .decor.d4 { bottom: 25%; right: 8%; animation-delay: 0.6s; }
+        .decor.d5 { top: 50%; left: 2%; animation-delay: 3.1s; }
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            border-radius: 36px;
+            box-shadow: 0 24px 60px rgba(90, 40, 140, 0.18);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+
+        /* ---------- 顶部 HUD ---------- */
+        .hud {
+            background: linear-gradient(120deg, #7c3aed 0%, #a855f7 45%, #ec4899 100%);
+            color: white;
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+        .hud::after {
+            content: '';
+            position: absolute;
+            right: -40px; top: -60px;
+            width: 220px; height: 220px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+        }
+        .hud-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+        .hud-logo { font-size: 2.6rem; animation: bob 2.5s ease-in-out infinite; }
+        @keyframes bob { 0%,100%{transform:translateY(0) rotate(-6deg);} 50%{transform:translateY(-8px) rotate(8deg);} }
+        .hud h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px; }
+        .hud .subtitle { font-size: 0.82rem; opacity: 0.9; font-weight: 400; }
+        .grade-badge {
+            background: rgba(255,255,255,0.22);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            padding: 4px 13px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: 0.15s;
+        }
+        .grade-badge:hover { background: rgba(255,255,255,0.38); transform: translateY(-1px); }
+        .grade-badge:active { transform: scale(0.96); }
+        select.grade-badge { font-family: inherit; color: #fff; appearance: none; -webkit-appearance: none; padding-right: 13px; }
+        select.grade-badge option { color: #2d3748; background: #fff; }
+        .lang-badge { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.42); }
+        .lang-badge:hover { background: rgba(255,255,255,0.34); }
+        select.lang-badge { color: #fff; }
+
+        .hud-right { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; flex-wrap: wrap; }
+        .level-box {
+            background: rgba(255,255,255,0.16);
+            border: 1.5px solid rgba(255,255,255,0.35);
+            border-radius: 20px;
+            padding: 8px 16px;
+            min-width: 230px;
+            backdrop-filter: blur(4px);
+        }
+        .level-head { font-size: 0.9rem; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; }
+        .level-head .lv-title { color: #fff3b0; }
+        .xp-bar {
+            height: 10px;
+            background: rgba(0,0,0,0.18);
+            border-radius: 20px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .xp-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #fde047, #fb923c);
+            border-radius: 20px;
+            transition: width 0.7s cubic-bezier(.2,.9,.3,1);
+            box-shadow: 0 0 10px rgba(253,224,71,0.6);
+        }
+        .xp-text { font-size: 0.72rem; opacity: 0.9; text-align: right; margin-top: 2px; }
+        .streak-box {
+            background: #fff7ed;
+            color: #c2410c;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        /* ---------- 成就徽章 ---------- */
+        .badges-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 30px;
+            background: #fffdf7;
+            border-bottom: 2px dashed #f3e8c8;
+            flex-wrap: wrap;
+        }
+        .badges-label { font-weight: 800; font-size: 0.88rem; color: #b45309; white-space: nowrap; }
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 2px solid #fde68a;
+            border-radius: 30px;
+            padding: 5px 12px 5px 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #92400e;
+            box-shadow: 0 3px 8px rgba(245,158,11,0.12);
+        }
+        .badge-item.locked { filter: grayscale(1); opacity: 0.42; border-color: #e5e7eb; color: #9ca3af; }
+        .badge-item .ico { font-size: 1.1rem; }
+        .badge-item.pop { animation: badgePop 0.6s ease; }
+        @keyframes badgePop { 0%{transform:scale(0.4);} 60%{transform:scale(1.25);} 100%{transform:scale(1);} }
+
+        /* ---------- 主体 ---------- */
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding: 26px 28px;
+            background: linear-gradient(180deg, #fbfaff 0%, #f3f9ff 100%);
+            flex: 1;
+        }
+        .column { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 22px 24px;
+            box-shadow: 0 8px 22px rgba(90, 60, 150, 0.07), 0 2px 6px rgba(0,0,0,0.03);
+            border: 2px solid var(--line);
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.45s backwards;
+        }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.12s; }
+        .card:nth-child(3) { animation-delay: 0.19s; }
+        @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; }
+        .card-blue::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+        .card-purple::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+        .card-green::before { background: linear-gradient(90deg, #34d399, #10b981); }
+        .card-orange::before { background: linear-gradient(90deg, #fbbf24, #fb923c); }
+
+        .card-title {
+            font-size: 1.16rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4c1d95;
+            flex-wrap: wrap;
+        }
+        .card-title i { font-style: normal; font-size: 1.5rem; }
+        .step-badge {
+            font-size: 0.68rem;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            margin-left: auto;
+        }
+
+        /* ---------- 拍照 ---------- */
+        .photo-area { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+        .photo-btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .photo-upload-label {
+            flex: 1 1 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+            border: 3px dashed #93c5fd;
+            border-radius: 22px;
+            padding: 20px 16px;
+            cursor: pointer;
+            color: #1d4ed8;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: 0.18s;
+        }
+        .photo-upload-label.album {
+            background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+            border-color: #d8b4fe;
+            color: #7e22ce;
+        }
+        .photo-upload-label:hover { background: #dbeafe; border-color: #4f46e5; transform: translateY(-2px); }
+        .photo-upload-label.album:hover { background: #f3e8ff; border-color: #9333ea; }
+        .photo-upload-label:active { transform: scale(0.98); }
+        .photo-upload-label span.ico { font-size: 1.9rem; line-height: 1; }
+        .photo-upload-label .txt { display: flex; flex-direction: column; line-height: 1.25; }
+        .photo-upload-label .txt small { font-size: 0.72rem; font-weight: 600; opacity: 0.8; }
+        #photoInput, #albumInput { display: none; }
+        .photo-compressing { font-size: 0.76rem; color: #7c3aed; font-weight: 700; }
+        .photo-hint, .hint { font-size: 0.8rem; color: #7c8aa0; }
+        .photo-preview { display: flex; flex-wrap: wrap; gap: 10px; }
+        .preview-item {
+            position: relative;
+            width: 92px; height: 92px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #c7d2fe;
+            background: #f8fafc;
+            flex-shrink: 0;
+        }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+        .preview-item .remove-photo, .preview-item .copy-photo {
+            position: absolute;
+            width: 24px; height: 24px;
+            border: none;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 0.72rem;
+            padding: 0;
+            color: white;
+            line-height: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .preview-item .remove-photo { top: 3px; right: 3px; background: rgba(220,38,38,0.85); }
+        .preview-item .remove-photo:hover { background: #b91c1c; }
+        .preview-item .copy-photo { bottom: 3px; right: 3px; background: rgba(124,58,237,0.9); }
+        .preview-item .copy-photo:hover { background: #6d28d9; transform: scale(1.1); }
+
+        /* ---------- 提问 ---------- */
+        .question-input-area { display: flex; flex-direction: column; gap: 12px; }
+        .question-input-area label { font-weight: 700; font-size: 0.9rem; color: #5b21b6; }
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd6fe;
+            border-radius: 18px;
+            font-size: 0.96rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 84px;
+            background: #fff;
+            transition: 0.15s;
+        }
+        textarea:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139,92,246,0.12); }
+
+        .prompt-suggestions {
+            background: #faf5ff;
+            border-radius: 18px;
+            padding: 14px 16px;
+            border: 2px solid #ede9fe;
+        }
+        .prompt-suggestions h4 { font-size: 0.86rem; color: #6d28d9; margin-bottom: 10px; font-weight: 800; }
+        .suggestion-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            background: white;
+            border: 2px solid #ddd6fe;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 0.81rem;
+            color: #6d28d9;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: inherit;
+            transition: 0.15s;
+        }
+        .chip:hover { background: #ede9fe; border-color: #8b5cf6; transform: translateY(-2px); }
+        .chip:active { transform: scale(0.94); }
+
+        .ai-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+        .ai-btn {
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: white;
+            display: flex; align-items: center; gap: 7px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+            transition: 0.16s;
+            font-family: inherit;
+            flex: 0 0 auto;
+        }
+        .ai-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 9px 18px rgba(0,0,0,0.16); }
+        .ai-btn:active { transform: scale(0.96); }
+        .ai-btn.deepseek { background: linear-gradient(135deg, #4f46e5, #2563eb); }
+        .ai-btn.yuanbao { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .ai-btn.doubao { background: linear-gradient(135deg, #14b8a6, #059669); }
+        .ai-btn.custom { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+        .custom-url-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+        .custom-url-row input {
+            flex: 1 1 220px;
+            padding: 9px 14px;
+            border: 2px solid #e9d5ff;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-family: inherit;
+        }
+        .custom-url-row input:focus { outline: none; border-color: #a855f7; }
+        .custom-url-row span { font-size: 0.78rem; color: #8b5cf6; font-weight: 700; }
+
+        .copy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .mini-btn {
+            background: #f5f3ff;
+            border: 2px solid #ddd6fe;
+            color: #6d28d9;
+            padding: 7px 13px;
+            border-radius: 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.15s;
+        }
+        .mini-btn:hover { background: #ede9fe; transform: translateY(-2px); }
+        .hint {
+            margin-top: 10px;
+            background: #fffbeb;
+            border: 1.5px solid #fde68a;
+            padding: 10px 13px;
+            border-radius: 14px;
+            line-height: 1.6;
+        }
+
+        /* ---------- 保存 ---------- */
+        .save-section { display: flex; flex-direction: column; gap: 12px; }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-weight: 700; font-size: 0.86rem; color: #065f46; }
+        .input-group input, .input-group textarea {
+            padding: 12px 15px;
+            border: 2px solid #a7f3d0;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #fff;
+        }
+        .input-group input:focus, .input-group textarea:focus { outline: none; border-color: #10b981; }
+        .input-group textarea { min-height: 84px; resize: vertical; }
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(16,185,129,0.28);
+            transition: 0.16s;
+            font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 4px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16,185,129,0.35); }
+        .btn-primary:active { transform: scale(0.98); }
+
+        /* ---------- 知识库 ---------- */
+        .export-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .export-btn {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            color: #b45309;
+            padding: 8px 13px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.15s;
+        }
+        .export-btn:hover { background: #fef3c7; transform: translateY(-2px); }
+        #importInput { display: none; }
+
+        .knowledge-list {
+            display: flex; flex-direction: column; gap: 13px;
+            max-height: 620px; overflow-y: auto; padding-right: 5px;
+        }
+        .knowledge-list::-webkit-scrollbar { width: 7px; }
+        .knowledge-list::-webkit-scrollbar-thumb { background: #ddd6fe; border-radius: 10px; }
+        .knowledge-item {
+            background: linear-gradient(135deg, #f0fdf4, #f8fafc);
+            border-radius: 18px;
+            padding: 15px 17px;
+            border: 2px solid #d1fae5;
+            border-left: 6px solid #10b981;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transition: 0.15s;
+            animation: popIn 0.35s backwards;
+        }
+        .knowledge-item:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(16,185,129,0.1); }
+        .knowledge-question {
+            font-weight: 800; font-size: 0.97rem; color: #065f46;
+            display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px;
+        }
+        .knowledge-question .tag {
+            font-size: 0.68rem; background: #d1fae5; color: #065f46;
+            padding: 3px 9px; border-radius: 20px; font-weight: 600;
+            white-space: nowrap; margin-left: auto; flex-shrink: 0;
+        }
+        .knowledge-answer {
+            font-size: 0.9rem; color: #334155; background: white;
+            padding: 11px 13px; border-radius: 13px; margin-top: 8px;
+            white-space: pre-wrap; word-break: break-word; line-height: 1.65;
+            border: 1px solid #e5e7eb; max-height: 240px; overflow-y: auto;
+        }
+        .knowledge-meta { display: flex; gap: 10px; font-size: 0.75rem; color: #94a3b8; margin-top: 10px; justify-content: flex-end; align-items: center; }
+        .delete-btn {
+            background: none; border: none; color: #94a3b8;
+            font-size: 0.78rem; font-weight: 700; cursor: pointer;
+            padding: 3px 6px; font-family: inherit; transition: 0.15s;
+        }
+        .delete-btn:hover { color: #dc2626; background: #fee2e2; border-radius: 8px; }
+        .empty-message {
+            text-align: center; color: #94a3b8; padding: 34px 12px;
+            font-size: 0.9rem; background: #f8fafc; border-radius: 18px;
+            border: 2px dashed #e2e8f0;
+        }
+        .empty-message .big { display: block; font-size: 2.6rem; margin-bottom: 8px; }
+
+        /* ---------- 内置 AI 问答 ---------- */
+        .ai-chat-card { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); }
+        .ai-chat-box {
+            background: white; border: 2px solid #ddd6fe; border-radius: 18px;
+            padding: 15px 16px; min-height: 60px; max-height: 320px; overflow-y: auto;
+            font-size: 0.92rem; line-height: 1.7; color: #334155; white-space: pre-wrap;
+            word-break: break-word; margin-bottom: 12px;
+        }
+        .ai-chat-box .welcome { color: #8b5cf6; font-weight: 700; }
+        .ai-chat-box .thinking { color: #a855f7; font-style: italic; }
+        .ai-chat-box .my-question { background: #ede9fe; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; color: #5b21b6; font-weight: 700; }
+        .ai-thinking { display: flex; align-items: center; gap: 10px; color: #7c3aed; font-weight: 700; }
+        .ai-dots { display: inline-flex; gap: 4px; }
+        .ai-dots i {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #a855f7; display: inline-block;
+            animation: aiBlink 1.2s infinite ease-in-out;
+        }
+        .ai-dots i:nth-child(2) { animation-delay: 0.2s; }
+        .ai-dots i:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes aiBlink { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-6px); opacity: 1; } }
+        .ai-streaming { border-right: 2px solid #a855f7; animation: caretBlink 0.7s steps(1) infinite; }
+        @keyframes caretBlink { 50% { border-right-color: transparent; } }
+        .ai-error-box {
+            background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px;
+            padding: 12px 14px; color: #92400e; font-size: 0.88rem; line-height: 1.6;
+        }
+        .ai-error-box .retry-btn {
+            margin-top: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white; border: none; border-radius: 30px; padding: 9px 18px;
+            font-weight: 800; font-family: inherit; cursor: pointer; font-size: 0.86rem;
+        }
+        .ai-error-box .retry-btn:hover { filter: brightness(1.05); }
+        .ai-chat-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ai-answer-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .ai-status { font-size: 0.8rem; padding: 8px 12px; border-radius: 12px; margin-bottom: 10px; }
+        .ai-status.warn { background: #fffbeb; color: #b45309; border: 1.5px solid #fde68a; }
+
+        /* ---------- 复习闯关 ---------- */
+        .review-card { background: linear-gradient(135deg, #fffaf0, #f5f3ff); }
+        .review-banner {
+            display: flex; align-items: center; gap: 12px;
+            background: linear-gradient(120deg, #f59e0b, #ec4899);
+            color: white; border-radius: 18px; padding: 14px 18px; margin-bottom: 14px;
+        }
+        .review-banner .big { font-size: 2rem; }
+        .review-banner b { font-size: 1.05rem; }
+        .review-banner p { font-size: 0.8rem; opacity: 0.92; }
+        .review-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .review-stat {
+            background: white; border: 2px solid #fde68a; border-radius: 14px;
+            padding: 8px 12px; font-size: 0.8rem; color: #92400e; font-weight: 700;
+        }
+        .quiz-type-buttons { display: flex; flex-wrap: wrap; gap: 9px; }
+        .quiz-type-btn {
+            border: none; border-radius: 30px; padding: 11px 18px;
+            font-size: 0.9rem; font-weight: 800; cursor: pointer; color: white;
+            font-family: inherit; transition: 0.16s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .quiz-type-btn:hover { transform: translateY(-2px); }
+        .quiz-type-btn.fill { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .quiz-type-btn.choice { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .quiz-type-btn.judge { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+        .quiz-type-btn.mixed { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+        .mastery-stars { display: inline-flex; gap: 1px; align-items: center; }
+        .mastery-stars .star-btn {
+            background: none; border: none; cursor: pointer; font-size: 0.95rem;
+            padding: 0 2px; filter: grayscale(1); opacity: 0.4; transition: 0.15s; font-family: inherit;
+        }
+        .mastery-stars .star-btn.on { filter: none; opacity: 1; }
+        .mastery-stars .star-btn:hover { transform: scale(1.25); }
+        .mastery-label { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; }
+        .mastery-label.weak { background: #fee2e2; color: #b91c1c; }
+        .mastery-label.mid { background: #fef3c7; color: #b45309; }
+        .mastery-label.strong { background: #d1fae5; color: #065f46; }
+
+        .quiz-modal {
+            position: fixed; inset: 0; background: rgba(30,20,60,0.55);
+            display: none; align-items: center; justify-content: center; z-index: 1002;
+            padding: 20px; backdrop-filter: blur(3px);
+        }
+        .quiz-modal.show { display: flex; }
+        .quiz-box {
+            background: white; border-radius: 30px; padding: 28px;
+            max-width: 560px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+            animation: rewardPop 0.45s cubic-bezier(.2,1.4,.4,1);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .quiz-box-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+        .quiz-box-head h2 { font-size: 1.25rem; color: #7c3aed; }
+        .quiz-close {
+            background: #f1f5f9; border: none; border-radius: 50%; width: 32px; height: 32px;
+            cursor: pointer; font-size: 1rem; color: #64748b; flex-shrink: 0;
+        }
+        .quiz-question {
+            background: #f5f3ff; border: 2px solid #ddd6fe; border-radius: 18px;
+            padding: 16px 18px; font-size: 1.05rem; font-weight: 800; color: #4c1d95;
+            line-height: 1.6; margin-bottom: 12px; word-break: break-word;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .quiz-option {
+            text-align: left; background: #fff; border: 2px solid #e2e8f0; border-radius: 16px;
+            padding: 12px 15px; font-size: 0.95rem; font-family: inherit; cursor: pointer;
+            transition: 0.15s; color: #334155;
+        }
+        .quiz-option:hover:not(:disabled) { border-color: #8b5cf6; background: #f5f3ff; transform: translateX(3px); }
+        .quiz-option.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; font-weight: 800; }
+        .quiz-option.wrong { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+        .quiz-option:disabled { cursor: default; }
+        .quiz-input {
+            width: 100%; padding: 13px 16px; border: 2px solid #a7f3d0; border-radius: 16px;
+            font-size: 0.96rem; font-family: inherit; margin-bottom: 16px;
+        }
+        .quiz-input:focus { outline: none; border-color: #10b981; }
+        .quiz-submit {
+            width: 100%; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white;
+            border: none; border-radius: 40px; padding: 13px; font-size: 1rem;
+            font-weight: 800; cursor: pointer; font-family: inherit;
+        }
+        .quiz-feedback {
+            margin-top: 16px; padding: 14px 16px; border-radius: 16px;
+            font-size: 0.9rem; line-height: 1.7; display: none;
+        }
+        .quiz-feedback.show { display: block; animation: popIn 0.3s; }
+        .quiz-feedback.ok { background: #ecfdf5; border: 2px solid #a7f3d0; color: #065f46; }
+        .quiz-feedback.no { background: #fef2f2; border: 2px solid #fecaca; color: #991b1b; }
+        .quiz-feedback b.big-fb { display: block; font-size: 1rem; margin-bottom: 4px; }
+        .quiz-next {
+            margin-top: 14px; width: 100%; background: #f5f3ff; color: #6d28d9;
+            border: 2px solid #ddd6fe; border-radius: 40px; padding: 12px;
+            font-size: 0.92rem; font-weight: 800; cursor: pointer; font-family: inherit;
+        }
+        .quiz-progress { font-size: 0.78rem; color: #94a3b8; font-weight: 700; white-space: nowrap; }
+
+        .footer-note {
+            padding: 15px 28px 20px; font-size: 0.8rem; color: #8b7aa8;
+            text-align: center; border-top: 2px dashed #ede9fe; background: #fff;
+        }
+
+        /* ---------- Toast ---------- */
+        .toast-container { position: fixed; right: 20px; bottom: 20px; z-index: 999; display: flex; flex-direction: column; gap: 10px; max-width: 380px; }
+        .toast {
+            background: white; border-radius: 18px; padding: 14px 17px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+            border-left: 6px solid #8b5cf6;
+            font-size: 0.85rem; line-height: 1.6; font-weight: 600;
+            animation: toastIn 0.35s backwards;
+        }
+        .toast.success { border-left-color: #10b981; }
+        .toast.warn { border-left-color: #f59e0b; }
+        .toast.out { animation: toastOut 0.4s forwards; }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(50px) scale(0.9); } to { opacity: 1; transform: none; } }
+        @keyframes toastOut { to { opacity: 0; transform: translateX(50px) scale(0.9); } }
+
+        /* ---------- 升级弹窗 ---------- */
+        .reward-modal {
+            position: fixed; inset: 0; background: rgba(30,20,60,0.5);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+            padding: 20px; backdrop-filter: blur(3px);
+        }
+        .reward-modal.show { display: flex; }
+        .reward-content {
+            background: white; border-radius: 30px; padding: 34px 30px;
+            text-align: center; max-width: 380px; width: 100%;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+            animation: rewardPop 0.5s cubic-bezier(.2,1.4,.4,1);
+            position: relative; overflow: hidden;
+        }
+        @keyframes rewardPop { from { transform: scale(0.5) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        .reward-content .big-emoji { font-size: 4rem; animation: bob 2s ease-in-out infinite; }
+        .reward-content h2 { color: #7c3aed; margin: 10px 0 6px; font-size: 1.5rem; }
+        .reward-content p { color: #64748b; font-size: 0.92rem; margin-bottom: 18px; }
+        .reward-content button {
+            background: linear-gradient(135deg, #7c3aed, #ec4899); color: white;
+            border: none; border-radius: 40px; padding: 12px 30px;
+            font-size: 1rem; font-weight: 800; cursor: pointer; font-family: inherit;
+            box-shadow: 0 6px 16px rgba(124,58,237,0.35);
+        }
+        .confetti { position: absolute; font-size: 1.2rem; pointer-events: none; animation: confettiFall 1.8s ease-in forwards; }
+        @keyframes confettiFall { from { transform: translateY(-20px) rotate(0); opacity: 1; } to { transform: translateY(340px) rotate(540deg); opacity: 0; } }
+
+        /* ---------- 图片预览放大 ---------- */
+        .image-viewer {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            display: none; align-items: center; justify-content: center; z-index: 1001;
+            padding: 20px; cursor: zoom-out;
+        }
+        .image-viewer.show { display: flex; }
+        .image-viewer img { max-width: 100%; max-height: 92vh; border-radius: 12px; }
+
+        @media (max-width: 800px) {
+            body { padding: 8px; }
+            .app { border-radius: 24px; }
+            .hud { padding: 16px 18px; }
+            .hud h1 { font-size: 1.35rem; }
+            .hud-logo { font-size: 2rem; }
+            .level-box { min-width: 180px; }
+            .main { padding: 18px 14px; }
+            .card { padding: 18px 16px; }
+            .badges-bar { padding: 12px 16px; }
+            .toast-container { left: 12px; right: 12px; max-width: none; }
+        }
+    </style>
+</head>
+<body data-page-node-id="c6XZeC4EyypdgAkUpzFfki">
+<div data-page-node-id="TuRAzldDchtASid7ZcAXdf" class="decor d1"><!--pnid:lS2I9jE49eJF5Il93e1Clh-->☁️</div>
+<div data-page-node-id="dY7H7P1zweYyqH8EV5ECbu" class="decor d2"><!--pnid:It7onhr8sEoqw015wbUYXb-->⭐</div>
+<div data-page-node-id="3KFAi6kyinApPPX9xsztBJ" class="decor d3"><!--pnid:ieR50EfLleXM42ihjgmpNX-->🌈</div>
+<div data-page-node-id="4qsPRbuoXaOlsiTmAL1dQN" class="decor d4"><!--pnid:MxDBKzjtufdB7d0qCbr9sJ-->🚀</div>
+<div data-page-node-id="yG0cZuoDG2aM60zzJcOLX2" class="decor d5"><!--pnid:4q63zcYcP8qpiZhlwmUq1U-->🧩</div>
+
+<div data-page-node-id="Q82sXJAtQ6qgqgTRSMlOa0" class="app">
+    <!--pnid:ES7yOx62L2jPeTVLm4Gptz--><!-- 顶部 HUD -->
+    <div data-page-node-id="oC4l38NeauIn7YWm0vRtiF" class="hud">
+        <div data-page-node-id="JvGfIZmEukwRV7QGY94V9y" class="hud-left">
+            <div data-page-node-id="2N0zvFZsi93DfYL2yraYyw" class="hud-logo"><!--pnid:FQV6WH5udGsfAhvt4f53zy-->🚀</div>
+            <div data-page-node-id="dhGCyRapc4KSC5dOEMigIu">
+                <h1 data-page-node-id="6f3cRLV3I9fRQ6JNhjxEjV"><!--pnid:IDWlQPDxQm2WwG0HXgFtjl-->学习助手</h1>
+                <div data-page-node-id="S5sDStorxzziSu0q7bGdO2" class="subtitle"><!--pnid:6SBU6bpPDdS6WCzjYYgM4i-->拍照提问 · 知识闯关 · 快乐学习</div>
             </div>
-            <div class="grade-wrap" id="gradeWrap"><span class="grade-badge" id="gradeBadge" title="点击选择年级">🎒 <span id="gradeLabel">初二</span> ▾</span><div class="grade-menu" id="gradeMenu"></div></div>
+            <label data-page-node-id="hhRAdfCaJzKnuTvWbEJXuP" class="grade-badge" title="选择年级"><!--pnid:0HQbzL1wPBswAD142c9x9d-->🎒 <select data-page-node-id="yWDHildRwtuByJBj8JA2XZ" aria-label="选择年级" id="gradeSelect">
+                <option data-page-node-id="QLc062YXdWSImMJRUF0rJ6" value="小学"><!--pnid:lfNccn3T4H382s7D370MBU-->小学</option>
+                <option data-page-node-id="7akL0xKGZquTUwfJToAcgd" value="初一"><!--pnid:H8XjBn5ppjowLb8qmpNha5-->初一</option>
+                <option data-page-node-id="fIYwUQBSd48wVbWc25Vm98" selected value="初二"><!--pnid:muqxWzEQwUICZatd98z2Mh-->初二</option>
+                <option data-page-node-id="BJstrMmlQwmv6KVqvphJyc" value="初三"><!--pnid:tmOkF6P4bdHLXkDP9wbQew-->初三</option>
+                <option data-page-node-id="wiUnASZpViUksCcxS35i0v" value="高一"><!--pnid:ABunVUWX1amHQRI6K7nuWy-->高一</option>
+                <option data-page-node-id="A0PtRiqqXWcwxjvsWeR39t" value="高二"><!--pnid:ISE99hDoVX8E21vDIhRClu-->高二</option>
+                <option data-page-node-id="LBlJNwNJXq6DakiU4EBgj5" value="高三"><!--pnid:co2vb1RZcSdItgclXGGOGW-->高三</option>
+            </select><!--pnid:EsREESzWSCtbS2VIPlCkld--> ▾</label>
+            <label data-page-node-id="nj0nFx6J2F4vbBlDYWpys1" class="grade-badge lang-badge" title="选择语言 / Select language / Chọn ngôn ngữ"><!--pnid:ryDVNRlE6G5WuY8kzycU9b-->🌐 <select data-page-node-id="9mHPAk8DfD3uRl2zTEvTi3" aria-label="选择语言" id="langSelect">
+                <option data-page-node-id="h4BlwKHikagDwka6CgKQJF" value="zh"><!--pnid:DYJJGe7517Bv9stJ5o1rfQ-->中文</option>
+                <option data-page-node-id="7pr2Zpz2IcoO84dY5tnkE5" value="en"><!--pnid:mdgq1F1XEvgGglyjr84PgY-->English</option>
+                <option data-page-node-id="0F5Lu4XaSZvmtNQFIm7G81" value="vi"><!--pnid:Mh8q3KQ9cnmaugrqipkT9l-->Tiếng Việt</option>
+            </select><!--pnid:61MzYIaO7fQPqyEbrlzvDz--> ▾</label>
         </div>
-        <div class="hud-right"><span class="net-tag" id="netTag"></span><button class="theme-toggle" id="themeToggle" title="切换夜间模式">🌙</button>
-            <div class="level-box">
-                <div class="level-head">
-                    <span>⭐ Lv.<span id="levelNum">1</span></span>
-                    <span class="lv-title" id="levelTitle">学习新星</span>
+        <div data-page-node-id="3ozxYzl3cisfEasiLqz1LU" class="hud-right">
+            <div data-page-node-id="vZXgiyOvCo3xgffiFO5sVn" class="level-box">
+                <div data-page-node-id="yiGlcZz97PUhagj3YkQO2G" class="level-head">
+                    <span data-page-node-id="VGct5b6hI9yj4fvARhwgCs"><!--pnid:a4fosR8FtelfgGfBlYHuCv-->⭐ Lv.<span data-page-node-id="MESZ02KunfSKBHa979WWko" id="levelNum"><!--pnid:N0NwQ0yfETldKyu7uycilR-->1</span></span>
+                    <span data-page-node-id="m4tUpH4YbKx81QP5dKQyRx" class="lv-title" id="levelTitle"><!--pnid:DorhbEiybk2AUIXqK2IzZk-->学习新星</span>
                 </div>
-                <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
-                <div class="xp-text"><span id="xpText">0 / 100 XP</span></div>
+                <div data-page-node-id="c1zcG3kvvVPLPmsWw4GdBE" class="xp-bar"><div data-page-node-id="Cp8dHtYZY1ZxCuua8QjLvG" class="xp-fill" id="xpFill"></div></div>
+                <div data-page-node-id="Pq7ufGn4AdEFrGvWrmoyfw" class="xp-text"><span data-page-node-id="WN4NIjruW8LXUcg39YZZLX" id="xpText"><!--pnid:biMzDb0QaEMIyYs8qVBGQV-->0 / 100 XP</span></div>
             </div>
-            <div class="streak-box">🔥 连续 <span id="streakDays">0</span> 天</div>
+            <div data-page-node-id="w52EKCtK54mJBGR2R8be31" class="streak-box"><!--pnid:7TTARFDjzrx47yZXU2ISuc-->🔥 连续 <span data-page-node-id="2TxtBggQaTawo8khjrwXtx" id="streakDays"><!--pnid:SPsziuwg9W1tTLEbsdpSP8-->0</span><!--pnid:3VDCrPgMgNxKv1VByuKAau--> 天</div>
         </div>
     </div>
 
-    <!-- 成就徽章 -->
-    <div class="badges-bar" id="badgesBar">
-        <span class="badges-label">🏅 我的勋章</span>
+    <!--pnid:0vzw1pcCOKdM7X2JXQYtQc--><!-- 成就徽章 -->
+    <div data-page-node-id="6kc7AuLmZ2TcbaKWEw3X6t" class="badges-bar" id="badgesBar">
+        <span data-page-node-id="ZV4XemOP6mrWOcdhSv8i4N" class="badges-label"><!--pnid:1YgVq8u0ox8r17quATGkrA-->🏅 我的勋章</span>
     </div>
 
-    <div class="main">
-        <!-- 左栏 -->
-        <div class="column">
-            <!-- 第一关：拍照 -->
-            <div class="card card-blue">
-                <div class="card-title"><i>📸</i> 第一关：拍下难题 <span class="step-badge">STEP 1</span></div>
-                <div class="photo-area">
-                    <div class="photo-btn-row">
-                        <label for="photoInput" class="photo-upload-label">
-                            <span class="ico">📷</span>
-                            <span class="txt">拍照题目<small>调起相机现拍</small></span>
+    <div data-page-node-id="fMgOQvtDHnJz97LM1Gis42" class="main">
+        <!--pnid:yx5GNNyM8Z5zIwBJosxZ4a--><!-- 左栏 -->
+        <div data-page-node-id="GEj8qzEJw9dFSwnP00marh" class="column">
+            <!--pnid:RKEq4em9Fkkn2UfhlsYoZl--><!-- 第一关：拍照 -->
+            <div data-page-node-id="7qHn62ChGkTCubtiN3AZK3" class="card card-blue">
+                <div data-page-node-id="lDoLtcELhifnXz2zMSZCOD" class="card-title"><i data-page-node-id="mIAtSAJxkZUrN9S0AjYo8S"><!--pnid:bvfFYwPkCsnLxDLSJr3fBa-->📸</i><!--pnid:kQWRA3GNyDYdNAiLfxldCj--> 第一关：拍下难题 <span data-page-node-id="IOcQVtO9NbRIRySxghgbVe" class="step-badge"><!--pnid:prUKKwXaQGGX6elYqQyPob-->STEP 1</span></div>
+                <div data-page-node-id="ldvP9mTJSEJMUB0BQxKmvd" class="photo-area">
+                    <div data-page-node-id="bbKkOgFWMYFFgjxkslPado" class="photo-btn-row">
+                        <label data-page-node-id="XzpFPS2tFavcL9ytRHOYpH" class="photo-upload-label" for="photoInput">
+                            <span data-page-node-id="PXC5a5pACv6N7efPGMVY4U" class="ico"><!--pnid:OqpaLloUm8sqLlCcecJnHg-->📷</span>
+                            <span data-page-node-id="iKrzThR4grYUxInG24K99I" class="txt"><!--pnid:NRmChmzEm6GnvOMGwL1hUB-->拍照题目<small data-page-node-id="CBI1J4jEDQu8Jcrxo19FPU"><!--pnid:4Jbbg29o0z1zRPd1Hnvuc2-->调起相机现拍</small></span>
                         </label>
-                        <label for="albumInput" class="photo-upload-label album">
-                            <span class="ico">🖼️</span>
-                            <span class="txt">从相册选择<small>手机 / 电脑相册</small></span>
+                        <label data-page-node-id="f3gVpT5eMs3Kl70ez2dGnl" class="photo-upload-label album" for="albumInput">
+                            <span data-page-node-id="g2BlMrYQFAdYXcYd543ENB" class="ico"><!--pnid:WlvzIv9AumD2ZgtzrtSGqi-->🖼️</span>
+                            <span data-page-node-id="QVhO6TUTB22kARNYjAsb6t" class="txt"><!--pnid:0pPRAiMW6Ak568MxtajV7r-->从相册选择<small data-page-node-id="zCkz5RTaoeeUQ6FiuyCCAu"><!--pnid:rt3EA6GW2pC54rcHYPRazO-->手机 / 电脑相册</small></span>
                         </label>
                     </div>
-                    <input type="file" id="photoInput" accept="image/*" capture="environment" multiple>
-                    <input type="file" id="albumInput" accept="image/*" multiple>
-                    <div class="photo-hint">💡 可以现拍，也可以从相册一次选多张；过大的图片会自动压缩后再发给 AI，速度更快。点图片上的 📋 可单独复制这一张。</div>
-                    <div class="photo-compressing" id="photoCompressing" style="display:none;">⏳ 正在处理图片…</div>
-                    <div class="photo-preview" id="photoPreview"></div>
+                    <input data-page-node-id="CsOuQVeTIdyIWmhGgIMmnC" accept="image/*" capture="environment" id="photoInput" multiple type="file">
+                    <input data-page-node-id="Zhi4d0J8N1z7X1LRoy692f" accept="image/*" id="albumInput" multiple type="file">
+                    <div data-page-node-id="n20eCsjPfvqDLRdbwbOJAY" class="photo-hint"><!--pnid:CJcvGYnRy6mjfsh19d0MdY-->💡 可以现拍，也可以从相册一次选多张；过大的图片会自动压缩后再发给 AI，速度更快。点图片上的 📋 可单独复制这一张。</div>
+                    <div data-page-node-id="wyY7DhxUNHvsRY5f0YaP6A" class="photo-compressing" id="photoCompressing" style="display:none"><!--pnid:u4cNFUayWJxTZGeGpQD9L1-->⏳ 正在处理图片…</div>
+                    <div data-page-node-id="utT6CRX0DTWGaAMv1gphKL" class="photo-preview" id="photoPreview"></div>
                 </div>
 
-                <div class="question-input-area">
-                    <label for="questionInput">💬 补充你的问题（可选，但建议填写）</label>
-                    <textarea id="questionInput" placeholder="例如：这道题不会做，请帮我分析一下……"></textarea>
+                <div data-page-node-id="uKKodZWONAnp5FINrfpl2P" class="question-input-area">
+                    <label data-page-node-id="TvA8xn1Ouddb6rI6f7XTbG" for="questionInput"><!--pnid:QptVJIyhEVcjMvjxWDyq92-->💬 补充你的问题（可选，但建议填写）</label>
+                    <textarea data-page-node-id="vKu1RMHOPynPoIkVJaRUK0" id="questionInput" placeholder="例如：这道题不会做，请帮我分析一下……"></textarea>
 
-                    <div class="prompt-suggestions">
-                        <h4>💡 不知道怎么问？点一下这些小妙招：</h4>
-                        <div class="suggestion-chips" id="suggestionChips">
-                            <button class="chip" data-prompt="请帮我讲解一下这道题的解题思路">🔍 讲解解题思路</button>
-                            <button class="chip" data-prompt="这道题用到了哪些知识点？">📚 用到哪些知识点</button>
-                            <button class="chip" data-prompt="请分步骤详细解答，并说明每一步的理由">📝 分步骤解答</button>
-                            <button class="chip" data-prompt="这道题还有其他解法吗？">🔄 还有其他解法</button>
-                            <button class="chip" data-prompt="我哪里做错了？请帮我分析错误原因">❌ 我哪里做错了</button>
-                            <button class="chip" data-prompt="请出一道类似的题目给我练习">✏️ 出一道类似题</button>
-                            <button class="chip" data-prompt="请用简单易懂的方式解释这道题">🧒 简单易懂地讲</button>
-                            <button class="chip" data-prompt="这道题的易错点是什么？">⚠️ 易错点是什么</button>
+                    <div data-page-node-id="E6pNxy36jDxPN4pA7tka3I" class="prompt-suggestions">
+                        <h4 data-page-node-id="dsWh87DQJhKnAYQRUQLQgk"><!--pnid:XtSxPznhwPYUtd66ojr4Fl-->💡 不知道怎么问？点一下这些小妙招：</h4>
+                        <div data-page-node-id="f4WqZFjA9IiNksXizb54dA" class="suggestion-chips" id="suggestionChips">
+                            <button data-page-node-id="50AufgijjI7deasSG50ub0" class="chip" data-prompt="请帮我讲解一下这道题的解题思路"><!--pnid:nHxdI3MxAlddAm6rSOl7Mo-->🔍 讲解解题思路</button>
+                            <button data-page-node-id="kl6kLyDWj4uT6svkPFCM0h" class="chip" data-prompt="这道题用到了哪些知识点？"><!--pnid:1HIaH9ggN7zBavnNrG2L3f-->📚 用到哪些知识点</button>
+                            <button data-page-node-id="yupSrNNoXuY07dNrFojsjc" class="chip" data-prompt="请分步骤详细解答，并说明每一步的理由"><!--pnid:QCtZ3hJKAvu0AInvOaxZU4-->📝 分步骤解答</button>
+                            <button data-page-node-id="simFyIDVRvgARQ7RQqJsdj" class="chip" data-prompt="这道题还有其他解法吗？"><!--pnid:EgCd3aio2hxL4ZEh5s1OYl-->🔄 还有其他解法</button>
+                            <button data-page-node-id="ycaYQDyi84K5Y8Ny0HGfiS" class="chip" data-prompt="我哪里做错了？请帮我分析错误原因"><!--pnid:2mAPOKG4UepzeiVKaJDEje-->❌ 我哪里做错了</button>
+                            <button data-page-node-id="dJNVggHBLtL5g5bhDPbvJY" class="chip" data-prompt="请出一道类似的题目给我练习"><!--pnid:NiFfpHyZJQtYr1yzcg5fKF-->✏️ 出一道类似题</button>
+                            <button data-page-node-id="hDzOSdjtO3ewNFXhUpaC6z" class="chip" data-prompt="请用简单易懂的方式解释这道题"><!--pnid:uGpoUDhx7u5VM5LPGdjnS2-->🧒 简单易懂地讲</button>
+                            <button data-page-node-id="sUSFVXL8PJb39Mk92IGLk8" class="chip" data-prompt="这道题的易错点是什么？"><!--pnid:oWbGRsvze0jaOMtXaCPyRe-->⚠️ 易错点是什么</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 第二关：内置 AI 直接问答 -->
-            <div class="card ai-chat-card">
-                <div class="card-title"><i>🤖</i> 第二关：问问 AI 小老师 <span class="step-badge">直接问答</span></div>
-                <div id="aiInitStatus" class="ai-status" style="display:none;"></div>
-                <div class="ai-chat-box" id="aiChatBox">
-                    <span class="welcome">👋 你好呀！在上面拍好题目、写好问题后，点下面的「直接问 AI 小老师」，我就会在这里一步一步给你讲明白～</span>
+            <!--pnid:Oql64UO2ujDnpXYWCQUqCA--><!-- 第二关：内置 AI 直接问答 -->
+            <div data-page-node-id="J0djVX8FwLcuz8aFYJFl9h" class="card ai-chat-card">
+                <div data-page-node-id="hX1hiU0iR9Go1oMXG4qPyI" class="card-title"><i data-page-node-id="Vi6oMfTI11OoiNfK3EVtmu"><!--pnid:ZzSZHVym5FZvPdTIOnfdJb-->🤖</i><!--pnid:70n4ITlusKA18XKOTagBAn--> 第二关：问问 AI 小老师 <span data-page-node-id="RLagynVhSZ2g9Dk9KNnvlw" class="step-badge"><!--pnid:vDJXtTWopFhZJ5iDHmZCYI-->直接问答</span></div>
+                <div data-page-node-id="DML9zp5veeS18qAw9SEoyD" class="ai-status" id="aiInitStatus" style="display:none"></div>
+                <div data-page-node-id="xe7a4ky7nYmOQcN1OPxo22" class="ai-chat-box" id="aiChatBox">
+                    <span data-page-node-id="v7VJ69IOmq5rRLEYrs8N12" class="welcome"><!--pnid:dgvHZIIgNaO17p91E1BlL5-->👋 你好呀！在上面拍好题目、写好问题后，点下面的「直接问 AI 小老师」，我就会在这里一步一步给你讲明白～</span>
                 </div>
-                <div class="ai-chat-actions">
-                    <button class="btn-primary" id="askAiBtn" style="flex:1; margin-top:0;">🚀 直接问 AI 小老师</button>
-                    <button class="mini-btn" id="stopAiBtn" style="display:none;">⏹ 停止</button>
-                    <button class="mini-btn" id="clearChatBtn">🧹 清空</button>
+                <div data-page-node-id="SXgCrmMKH6AEQcFPDpEb0P" class="ai-chat-actions">
+                    <button data-page-node-id="ZpldrHzqVohZK0So81VRZV" class="btn-primary" id="askAiBtn" style="flex:1; margin-top:0"><!--pnid:qJmd1JlYZbQB1gmJeYNdQA-->🚀 直接问 AI 小老师</button>
+                    <button data-page-node-id="R5fPalnLAVeIsqgpeGFepM" class="mini-btn" id="stopAiBtn" style="display:none"><!--pnid:78Oj1hk29iOxWjH21BBQxq-->⏹ 停止</button>
+                    <button data-page-node-id="26DTMuho89JE0ZwMqayzac" class="mini-btn" id="clearChatBtn"><!--pnid:gMmsqvPREzl933lfS5BOB2-->🧹 清空</button>
                 </div>
-                <div class="ai-answer-toolbar" id="aiAnswerToolbar" style="display:none;">
-                    <button class="mini-btn" id="saveAiAnswerBtn">💾 把回答收进宝库</button>
-                    <button class="mini-btn" id="copyAiAnswerBtn">📋 复制回答</button>
+                <div data-page-node-id="q3aCCqrd6xu4tHLkXPKxqe" class="ai-answer-toolbar" id="aiAnswerToolbar" style="display:none">
+                    <button data-page-node-id="nnQIFVSTiRNoSQDV3qi8VQ" class="mini-btn" id="saveAiAnswerBtn"><!--pnid:MZ5KHhvK2CAgvPybZAd8aS-->💾 把回答收进宝库</button>
+                    <button data-page-node-id="WLYnQg4I4PzlThX9t05Kv1" class="mini-btn" id="copyAiAnswerBtn"><!--pnid:DwkiwJAbPEj2o8RiPcxr7s-->📋 复制回答</button>
                 </div>
-                <div class="hint" style="margin-top:12px;">
-                    ✨ 这是内置 AI，不用复制到别的网站，直接在这里出答案。回答会一口气"写"出来，点 ⏹ 可以中途停下。觉得讲得好就收进宝库，以后能复习、还能出题考你！
-                </div>
-            </div>
-
-            <!-- 备选：外部 AI 跳转 -->
-            <div class="card card-purple">
-                <div class="card-title"><i>🔗</i> 更多 AI（跳到外部网站）<span class="step-badge">可选</span></div>
-                <div class="ai-buttons">
-                    <button class="ai-btn deepseek" data-ai="deepseek">🔍 DeepSeek</button>
-                    <button class="ai-btn yuanbao" data-ai="yuanbao">🧠 腾讯元宝</button>
-                    <button class="ai-btn doubao" data-ai="doubao">🎓 豆包</button>
-                    <button class="ai-btn custom" data-ai="custom">✨ 其他智能体</button>
-                </div>
-                <div class="custom-url-row">
-                    <span>⚙️ 自定义网址：</span>
-                    <input type="url" id="customAiUrl" placeholder="给其他智能体填一个网址，例如 https://chat.xxx.com">
-                </div>
-                <div class="copy-actions">
-                    <button class="mini-btn" id="copyTextBtn">📋 只复制文字问题</button>
-                    <button class="mini-btn" id="copyFirstPhotoBtn">🖼️ 复制第一张图片</button>
-                    <button class="mini-btn" id="copyAllPhotosBtn">🖼️ 逐张复制全部图片</button>
-                </div>
-                <div class="hint" id="aiHint">
-                    ⚡ 点 AI 按钮会自动复制【文字 + 第一张图片】并打开对应网站，到 AI 对话框按 <b>Ctrl+V</b>（手机长按粘贴）就能把内容贴进去。
+                <div data-page-node-id="0gnsyw04mEnuHGR0SEQQeI" class="hint" style="margin-top:12px"><!--pnid:e9PpAFABg5vy8WPGXkSgMk-->
+                    ✨ 这里直接调用你配置的 DeepSeek（deepseek-flash，能看懂题目照片），不用复制到别的网站。回答会一口气"写"出来，点 ⏹ 可以中途停下。觉得讲得好就收进宝库，以后能复习、还能出题考你！
                 </div>
             </div>
 
-            <!-- 第三关：保存 -->
-            <div class="card card-green">
-                <div class="card-title"><i>💎</i> 第三关：收进知识宝库 <span class="step-badge">STEP 3</span></div>
-                <div class="save-section"><div class="input-group"><label>🏷️ 这门课属于哪一科？（方便以后分类复习）</label><div class="subject-picker" id="subjectPicker"></div></div>
-                    <div class="input-group">
-                        <label for="saveQuestion">题目 / 知识点标题</label>
-                        <input type="text" id="saveQuestion" placeholder="例如：全等三角形判定定理">
+            <!--pnid:JxgsSof2iK0ODOUV8MBcQ8--><!-- 备选：外部 AI 跳转 -->
+            <div data-page-node-id="spLXlddpCn2JaCz1dRnnOd" class="card card-purple">
+                <div data-page-node-id="N4UX6aSK2guSujqry1IkAY" class="card-title"><i data-page-node-id="Fy0e2FVoa5vyY7yDKrYMJ0"><!--pnid:gjfMfozEruG4XpuFTXRZPO-->🔗</i><!--pnid:4QtvQjyyXruWvuUbFmGKa1--> 更多 AI（跳到外部网站）<span data-page-node-id="7AeSngbSCW846Ik6AoNFqh" class="step-badge"><!--pnid:pN2qMiC5X4rV7xLxYCHIw8-->可选</span></div>
+                <div data-page-node-id="wxQZPuBCSIoWvzt8288bj0" class="ai-buttons">
+                    <button data-page-node-id="ihhDSmp9Mvc54O7rWtDeGB" class="ai-btn deepseek" data-ai="deepseek"><!--pnid:uadopCPfxOYpZnDbGmSmoJ-->🔍 DeepSeek</button>
+                    <button data-page-node-id="LTgKxbcUmVHx3RAqx0hpXN" class="ai-btn yuanbao" data-ai="yuanbao"><!--pnid:XYccVOlJf6QoRFX45VGFxn-->🧠 腾讯元宝</button>
+                    <button data-page-node-id="zycIV23DRHLtVcmjgCHQ4h" class="ai-btn doubao" data-ai="doubao"><!--pnid:yCpZs0j2zgbs3e9CnG4Q1v-->🎓 豆包</button>
+                    <button data-page-node-id="i6Y6IBtrh5qwpD0U0tvRiI" class="ai-btn custom" data-ai="custom"><!--pnid:bsMhI4MaL4nJJIuFTK0Glw-->✨ 其他智能体</button>
+                </div>
+                <div data-page-node-id="FanQAc9BKGa74yvnOdm9IK" class="custom-url-row">
+                    <span data-page-node-id="U2WkcB5xmvgA14jW5GbYX4"><!--pnid:MTEkcs8uqccCJQ4XB40PYo-->⚙️ 自定义网址：</span>
+                    <input data-page-node-id="tz0cgxGKx1HTnNc49c98ni" id="customAiUrl" placeholder="给其他智能体填一个网址，例如 https://chat.xxx.com" type="url">
+                </div>
+                <div data-page-node-id="c67ACMmE6fGLw6ZjklL37V" class="copy-actions">
+                    <button data-page-node-id="Y3Kpgigf20pJe6iDkqWf0m" class="mini-btn" id="copyTextBtn"><!--pnid:WSKgWDpYOg6tDAT5JfCvNO-->📋 只复制文字问题</button>
+                    <button data-page-node-id="1bHKIty9lZ6WKUO9uBW44D" class="mini-btn" id="copyFirstPhotoBtn"><!--pnid:Kd6bQ695lyk2UghYMEedrJ-->🖼️ 复制第一张图片</button>
+                    <button data-page-node-id="KSGElkDKLcIuOzWUA7mD3t" class="mini-btn" id="copyAllPhotosBtn"><!--pnid:ptFKj2J070mwelnuksoJSn-->🖼️ 逐张复制全部图片</button>
+                </div>
+                <div data-page-node-id="uyr9U081KYCAbYpxlawY7N" class="hint" id="aiHint"><!--pnid:AwGF0OyvePuX5aH7ggvgRq-->
+                    ⚡ 点 AI 按钮会自动复制【文字 + 第一张图片】并打开对应网站，到 AI 对话框按 <b data-page-node-id="QZGsiDndih3AKd4zNQkg5R"><!--pnid:0icsB1dzfeVPlU7aSir5GV-->Ctrl+V</b><!--pnid:kQYswtT55WC71HBtoXHqeV-->（手机长按粘贴）就能把内容贴进去。
+                </div>
+            </div>
+
+            <!--pnid:WTjRB173MbpdHYIFpwo8g3--><!-- 第三关：保存 -->
+            <div data-page-node-id="kpvuE0yDbxA1TKsSC5NYSm" class="card card-green">
+                <div data-page-node-id="apd5wf4AVwJV8s4Rmcmpkn" class="card-title"><i data-page-node-id="4X9r7CLdv39KxwHmeXjNtO"><!--pnid:lQjVggmtxqiHPWvAIQB69z-->💎</i><!--pnid:7OW0sY3iSDaUjRo5zkZXan--> 第三关：收进知识宝库 <span data-page-node-id="CGsUnJkctKZaHbZnF1VcwZ" class="step-badge"><!--pnid:R86VnVCeF1dis5DkaXqA2J-->STEP 3</span></div>
+                <div data-page-node-id="TOQsXfye65yjfvAkGXrMdz" class="save-section">
+                    <div data-page-node-id="rkjwfIuggSxdwGspkGAyfP" class="input-group">
+                        <label data-page-node-id="atc0DWiDq1DFswpkUqYGmh" for="saveQuestion"><!--pnid:Cev93yBVzOKkOSn926WiV2-->题目 / 知识点标题</label>
+                        <input data-page-node-id="TfZHWfK16Sv2ImrYGab6Tz" id="saveQuestion" placeholder="例如：全等三角形判定定理" type="text">
                     </div>
-                    <div class="input-group">
-                        <label for="saveAnswer">解答 / 解析（可以把 AI 的回答粘贴过来）</label>
-                        <textarea id="saveAnswer" placeholder="把解题步骤或知识点整理在这里……"></textarea>
+                    <div data-page-node-id="2oSh5oxJJIH6JtqtM0DoT5" class="input-group">
+                        <label data-page-node-id="psNctGM8uYDjt88hISY6pT" for="saveAnswer"><!--pnid:LacKbWaI5PWzMvnDf5rTMa-->解答 / 解析（可以把 AI 的回答粘贴过来）</label>
+                        <textarea data-page-node-id="yoA0Xwykw2eVkaPNcFXdiZ" id="saveAnswer" placeholder="把解题步骤或知识点整理在这里……"></textarea>
                     </div>
-                    <button class="btn-primary" id="saveKnowledgeBtn">💾 收进宝库（+15 XP）</button>
+                    <button data-page-node-id="gmMgPXuhjTn2IEMul01JMB" class="btn-primary" id="saveKnowledgeBtn"><!--pnid:n6IQoqufOMWtacQNN2aYNg-->💾 收进宝库（+15 XP）</button>
                 </div>
             </div>
         </div>
 
-        <!-- 右栏：复习闯关 + 知识库 -->
-        <div class="column">
-            <div class="card review-card">
-                <div class="card-title"><i>🎮</i> 复习闯关 <span class="step-badge">REVIEW</span></div>
-                <div class="review-banner">
-                    <div class="big">🧠</div>
-                    <div>
-                        <b>把没掌握的变成掌握的！</b>
-                        <p>系统会优先挑你标记"还不熟"的知识点出题</p>
+        <!--pnid:9TUgeEFo0Xz7xzcCLG2NlY--><!-- 右栏：复习闯关 + 知识库 -->
+        <div data-page-node-id="vP30XQpxEB4517DaxfwVoL" class="column">
+            <div data-page-node-id="7xU4qs981rWCmH7EqiNlKu" class="card review-card">
+                <div data-page-node-id="QZxdyNmsc7WSxVCYI0dPuW" class="card-title"><i data-page-node-id="LWU9QyUVCi2Qn2Bc6oY1am"><!--pnid:O167uiO75Tn993Y3J51lX3-->🎮</i><!--pnid:U2VO0guXgab0Bhh3VrfJVB--> 复习闯关 <span data-page-node-id="lzSZMBWTzR6SIhL13YSbHS" class="step-badge"><!--pnid:YzNqBD7Zo3CBVEyTjycLCB-->REVIEW</span></div>
+                <div data-page-node-id="5b29YSZM9jZ68ucyfysh6z" class="review-banner">
+                    <div data-page-node-id="SH8UmbspLOToW7byKxzyvk" class="big"><!--pnid:ScII3wTZu3lKZjgMNrXowX-->🧠</div>
+                    <div data-page-node-id="Na6upWsxABwtNJ8wxeyPL1">
+                        <b data-page-node-id="Z8UeksOvWn24k7a5eef2mO"><!--pnid:xNMrd0MO2AymNaVNAqeFyd-->把没掌握的变成掌握的！</b>
+                        <p data-page-node-id="bYAyurxBCVMFjAK5fFlXYp"><!--pnid:GttoVCrhWiKrhixOcSgXd8-->系统会优先挑你标记"还不熟"的知识点出题</p>
                     </div>
                 </div>
-                <div class="review-stats">
-                    <span class="review-stat">📚 总知识点 <b id="statTotal">0</b></span>
-                    <span class="review-stat">😟 待加强 <b id="statWeak">0</b></span>
-                    <span class="review-stat">✅ 已掌握 <b id="statStrong">0</b></span>
+                <div data-page-node-id="wRVVZDqVxCoNvtVGFuMV9s" class="review-stats">
+                    <span data-page-node-id="BZK1TWvXC3lYPnSCyLHIgV" class="review-stat"><!--pnid:A2awIw62HfqXjc2qeGLNtu-->📚 总知识点 <b data-page-node-id="pmoiR6z6EOXI6ZOOUzTMbO" id="statTotal"><!--pnid:eTEo5XKVpWROwICHv5uGD8-->0</b></span>
+                    <span data-page-node-id="jSt4unTcvDygmg5lRNU3k3" class="review-stat"><!--pnid:DQ7RVioEPU6w0dkjJgLDB8-->😟 待加强 <b data-page-node-id="TSwFm4MStMXZnDKJ6hrXRt" id="statWeak"><!--pnid:VS7QEqQ9TVE0yXlmAytaZQ-->0</b></span>
+                    <span data-page-node-id="rJFfvYgRRlAmHLkSq15LM1" class="review-stat"><!--pnid:4kqYG4Wk6IrK5n0BpsyWX8-->✅ 已掌握 <b data-page-node-id="kPb7454242rikyo9loWHGR" id="statStrong"><!--pnid:iEQMXCmYXXwNqmvoAM0usU-->0</b></span>
                 </div>
-                <div class="quiz-subject-row"><div class="hint-inline">🎯 这次想考哪一科？</div><div class="subject-bar" id="quizSubjectBar"></div></div>
-                <div class="quiz-type-buttons">
-                    <button class="quiz-type-btn fill" data-quiz="fill">✏️ 填空题</button>
-                    <button class="quiz-type-btn choice" data-quiz="choice">🔤 选择题</button>
-                    <button class="quiz-type-btn judge" data-quiz="judge">⚖️ 判断题</button>
-                    <button class="quiz-type-btn mixed" data-quiz="mixed">🎲 混合闯关</button>
+                <div data-page-node-id="XM4gIAU1BGNAJxxSxKCOXC" class="quiz-type-buttons">
+                    <button data-page-node-id="lSTYM7fgqY22bEYjarUGkK" class="quiz-type-btn fill" data-quiz="fill"><!--pnid:b1CNMnEtdcFGXqhzrH47G6-->✏️ 填空题</button>
+                    <button data-page-node-id="4S7i5NJUfXTWV2Ns2otmWj" class="quiz-type-btn choice" data-quiz="choice"><!--pnid:1R2UDMjWf14TO0kmOmM8aC-->🔤 选择题</button>
+                    <button data-page-node-id="3cS0ZlVByAa6x227hU752t" class="quiz-type-btn judge" data-quiz="judge"><!--pnid:C4QbshEs0fPpBBlYwjiOPf-->⚖️ 判断题</button>
+                    <button data-page-node-id="uDbzgrMXuHCHVnASKuA1Cl" class="quiz-type-btn mixed" data-quiz="mixed"><!--pnid:B30nposJNivlbxUc2owy05-->🎲 混合闯关</button>
                 </div>
-                <div class="hint" style="margin-top:12px;">💡 在宝库里给每条知识点点星星：1 星=还不熟，3 星=已掌握。闯关答对自动涨星，答错降星回炉，下次优先练！</div>
+                <div data-page-node-id="ashDJpIxPU04hgGAiCtwIC" class="hint" style="margin-top:12px"><!--pnid:9nJse6zvqZyIgZsDcBBAyO-->💡 在宝库里给每条知识点点星星：1 星=还不熟，3 星=已掌握。闯关答对自动涨星，答错降星回炉，下次优先练！</div>
             </div>
 
-            <div class="card card-orange" style="flex:1; display:flex; flex-direction:column;">
-                <div class="card-title">
-                    <i>🏆</i> 我的知识宝库
-                    <span style="font-size:0.76rem; background:#fef3c7; color:#b45309; padding:3px 12px; border-radius:20px; font-weight:800; margin-left:auto;" id="knowledgeCount">0 条</span>
+            <div data-page-node-id="OGDI0WTQN4hB0yOJloCcQD" class="card card-orange" style="flex:1; display:flex; flex-direction:column">
+                <div data-page-node-id="ZJp5hrh6zshXjMpmkIeQxT" class="card-title">
+                    <i data-page-node-id="q5qXTyVJCXPcaVWJNXBK5v"><!--pnid:yICtsntuj8EwWL7LLyzrr6-->🏆</i><!--pnid:gCQIH5SOxhYIVH35mn8aCU--> 我的知识宝库
+                    <span data-page-node-id="JSTESn6aoM8uPCS2T0k8TF" id="knowledgeCount" style="font-size:0.76rem; background:#fef3c7; color:#b45309; padding:3px 12px; border-radius:20px; font-weight:800; margin-left:auto"><!--pnid:ynisjG12UPlxGk7bmpFL2J-->0 条</span>
                 </div>
-                <div class="export-bar">
-                    <button class="export-btn" id="exportMdBtn">📝 导出复习笔记</button>
-                    <button class="export-btn" id="exportJsonBtn">💾 备份数据</button>
-                    <button class="export-btn" id="exportTxtBtn">📄 导出文本</button>
-                    <button class="export-btn" id="importJsonBtn">📥 导入备份</button>
-                    <input type="file" id="importInput" accept=".json,application/json">
-                    <button class="export-btn" id="clearTrashBtn" title="清空回收站">🗑️ 清空回收站</button>
+                <div data-page-node-id="rF3dQLhSafI0V3291i7Bgc" class="export-bar">
+                    <button data-page-node-id="m08weTKkNk5zeLS8go1UB0" class="export-btn" id="exportMdBtn"><!--pnid:zUZM3xBNKpIUJoamXhBUgm-->📝 导出复习笔记</button>
+                    <button data-page-node-id="xUe3o6zBzNhKNqeLyLkf4m" class="export-btn" id="exportJsonBtn"><!--pnid:L2MPoUMMRvoQThYZrfTMn0-->💾 备份数据</button>
+                    <button data-page-node-id="MfWNofOQobd6zTf0lswg06" class="export-btn" id="exportTxtBtn"><!--pnid:2IFMRZ6DsAUmXLdbnK1mlD-->📄 导出文本</button>
+                    <button data-page-node-id="rgetuW0OlZ59Q4qkqJrhvU" class="export-btn" id="importJsonBtn"><!--pnid:QnEtr6w1pXgzsnMh1Rd0Iy-->📥 导入备份</button>
+                    <input data-page-node-id="WYIOAn8jGm9ANidbY7QIyM" accept=".json,application/json" id="importInput" type="file">
                 </div>
-                <div class="storage-bar" title="本地存储空间使用情况"><div class="storage-fill" id="storageFill"></div></div>
-                <div style="font-size:0.72rem; color:#94a3b8; margin-top:5px;" id="storageText">本地存储：计算中…</div>
-                <div class="trash-bar" id="trashBar"></div>
-                <div class="subject-bar" id="subjectFilter"></div>
-                <div class="knowledge-list" id="knowledgeList">
-                    <div class="empty-message"><span class="big">🌱</span>宝库还空空的，去闯关保存第一条知识吧！</div>
+                <div data-page-node-id="ifhOauLmm9jSB1kjLrcgJ2" class="knowledge-list" id="knowledgeList">
+                    <div data-page-node-id="t3WIGPFPfN0tsimPSnNhFZ" class="empty-message"><span data-page-node-id="ztTJ389tCtGNZjdWIoAyYQ" class="big"><!--pnid:vfejdC7XBZwgiekeunhU07-->🌱</span><!--pnid:oPn0ZguWlKlWdiSkFODxJR-->宝库还空空的，去闯关保存第一条知识吧！</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="footer-note">
+    <div data-page-node-id="riXpcdOfpZIaSZ3lnKLWxU" class="footer-note"><!--pnid:J9mrX8AC5949Cn11MHZ29h-->
         💡 小提示：先拍照、再选一个提问小妙招、然后点 AI 按钮出发！AI 回答后记得收进宝库，升级涨经验～
     </div>
 </div>
 
-<div class="toast-container" id="toastContainer"></div>
+<div data-page-node-id="oSLtSjog15m45VRawaANgV" class="toast-container" id="toastContainer"></div>
 
-<div class="reward-modal" id="rewardModal">
-    <div class="reward-content">
-        <div class="big-emoji" id="rewardEmoji">🎉</div>
-        <h2 id="rewardTitle">升级啦！</h2>
-        <p id="rewardText"></p>
-        <button id="rewardCloseBtn">继续闯关 →</button>
+<div data-page-node-id="Z7CQiTmoEkcygg4cw4mrAi" class="reward-modal" id="rewardModal">
+    <div data-page-node-id="qOvjqAGTIWePDb2nFoQ2Kf" class="reward-content">
+        <div data-page-node-id="EZf5wrw6lXedY3bh0mWP9r" class="big-emoji" id="rewardEmoji"><!--pnid:hq96C7EPfPjphIKQVP7xrD-->🎉</div>
+        <h2 data-page-node-id="r2HH8SJ0WGcAsCC0dn3j6Y" id="rewardTitle"><!--pnid:GXGtLCChiBNbrrHd4HPHAZ-->升级啦！</h2>
+        <p data-page-node-id="faaSsWFEFuGF4xJvmSYwPs" id="rewardText"></p>
+        <button data-page-node-id="LbKjOfPU4ILqvpzbrNzDe9" id="rewardCloseBtn"><!--pnid:hWrR1ejBSmtw82TrW4KUTF-->继续闯关 →</button>
     </div>
 </div>
 
-<div class="image-viewer" id="imageViewer"><img id="viewerImg" src="" alt="题目图片"></div>
+<div data-page-node-id="JynCp05UZplPgXgwo1XXQp" class="image-viewer" id="imageViewer"><img data-page-node-id="4dWI8qK9vptOqWOc9vz0tk" alt="题目图片" id="viewerImg" src></div>
 
-<div class="quiz-modal" id="quizModal">
-    <div class="quiz-box">
-        <div class="quiz-box-head">
-            <h2 id="quizTitle">🎯 复习闯关</h2>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <span class="quiz-progress" id="quizProgress"></span>
-                <button class="quiz-close" id="quizCloseBtn">✕</button>
+<div data-page-node-id="8JEE7E7pfbyfGMPkc8f8lj" class="quiz-modal" id="quizModal">
+    <div data-page-node-id="fcrKWAJ27GbiRkErXWCCPj" class="quiz-box">
+        <div data-page-node-id="mHzxEGgwAf6lpviaF0Cf1c" class="quiz-box-head">
+            <h2 data-page-node-id="fa3KSie3YHnkmf0G8c4OVE" id="quizTitle"><!--pnid:BNvCqnv9Iev4RfdohRvfzu-->🎯 复习闯关</h2>
+            <div data-page-node-id="HnwrtYWCY5Zm5uBMDZHBIf" style="display:flex; align-items:center; gap:10px">
+                <span data-page-node-id="TKYKQjJH352syLi2lfNZ9t" class="quiz-progress" id="quizProgress"></span>
+                <button data-page-node-id="ceWXoQTdzt9HslBO99sKMe" class="quiz-close" id="quizCloseBtn"><!--pnid:PV1cy6A7matRWeDT2sGWco-->✕</button>
             </div>
         </div>
-        <div id="quizBody"></div>
+        <div data-page-node-id="uVA6IC63wDqKPeF1RQdmML" id="quizBody"></div>
     </div>
 </div>
-<script src="app.js"></script>
-<script>
-// PWA：仅 http(s) 下注册，file:// 打开时静默跳过
-if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-    window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW 注册失败', e); });
+
+<script data-page-node-id="Ay2LFOjyyKGRn1KK7bglkW" data-pnid-children="ChZT1h2lb3Vhen7sjdbQmD">
+(function () {
+    'use strict';
+
+    // ---------- 存储 key（知识库沿用旧 key，保证老数据不丢） ----------
+    const STORAGE_KEY = 'study_knowledge_base_v2';
+    const STATS_KEY = 'study_game_stats_v1';
+    const CUSTOM_URL_KEY = 'study_custom_ai_url';
+
+    const AI_LINKS = {
+        deepseek: 'https://chat.deepseek.com/',
+        yuanbao: 'https://yuanbao.tencent.com/chat/',
+        doubao: 'https://www.doubao.com/chat/',
+        custom: ''
+    };
+    const AI_NAMES = {
+        deepseek: 'DeepSeek',
+        yuanbao: '腾讯元宝',
+        doubao: '豆包',
+        custom: '其他智能体'
+    };
+    const LEVEL_TITLES = ['学习新星', '勇敢探索者', '知识学徒', '答题小能手', '学习达人', '智慧小星星', '学霸预备役', '学习大魔王', '知识王者'];
+    const ACHIEVEMENTS = {
+        first_photo: { icon: '📸', name: '初出茅庐', desc: '拍下第一道难题' },
+        first_ask:   { icon: '💬', name: '勇敢提问', desc: '第一次请教 AI 小老师' },
+        first_save:  { icon: '💎', name: '知识收藏家', desc: '保存第一条知识点' },
+        save_5:      { icon: '🏆', name: '宝库管理员', desc: '保存 5 条知识点' },
+        save_20:     { icon: '👑', name: '知识小王者', desc: '保存 20 条知识点' },
+        first_export:{ icon: '📤', name: '未雨绸缪', desc: '第一次备份知识宝库' },
+        streak_3:    { icon: '🔥', name: '坚持达人', desc: '连续 3 天来学习' },
+        quiz_1:      { icon: '🎯', name: '闯关新星', desc: '完成第一次复习闯关' },
+        quiz_5:      { icon: '🏅', name: '复习达人', desc: '累计完成 5 次复习闯关' }
+    };
+
+    // ---------- DOM ----------
+    const $ = (id) => document.getElementById(id);
+    const questionInput = $('questionInput');
+    const saveQuestionInput = $('saveQuestion');
+    const saveAnswerInput = $('saveAnswer');
+    const saveBtn = $('saveKnowledgeBtn');
+    const knowledgeListEl = $('knowledgeList');
+    const knowledgeCountEl = $('knowledgeCount');
+    const photoInput = $('photoInput');
+    const photoPreview = $('photoPreview');
+    const suggestionChips = $('suggestionChips');
+    const customAiUrlInput = $('customAiUrl');
+    const aiHint = $('aiHint');
+    const toastContainer = $('toastContainer');
+    const rewardModal = $('rewardModal');
+    const imageViewer = $('imageViewer');
+    const viewerImg = $('viewerImg');
+    const quizModal = $('quizModal');
+    const quizBody = $('quizBody');
+    const aiChatBox = $('aiChatBox');
+    const aiInitStatus = $('aiInitStatus');
+
+    let uploadedPhotos = [];
+    let quizState = null;
+
+    // ---------- 内置 AI 状态（DeepSeek） ----------
+    // Key 只做简单编码，避免明文直视；拿到此文件的人仍可解出，请勿外传文件。
+    const DEEPSEEK_API_KEY = (function () {
+        try { return atob('c2stNjE3YzUyYjQzZTcxNDU2YWEzN2JkZmMwYzY1YzRiZmM='); } catch (e) { return ''; }
+    })();
+    const DEEPSEEK_API_URL = 'https://api.deepseek.com/chat/completions';
+    const DEEPSEEK_MODEL = 'deepseek-flash'; // 支持图片识别，可直接读题
+    const GRADE_KEY = 'STUDY_GRADE_V1';
+    const GRADES = ['小学', '初一', '初二', '初三', '高一', '高二', '高三'];
+    let currentGrade = '初二';
+    try { const gs = localStorage.getItem(GRADE_KEY); if (gs && GRADES.indexOf(gs) > -1) currentGrade = gs; } catch (e) {}
+
+    // ---------- 中 / 英 / 越 三语支持 ----------
+    const LANG_KEY = 'STUDY_LANG_V1';
+    const LANGS = ['zh', 'en', 'vi'];
+    let currentLang = 'zh';
+    try { const ls = localStorage.getItem(LANG_KEY); if (ls && LANGS.indexOf(ls) > -1) currentLang = ls; } catch (e) {}
+    const GRADE_LABELS = {
+        zh: { '小学':'小学', '初一':'初一', '初二':'初二', '初三':'初三', '高一':'高一', '高二':'高二', '高三':'高三' },
+        en: { '小学':'primary school', '初一':'Grade 6', '初二':'Grade 7', '初三':'Grade 8', '高一':'Grade 9', '高二':'Grade 10', '高三':'Grade 11' },
+        vi: { '小学':'tiểu học', '初一':'lớp 6', '初二':'lớp 7', '初三':'lớp 8', '高一':'lớp 9', '高二':'lớp 10', '高三':'lớp 11' }
+    };
+    function gradeName() { return (GRADE_LABELS[currentLang] || GRADE_LABELS.zh)[currentGrade] || currentGrade; }
+
+    const UI_TEXT = {
+        '学习助手': ["Study Assistant", "Trợ học"],
+        '拍照提问 · 知识闯关 · 快乐学习': ["Snap a question · Level up · Learn with joy", "Chụp câu hỏi · Vượt cấp · Học vui vẻ"],
+        '选择年级': ["Select grade", "Chọn lớp"],
+        '选择语言': ["Select language", "Chọn ngôn ngữ"],
+        '我的勋章': ["My badges", "Huy hiệu của tôi"],
+        '学习新星': ["Rising Star", "Ngôi sao mới"],
+        '勇敢探索者': ["Brave Explorer", "Nhà thám hiểm dũng cảm"],
+        '知识学徒': ["Knowledge Apprentice", "Học trò tri thức"],
+        '答题小能手': ["Quiz Whiz", "Chuyên gia trả lời"],
+        '学习达人': ["Study Pro", "Chuyên gia học tập"],
+        '智慧小星星': ["Wisdom Star", "Ngôi sao trí tuệ"],
+        '学霸预备役': ["Future Top Student", "Học sinh giỏi tương lai"],
+        '学习大魔王': ["Study Boss", "Vua học tập"],
+        '知识王者': ["Knowledge King", "Vua tri thức"],
+        '🔥 连续 ': ["🔥 Streak: ", "🔥 Chuỗi: "],
+        ' 天': [" days", " ngày"],
+        '第一关：拍下难题': ["Level 1: Snap the problem", "Cấp 1: Chụp bài khó"],
+        '拍照题目': ["Take a photo", "Chụp bài"],
+        '调起相机现拍': ["Open the camera", "Mở máy ảnh"],
+        '从相册选择': ["Choose from album", "Chọn trong thư viện"],
+        '手机 / 电脑相册': ["Phone / computer album", "Album điện thoại / máy tính"],
+        '💡 可以现拍，也可以从相册一次选多张；过大的图片会自动压缩后再发给 AI，速度更快。点图片上的 📋 可单独复制这一张。': ["💡 Take a photo now or pick several from your album. Large images are compressed before being sent to the AI. Tap 📋 on an image to copy just that one.", "💡 Chụp ngay hoặc chọn nhiều ảnh từ thư viện. Ảnh lớn sẽ được nén trước khi gửi cho AI. Chạm 📋 trên ảnh để chỉ sao chép ảnh đó."],
+        '⏳ 正在处理图片…': ["⏳ Processing image…", "⏳ Đang xử lý ảnh…"],
+        '💬 补充你的问题（可选，但建议填写）': ["💬 Add your question (optional, but helpful)", "💬 Thêm câu hỏi của bạn (không bắt buộc nhưng nên có)"],
+        '例如：这道题不会做，请帮我分析一下……': ["e.g. I cannot solve this, please walk me through…", "VD: em không làm được bài này, xin thầy hướng dẫn…"],
+        '💡 不知道怎么问？点一下这些小妙招：': ["💡 Not sure what to ask? Tap these quick prompts:", "💡 Chưa biết hỏi gì? Chạm vào các gợi ý này:"],
+        '🔍 讲解解题思路': ["🔍 Explain the approach", "🔍 Giải thích cách làm"],
+        '📚 用到哪些知识点': ["📚 Which concepts are used", "📚 Dùng kiến thức nào"],
+        '📝 分步骤解答': ["📝 Solve step by step", "📝 Giải từng bước"],
+        '🔄 还有其他解法': ["🔄 Any other methods", "🔄 Có cách nào khác"],
+        '❌ 我哪里做错了': ["❌ Where did I go wrong", "❌ Em sai ở đâu"],
+        '✏️ 出一道类似题': ["✏️ Give me a similar problem", "✏️ Ra một bài tương tự"],
+        '🧒 简单易懂地讲': ["🧒 Explain it simply", "🧒 Giải thích đơn giản"],
+        '⚠️ 易错点是什么': ["⚠️ Common mistakes", "⚠️ Lỗi thường gặp"],
+        '请帮我讲解一下这道题的解题思路': ["Please explain the approach to this problem.", "Xin hãy giải thích cách làm bài này."],
+        '这道题用到了哪些知识点？': ["Which concepts does this problem use?", "Bài này dùng kiến thức gì?"],
+        '请分步骤详细解答，并说明每一步的理由': ["Please solve it step by step and explain each step.", "Xin hãy giải chi tiết từng bước và giải thích lý do."],
+        '这道题还有其他解法吗？': ["Is there another way to solve this?", "Có cách giải khác cho bài này không?"],
+        '我哪里做错了？请帮我分析错误原因': ["Where did I go wrong? Please analyze my mistake.", "Em sai ở đâu? Xin hãy phân tích lỗi sai."],
+        '请出一道类似的题目给我练习': ["Please give me a similar problem to practice.", "Xin hãy ra một bài tương tự để em luyện."],
+        '请用简单易懂的方式解释这道题': ["Please explain this problem in a simple way.", "Xin hãy giải thích bài này một cách dễ hiểu."],
+        '这道题的易错点是什么？': ["What are the common mistakes in this problem?", "Bài này dễ sai ở đâu?"],
+        '第二关：问问 AI 小老师': ["Level 2: Ask the AI tutor", "Cấp 2: Hỏi gia sư AI"],
+        '直接问答': ["Direct Q&A", "Hỏi trực tiếp"],
+        '👋 你好呀！在上面拍好题目、写好问题后，点下面的「直接问 AI 小老师」，我就会在这里一步一步给你讲明白～': ["👋 Hi there! Snap a problem or write your question above, then tap \"Ask the AI tutor\" below and I will explain it step by step.", "👋 Chào bạn! Chụp bài hoặc viết câu hỏi ở trên, rồi chạm \"Hỏi gia sư AI\" bên dưới, mình sẽ giải thích từng bước nhé."],
+        '🚀 直接问 AI 小老师': ["🚀 Ask the AI tutor", "🚀 Hỏi gia sư AI"],
+        '⏹ 停止': ["⏹ Stop", "⏹ Dừng"],
+        '🧹 清空': ["🧹 Clear", "🧹 Xóa"],
+        '💾 把回答收进宝库': ["💾 Save answer to vault", "💾 Lưu câu trả lời"],
+        '📋 复制回答': ["📋 Copy answer", "📋 Chép câu trả lời"],
+        '✨ 这里直接调用你配置的 DeepSeek（deepseek-flash，能看懂题目照片），不用复制到别的网站。回答会一口气"写"出来，点 ⏹ 可以中途停下。觉得讲得好就收进宝库，以后能复习、还能出题考你！': ["✨ This uses your DeepSeek (deepseek-flash, it can read problem photos) right here. Answers stream out live; tap ⏹ to stop anytime. Save good answers to your vault for later review and quizzes!", "✨ Trang này dùng trực tiếp DeepSeek của bạn (deepseek-flash có thể đọc ảnh bài). Câu trả lời hiện dần; chạm ⏹ để dừng bất cứ lúc nào. Lưu câu hay vào kho để ôn và làm bài sau!"],
+        '更多 AI（跳到外部网站）': ["More AI (open external sites)", "Thêm AI (mở trang ngoài)"],
+        '可选': ["Optional", "Tùy chọn"],
+        '腾讯元宝': ["Yuanbao", "Yuanbao"],
+        '豆包': ["Doubao", "Doubao"],
+        '✨ 其他智能体': ["✨ Other agents", "✨ AI khác"],
+        '⚙️ 自定义网址：': ["⚙️ Custom URL:", "⚙️ URL tùy chỉnh:"],
+        '给其他智能体填一个网址，例如 https://chat.xxx.com': ["Enter an AI site URL, e.g. https://chat.xxx.com", "Nhập URL AI, ví dụ https://chat.xxx.com"],
+        '📋 只复制文字问题': ["📋 Copy text only", "📋 Chép chữ"],
+        '🖼️ 复制第一张图片': ["🖼️ Copy first image", "🖼️ Chép ảnh đầu"],
+        '🖼️ 逐张复制全部图片': ["🖼️ Copy all images", "🖼️ Chép tất cả ảnh"],
+        '⚡ 点 AI 按钮会自动复制【文字 + 第一张图片】并打开对应网站，到 AI 对话框按 ': ["⚡ Tap an AI button to copy [text + first image] and open the site, then press ", "⚡ Chạm nút AI để chép [chữ + ảnh đầu] và mở trang, rồi nhấn "],
+        '（手机长按粘贴）就能把内容贴进去。': [" (long-press on mobile) to paste.", " (nhấn giữ trên điện thoại) để dán."],
+        '第三关：收进知识宝库': ["Level 3: Save to your vault", "Cấp 3: Cất vào kho tri thức"],
+        '题目 / 知识点标题': ["Question / concept title", "Tiêu đề câu hỏi / kiến thức"],
+        '例如：全等三角形判定定理': ["e.g. Congruent triangle criteria", "VD: Định lý tam giác bằng nhau"],
+        '解答 / 解析（可以把 AI 的回答粘贴过来）': ["Answer / explanation (paste the AI answer here)", "Câu trả lời / giải thích (có thể dán câu trả lời AI)"],
+        '把解题步骤或知识点整理在这里……': ["Write the steps or key points here…", "Viết các bước giải hoặc ý chính ở đây…"],
+        '💾 收进宝库（+15 XP）': ["💾 Save to vault (+15 XP)", "💾 Cất vào kho (+15 XP)"],
+        '复习闯关': ["Review quest", "Ôn tập"],
+        'REVIEW': ["REVIEW", "ÔN TẬP"],
+        '把没掌握的变成掌握的！': ["Turn what you don't know into what you know!", "Biến chưa biết thành đã biết!"],
+        '系统会优先挑你标记"还不熟"的知识点出题': ["The system picks concepts you marked \"not yet familiar\" first.", "Hệ thống ưu tiên kiến thức bạn đánh dấu \"chưa quen\"."],
+        '📚 总知识点 ': ["📚 Total concepts ", "📚 Tổng kiến thức "],
+        '😟 待加强 ': ["😟 Needs work ", "😟 Cần cải thiện "],
+        '✅ 已掌握 ': ["✅ Mastered ", "✅ Đã thuộc "],
+        '✏️ 填空题': ["✏️ Fill in the blank", "✏️ Điền khuyết"],
+        '🔤 选择题': ["🔤 Multiple choice", "🔤 Trắc nghiệm"],
+        '⚖️ 判断题': ["⚖️ True or false", "⚖️ Đúng / Sai"],
+        '🎲 混合闯关': ["🎲 Mixed quest", "🎲 Hỗn hợp"],
+        '💡 在宝库里给每条知识点点星星：1 星=还不熟，3 星=已掌握。闯关答对自动涨星，答错降星回炉，下次优先练！': ["💡 Rate each vault item with stars: 1 star = not familiar, 3 stars = mastered. Correct answers add a star, wrong answers remove one and the item comes back sooner!", "💡 Chạm sao cho từng mục: 1 sao = chưa quen, 3 sao = đã thuộc. Đúng thêm sao, sai trừ sao và sẽ được ôn lại sớm hơn!"],
+        '我的知识宝库': ["My knowledge vault", "Kho tri thức của tôi"],
+        '条': ["items", "mục"],
+        '📝 导出复习笔记': ["📝 Export notes", "📝 Xuất ghi chú"],
+        '💾 备份数据': ["💾 Back up data", "💾 Sao lưu"],
+        '📄 导出文本': ["📄 Export text", "📄 Xuất văn bản"],
+        '📥 导入备份': ["📥 Import backup", "📥 Nhập sao lưu"],
+        '宝库还空空的，去闯关保存第一条知识吧！': ["Your vault is empty. Save your first concept to get started!", "Kho còn trống. Hãy lưu kiến thức đầu tiên nhé!"],
+        '💡 小提示：先拍照、再选一个提问小妙招、然后点 AI 按钮出发！AI 回答后记得收进宝库，升级涨经验～': ["💡 Tip: snap a photo, pick a prompt, then tap an AI button. Save the answer to your vault to earn XP and level up!", "💡 Mẹo: chụp bài, chọn gợi ý, rồi chạm nút AI. Nhớ lưu câu trả lời vào kho để lên cấp!"],
+        '升级啦！': ["Level up!", "Lên cấp!"],
+        '继续闯关 →': ["Keep going →", "Tiếp tục →"],
+        '🎯 复习闯关': ["🎯 Review quest", "🎯 Ôn tập"],
+        '完成': ["Done", "Hoàn thành"],
+        '🙋 我的问题：': ["🙋 My question: ", "🙋 Câu hỏi của tôi: "],
+        '🤔 AI 小老师正在思考': ["🤔 The AI tutor is thinking", "🤔 Gia sư AI đang suy nghĩ"],
+        '🔄 没连稳，正在自动重试（第 ': ["🔄 Connection unstable, retrying (attempt ", "🔄 Kết nối chưa ổn, đang thử lại (lần "],
+        ' 次）': [")", ")"],
+        '（已停止）': [" (stopped)", " (đã dừng)"],
+        '🎉 答对了！掌握度 +1 星，+5 XP': ["🎉 Correct! +1 star, +5 XP", "🎉 Đúng rồi! +1 sao, +5 XP"],
+        '😅 答错了，已降 1 星，下次会优先练这道题': ["😅 Not quite. -1 star; this one will come back sooner.", "😅 Chưa đúng. -1 sao; bài này sẽ sớm được ôn lại."],
+        '正确答案：': ["Correct answer: ", "Đáp án đúng: "],
+        '知识点：': ["Concept: ", "Kiến thức: "],
+        '解析：': ["Explanation: ", "Giải thích: "],
+        '闯关完成！': ["Quest complete!", "Hoàn thành!"],
+        '答对 ': ["Correct: ", "Đúng: "],
+        ' 题，正确率 ': [" questions, accuracy ", " câu, tỷ lệ đúng "],
+        '太棒了，掌握得很牢！': ["Excellent, you have mastered it!", "Tuyệt vời, bạn đã nắm chắc!"],
+        '不错，继续加油！': ["Good job, keep going!", "Tốt lắm, tiếp tục cố nhé!"],
+        '别灰心，答错的题已经降星，下次会优先练～': ["Don't worry, wrong answers lost a star and will return sooner.", "Đừng nản, câu sai đã trừ sao và sẽ sớm được ôn lại."],
+        '🔄 再来一轮': ["🔄 Another round", "🔄 Chơi lại"],
+        '🏅 解锁新勋章：': ["🏅 New badge unlocked: ", "🏅 Mở khóa huy hiệu: "],
+        '👋 今天也来学习啦！签到 <b>+10 XP</b>，连续 <b>': ["👋 Welcome back! Daily check-in <b>+10 XP</b>, streak <b>", "👋 Hôm nay lại học nhé! Điểm danh <b>+10 XP</b>, chuỗi <b>"],
+        '</b> 天～': ["</b> days～", "</b> ngày～"],
+        '保存失败，可能是浏览器存储空间已满。': ["Save failed. Browser storage may be full.", "Lưu thất bại. Bộ nhớ trình duyệt có thể đã đầy."],
+        '确定要删除这条知识点吗？': ["Delete this concept?", "Xóa mục kiến thức này?"],
+        '🗑️ 已删除这条知识点': ["🗑️ Concept deleted", "🗑️ Đã xóa mục kiến thức"],
+        '💎 已收进宝库！<b>+15 XP</b>，真棒！': ["💎 Saved to vault! <b>+15 XP</b>, great job!", "💎 Đã cất vào kho! <b>+15 XP</b>, giỏi quá!"],
+        '请填写题目/知识点标题，或在上方提问框中输入问题': ["Please enter a title, or type your question above.", "Xin nhập tiêu đề hoặc gõ câu hỏi ở trên."],
+        '请填写解答或解析内容': ["Please enter the answer or explanation.", "Xin nhập câu trả lời hoặc giải thích."],
+        '📝 复习笔记已导出（Markdown）': ["📝 Notes exported (Markdown)", "📝 Đã xuất ghi chú (Markdown)"],
+        '💾 备份已导出，记得保存好这个文件哦': ["💾 Backup exported, keep the file safe!", "💾 Đã xuất sao lưu, hãy giữ file cẩn thận!"],
+        '📄 文本文件已导出': ["📄 Text file exported", "📄 Đã xuất văn bản"],
+        '📥 导入成功！新增 <b>': ["📥 Imported! Added <b>", "📥 Nhập thành công! Thêm <b>"],
+        '导入失败：文件不是有效的备份文件。': ["Import failed: not a valid backup file.", "Nhập thất bại: file sao lưu không hợp lệ."],
+        '✅ 标记为已掌握！': ["✅ Marked as mastered!", "✅ Đã đánh dấu đã thuộc!"],
+        '📖 标记为熟悉中': ["📖 Marked as familiar", "📖 Đã đánh dấu đang quen"],
+        '😟 标记为待加强，闯关会优先练它': ["😟 Marked as needs work; it will come back sooner.", "😟 Đã đánh dấu cần cải thiện; sẽ sớm được ôn lại."],
+        '宝库还是空的，先保存知识点再来闯关吧～': ["Your vault is empty. Save a concept first!", "Kho còn trống. Hãy lưu kiến thức trước nhé!"],
+        '先填上答案再提交哦': ["Enter an answer before submitting.", "Hãy nhập đáp án trước khi gửi."],
+        '先选一个答案再提交哦': ["Pick an answer before submitting.", "Hãy chọn đáp án trước khi gửi."],
+        '🎯 闯关完成！答对 ': ["🎯 Quest complete! Correct: ", "🎯 Hoàn thành! Đúng: "],
+        ' 题，+10 XP': [" questions, +10 XP", " câu, +10 XP"],
+        '⚠️ 当前浏览器不支持复制图片，请手动把图片发给 AI': ["⚠️ This browser cannot copy images. Please send the image manually.", "⚠️ Trình duyệt không chép được ảnh. Hãy gửi ảnh thủ công."],
+        '🖼️ 第 ': ["🖼️ Image ", "🖼️ Ảnh "],
+        ' 张图片已复制，去 AI 对话框粘贴吧！': [" copied. Paste it in the AI chat!", " đã được chép. Dán vào AI nhé!"],
+        '⚠️ 复制图片失败，请手动把图片发给 AI': ["⚠️ Could not copy the image. Please send it manually.", "⚠️ Không chép được ảnh. Hãy gửi thủ công."],
+        '请先拍照上传题目，或者写下你的问题': ["Please upload a problem photo or write your question.", "Hãy chụp bài hoặc viết câu hỏi của bạn."],
+        '还没有配置 DeepSeek Key，可以先用下方外部 AI': ["DeepSeek key is not set; you can use the external AI below.", "Chưa cấu hình DeepSeek; bạn có thể dùng AI bên dưới."],
+        '请先拍照上传题目，或者输入文字问题。': ["Please upload a problem photo or enter a question.", "Hãy chụp bài hoặc nhập câu hỏi."],
+        '⚠️ 请先在上面的"自定义网址"框里填入 AI 网站地址': ["⚠️ Please enter an AI site URL in the custom URL box above.", "⚠️ Hãy nhập网址 AI vào ô ở trên."],
+        '！文字和第一张图片已复制，粘贴试试～': ["! Text and first image copied, try pasting～", "! Đã chép chữ và ảnh đầu, hãy dán thử～"],
+        '✅ 文字已复制！图片请点 📋 按钮复制后再粘贴': ["✅ Text copied! Tap 📋 on an image to copy it too.", "✅ Đã chép chữ! Chạm 📋 trên ảnh để chép ảnh."],
+        '⚠️ 自动复制失败，请手动复制内容': ["⚠️ Auto-copy failed. Please copy manually.", "⚠️ Tự chép thất bại. Hãy chép thủ công."],
+        '还没有上传图片哦': ["No image uploaded yet.", "Chưa có ảnh nào."],
+        '📚 共 ': ["📚 Total ", "📚 Tổng "],
+        ' 张图片，会依次复制。每复制一张就去 AI 粘贴一次，按提示操作～': [" images. They will be copied one by one; paste each in the AI chat as prompted～", " ảnh. Sẽ chép từng ảnh; hãy dán từng ảnh vào AI theo hướng dẫn～"],
+        ' 张图片已复制！\n\n请现在去 AI 对话框按 Ctrl+V 粘贴这一张。\n粘贴完成后点"确定"，继续复制第 ': [" copied!\n\nPaste it in the AI chat with Ctrl+V now.\nAfter pasting, click OK to copy image ", " đã được chép!\n\nHãy dán vào AI bằng Ctrl+V ngay.\nSau khi dán, bấm OK để chép ảnh "],
+        ' 张。': [" .", " ."],
+        '🎒 已切换到「': ["🎒 Switched to ", "🎒 Đã chuyển sang "],
+        '」，AI 小老师会按这个年级来讲题～': [" — the AI tutor will adapt to this grade～", " — gia sư AI sẽ dạy theo lớp này～"],
+        '还没有可保存的回答': ["No answer to save yet.", "Chưa có câu trả lời để lưu."],
+        '📝 问题和回答已填好，确认后点「收进宝库」即可': ["📝 Question and answer are filled in. Confirm and tap Save to vault.", "📝 Đã điền câu hỏi và câu trả lời. Xác nhận rồi chạm Cất vào kho."],
+        '还没有可复制的回答': ["No answer to copy yet.", "Chưa có câu trả lời để chép."],
+        '📋 回答已复制！': ["📋 Answer copied!", "📋 Đã chép câu trả lời!"],
+        '⚠️ 复制失败': ["⚠️ Copy failed", "⚠️ Chép thất bại"],
+        '请先输入问题或上传图片': ["Please enter a question or upload an image.", "Hãy nhập câu hỏi hoặc tải ảnh."],
+        '⚠️ 复制失败，请手动复制': ["⚠️ Copy failed. Please copy manually.", "⚠️ Chép thất bại. Hãy chép thủ công."],
+        '🚀 出发去 <b>': ["🚀 Opening <b>", "🚀 Đang mở <b>"],
+        '✅ 已复制 <b>文字问题 + 第一张图片</b>，并打开 <b>': ["✅ Copied <b>question + first image</b> and opened <b>", "✅ Đã chép <b>câu hỏi + ảnh đầu</b> và mở <b>"],
+        '！去对话框按 <b>Ctrl+V</b>（手机长按粘贴）试试～<br>还有更多图片？点图片上的 📋 可单独复制这一张。': ["! Press <b>Ctrl+V</b> (long-press on mobile) to paste～<br>More images? Tap 📋 on each one.", "! Nhấn <b>Ctrl+V</b> (nhấn giữ trên điện thoại) để dán～<br>Thêm ảnh? Chạm 📋 trên từng ảnh."],
+        '✅ 文字问题已复制，已打开 <b>': ["✅ Question copied, opened <b>", "✅ Đã chép câu hỏi, mở <b>"],
+        '。图片请点图片上的 📋 或下方"复制图片"按钮，再粘贴到对话框。': [". Tap 📋 on an image or the copy button below, then paste.", ". Chạm 📋 trên ảnh hoặc nút bên dưới, rồi dán."],
+        '⚠️ 自动复制失败，请手动选中问题文字复制，图片请点 📋 按钮复制。': ["⚠️ Auto-copy failed. Select the text manually and tap 📋 for images.", "⚠️ Tự chép thất bại. Hãy chép chữ thủ công và chạm 📋 cho ảnh."],
+        '还有更多图片？点图片上的 📋 逐张复制粘贴即可。': ["More images? Tap 📋 on each one to copy and paste.", "Thêm ảnh? Chạm 📋 từng ảnh để chép và dán."],
+        '⏳ AI 小老师正在上线…正在检查网络，请稍候': ["⏳ AI tutor is coming online… checking network", "⏳ Gia sư AI đang khởi động… kiểm tra mạng"],
+        '⚠️ AI 模块没加载成功。请检查网络后点这里 ': ["⚠️ AI module failed to load. Check your network then ", "⚠️ Không tải được AI. Kiểm tra mạng rồi "],
+        '刷新页面': ["refresh the page", "tải lại trang"],
+        '；外部 AI 跳转仍可正常使用。': ["; external AI links still work.", "; các liên kết AI ngoài vẫn dùng được."],
+        '⚠️ 暂时没有可用的 AI 模型，请稍后再问。外部 AI 跳转仍可正常使用。': ["⚠️ No AI model available right now. Please try later; external AI links still work.", "⚠️ Hiện không có mô hình AI. Thử sau nhé; AI ngoài vẫn dùng được."],
+        '⚠️ AI 小老师暂时没连上。可以稍后点「直接问 AI 小老师」重试，或换用下方外部 AI。': ["⚠️ AI tutor is unavailable. Try again later or use the external AI below.", "⚠️ Gia sư AI chưa kết nối. Thử lại sau hoặc dùng AI bên dưới."],
+        '📡 好像断网了，请连上网络后再问；外部 AI 跳转也可正常使用。': ["📡 You seem offline. Reconnect and try again; external AI still works.", "📡 Có vẻ mất mạng. Hãy kết nối lại; AI ngoài vẫn dùng được."],
+        '📡 网络已恢复，正在重新连接 AI 小老师…': ["📡 Network is back, reconnecting the AI tutor…", "📡 Đã có mạng lại, đang kết nối lại AI…"],
+        '📡 网络已恢复，DeepSeek 可以继续使用～': ["📡 Network is back; DeepSeek is ready～", "📡 Đã có mạng lại; dùng DeepSeek được rồi～"],
+        '还没有配置 DeepSeek API Key。请用文本编辑器打开 index2.html，在脚本顶部 DEEPSEEK_API_KEY 处填入你的 Key；外部 AI 跳转仍可正常使用。': ["DeepSeek API key is missing. Open index2.html in a text editor and fill in DEEPSEEK_API_KEY near the top of the script; external AI links still work.", "Chưa có khóa API DeepSeek. Mở index2.html bằng trình soạn thảo và điền DEEPSEEK_API_KEY ở đầu script; AI ngoài vẫn dùng được."],
+        'AI 小老师还没连上，可以稍后重试或用外部 AI': ["AI tutor is not connected; retry later or use external AI", "Gia sư AI chưa kết nối; thử sau hoặc dùng AI ngoài"],
+        '📝 问题和回答已填好，确认后点「收进宝库」即可': ["📝 Question and answer are filled in. Confirm and tap Save to vault.", "📝 Đã điền câu hỏi và câu trả lời. Xác nhận rồi chạm Cất vào kho."],
+        '升级到 Lv.': ["Level up to Lv.", "Lên cấp Lv."],
+        '新称号：': ["New title: ", "Danh hiệu mới: "],
+        '，继续加油！': [" — keep going!", " — cố lên!"],
+        '🎒 已切换语言：': ["🎒 Language switched to ", "🎒 Đã đổi ngôn ngữ sang "],
+        '，界面和 AI 讲解都会跟着变～': [" — the interface and AI explanations will follow～", " — giao diện và lời giải AI sẽ theo ngôn ngữ này～"],
+        '☁️': ["☁️", "☁️"],
+        '条知识点': [" concepts", " kiến thức"],
+        '小学': ["Primary", "Tiểu học"],
+        '初一': ["Grade 6", "Lớp 6"],
+        '初二': ["Grade 7", "Lớp 7"],
+        '初三': ["Grade 8", "Lớp 8"],
+        '高一': ["Grade 9", "Lớp 9"],
+        '高二': ["Grade 10", "Lớp 10"],
+        '高三': ["Grade 11", "Lớp 11"],
+        '未命名题目': ["Untitled", "Chưa đặt tên"],
+        '暂无解答': ["No answer yet", "Chưa có câu trả lời"],
+        '未知时间': ["Unknown time", "Không rõ thời gian"],
+        '待加强': ["Needs work", "Cần cải thiện"],
+        '熟悉中': ["Familiar", "Đang quen"],
+        '已掌握': ["Mastered", "Đã thuộc"],
+        '删除这条知识点': ["Delete this concept", "Xóa mục kiến thức này"],
+        '🗑️ 删除': ["🗑️ Delete", "🗑️ Xóa"],
+        '点星星标记掌握度：1星=还不熟，3星=已掌握': ["Tap stars to rate mastery: 1 = not familiar, 3 = mastered", "Chạm sao để đánh giá: 1 = chưa quen, 3 = đã thuộc"],
+        '🔄 再问一次': ["🔄 Ask again", "🔄 Hỏi lại"],
+        '再问一次': ["Ask again", "Hỏi lại"],
+        '🔄 再来一轮': ["🔄 Another round", "🔄 Chơi lại"],
+        '✅ 提交答案': ["✅ Submit answer", "✅ Gửi đáp án"],
+        '下一题 →': ["Next question →", "Câu tiếp →"],
+        '在这里填上你的答案…': ["Type your answer here…", "Nhập đáp án ở đây…"],
+        '下面这个说法对吗？': ["Is this statement correct?", "Câu nói này đúng không?"],
+        '根据知识点，选出对应的关键内容：': ["Choose the key idea that matches the concept:", "Chọn ý chính phù hợp với kiến thức:"],
+        '✅ 正确': ["✅ True", "✅ Đúng"],
+        '❌ 错误': ["❌ False", "❌ Sai"],
+        '✏️ 填空闯关': ["✏️ Fill-in quest", "✏️ Điền khuyết"],
+        '🔤 选择闯关': ["🔤 Choice quest", "🔤 Trắc nghiệm"],
+        '⚖️ 判断闯关': ["⚖️ True/false quest", "⚖️ Đúng/Sai"],
+        '🎲 混合闯关': ["🎲 Mixed quest", "🎲 Hỗn hợp"],
+        '第 ': ["Q ", "Câu "],
+        ' 题': ["", ""],
+        '👋 已清空，写好新问题再问我吧～': ["👋 Cleared. Write a new question and ask me～", "👋 Đã xóa. Viết câu hỏi mới và hỏi mình nhé～"],
+        '初出茅庐': ["First Steps", "Khởi đầu"],
+        '勇敢提问': ["Brave Asker", "Hỏi dũng cảm"],
+        '知识收藏家': ["Knowledge Collector", "Người sưu tập tri thức"],
+        '宝库管理员': ["Vault Keeper", "Thủ kho"],
+        '知识小王者': ["Knowledge Prince", "Vương tri thức"],
+        '未雨绸缪': ["Well Prepared", "Phòng bị từ sớm"],
+        '坚持达人': ["Streak Master", "Chuyên gia kiên trì"],
+        '闯关新星': ["Quest Rookie", "Ngôi sao ôn tập"],
+        '复习达人': ["Review Pro", "Chuyên gia ôn tập"],
+        '拍下第一道难题': ["Snap your first problem", "Chụp bài khó đầu tiên"],
+        '第一次请教 AI 小老师': ["Ask the AI tutor for the first time", "Hỏi gia sư AI lần đầu"],
+        '保存第一条知识点': ["Save your first concept", "Lưu kiến thức đầu tiên"],
+        '保存 5 条知识点': ["Save 5 concepts", "Lưu 5 kiến thức"],
+        '保存 20 条知识点': ["Save 20 concepts", "Lưu 20 kiến thức"],
+        '第一次备份知识宝库': ["Back up your vault for the first time", "Sao lưu kho tri thức lần đầu"],
+        '连续 3 天来学习': ["Study 3 days in a row", "Học 3 ngày liên tiếp"],
+        '完成第一次复习闯关': ["Complete your first review quest", "Hoàn thành bài ôn tập đầu tiên"],
+        '累计完成 5 次复习闯关': ["Complete 5 review quests", "Hoàn thành 5 bài ôn tập"]
+    };
+    const I18N_KEYS = Object.keys(UI_TEXT).sort((a, b) => b.length - a.length);
+    const LANG_IDX = { en: 0, vi: 1 }; // 字典值是 [英文, 越南语] 数组，需用数字下标读取
+    function translateText(str) {
+        if (currentLang === 'zh' || !str) return str;
+        const idx = LANG_IDX[currentLang];
+        if (idx === undefined) return str;
+        let out = String(str);
+        for (const k of I18N_KEYS) {
+            if (out.indexOf(k) !== -1) {
+                const val = UI_TEXT[k][idx];
+                if (val !== undefined && val !== null) out = out.split(k).join(String(val));
+            }
+        }
+        return out;
+    }
+    const i18nOriginals = new WeakMap();
+    function applyLanguage(root) {
+        const target = root || document.body;
+        if (!target) return;
+        const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                const p = node.parentElement;
+                if (!p || p.closest('script, style, .ai-live, .knowledge-answer, .my-question')) return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        let n;
+        while ((n = walker.nextNode())) {
+            if (!i18nOriginals.has(n)) i18nOriginals.set(n, n.nodeValue);
+            n.nodeValue = translateText(i18nOriginals.get(n));
+        }
+        const attrs = ['placeholder', 'title', 'aria-label', 'data-prompt'];
+        const all = target.querySelectorAll ? Array.from(target.querySelectorAll('*')) : [];
+        if (target.querySelectorAll) all.unshift(target);
+        all.forEach(el => {
+            if (!i18nOriginals.has(el)) {
+                const orig = {};
+                attrs.forEach(a => { if (el.hasAttribute && el.hasAttribute(a)) orig[a] = el.getAttribute(a); });
+                i18nOriginals.set(el, orig);
+            }
+            const orig = i18nOriginals.get(el);
+            attrs.forEach(a => { if (Object.prototype.hasOwnProperty.call(orig, a)) el.setAttribute(a, translateText(orig[a])); });
+        });
+        document.title = translateText('学习助手');
+    }
+
+    function systemPrompt() {
+        const g = gradeName();
+        if (currentLang === 'en') {
+            return 'You are a patient, friendly tutor for a ' + g + ' student. Explain in simple, step-by-step English with reasons and everyday analogies. Keep everything within the ' + g + ' curriculum. Read the image carefully if a problem photo is attached. At the end, add a short summary, common mistakes, and a plain-text glossary of 3-5 key terms in Chinese / English / Vietnamese. Encourage the student warmly. Do not use Markdown tables.';
+        }
+        if (currentLang === 'vi') {
+            return 'Bạn là gia sư kiên nhẫn, thân thiện cho học sinh ' + g + '. Hãy giải thích bằng tiếng Việt dễ hiểu, từng bước có lý do và ví dụ đời thường. Nội dung phải phù hợp chương trình ' + g + '. Nếu có ảnh bài, hãy đọc kỹ trước khi giải. Cuối cùng thêm tóm tắt, lỗi thường gặp và bảng thuật ngữ 3-5 từ bằng tiếng Trung / tiếng Anh / tiếng Việt dưới dạng văn bản thuần. Khuyến khích học sinh nhẹ nhàng. Không dùng bảng Markdown.';
+        }
+        return '你是一位耐心、亲切的' + g + '家教老师，正在辅导一名' + g + '学生。请用简单易懂的中文分步骤讲解思路和理由，善用生活化比喻，内容符合' + g + '知识范围。如果题目是图片，请仔细读图后再解答。讲解完给出关键知识点总结、易错点提醒，并用纯文本列出 3–5 个关键术语的中文 / English / Tiếng Việt 三语对照。语气温暖鼓励学生。不要使用 Markdown 表格。';
+    }
+    let aiReady = false;
+    let aiAbortController = null;
+    let lastAiAnswer = '';
+    let lastAiQuestion = '';
+    let aiInitPromise = null;   // 防止并发重复检查
+
+    function setAiStatus(msg) {
+        if (!msg) { aiInitStatus.style.display = 'none'; return; }
+        aiInitStatus.style.display = 'block';
+        aiInitStatus.className = 'ai-status warn';
+        aiInitStatus.innerHTML = translateText(msg);
+        applyLanguage(aiInitStatus);
+    }
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    // 检查 Key 是否已配置；返回 true 表示可用
+    async function ensureAiReady() {
+        if (aiReady) return true;
+        if (aiInitPromise) return aiInitPromise;
+        aiInitPromise = (async () => {
+            const key = (DEEPSEEK_API_KEY || '').trim();
+            if (key.length < 10) {
+                setAiStatus('⚠️ 还没有配置 DeepSeek API Key。请用文本编辑器打开 index2.html，在脚本顶部 DEEPSEEK_API_KEY 处填入你的 Key；外部 AI 跳转仍可正常使用。');
+                return false;
+            }
+            aiReady = true;
+            setAiStatus('');
+            return true;
+        })();
+        try { return await aiInitPromise; }
+        finally { aiInitPromise = null; }
+    }
+
+    // 网络恢复提示（DeepSeek 无需重新初始化）
+    window.addEventListener('online', () => {
+        setAiStatus('📡 网络已恢复，DeepSeek 可以继续使用～');
+        setTimeout(() => setAiStatus(''), 2000);
     });
-}
+
+    // ---------- 工具 ----------
+    function todayStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function fileDateStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+    }
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showToast(msg, type) {
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type || '');
+        el.innerHTML = translateText(msg);
+        applyLanguage(el);
+        toastContainer.appendChild(el);
+        setTimeout(() => el.classList.add('out'), 4200);
+        setTimeout(() => el.remove(), 4700);
+    }
+
+    function showReward(emoji, title, text) {
+        $('rewardEmoji').textContent = emoji;
+        $('rewardTitle').textContent = translateText(title);
+        $('rewardText').textContent = translateText(text);
+        rewardModal.classList.add('show');
+        const content = rewardModal.querySelector('.reward-content');
+        const chars = ['🎉','⭐','✨','🎊','🌟','💫','🎈','🏆'];
+        for (let i = 0; i < 14; i++) {
+            const c = document.createElement('span');
+            c.className = 'confetti';
+            c.textContent = chars[i % chars.length];
+            c.style.left = (6 + Math.random() * 88) + '%';
+            c.style.top = (-10 - Math.random() * 40) + 'px';
+            c.style.animationDelay = (Math.random() * 0.5) + 's';
+            content.appendChild(c);
+            setTimeout(() => c.remove(), 2600);
+        }
+    }
+    $('rewardCloseBtn').addEventListener('click', () => rewardModal.classList.remove('show'));
+    rewardModal.addEventListener('click', (e) => { if (e.target === rewardModal) rewardModal.classList.remove('show'); });
+
+    // ---------- 游戏化数据 ----------
+    function loadStats() {
+        const defaultStats = { xp: 0, achievements: [], lastActive: '', streak: 0, asks: 0 };
+        try {
+            const raw = localStorage.getItem(STATS_KEY);
+            if (!raw) return defaultStats;
+            return Object.assign(defaultStats, JSON.parse(raw));
+        } catch (e) { return defaultStats; }
+    }
+    function saveStats(stats) {
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) { console.warn(e); }
+    }
+    function levelFromXP(xp) { return Math.floor(xp / 100) + 1; }
+    function titleForLevel(lv) { return LEVEL_TITLES[Math.min(lv - 1, LEVEL_TITLES.length - 1)]; }
+
+    function renderHUD() {
+        const stats = loadStats();
+        const lv = levelFromXP(stats.xp);
+        const cur = stats.xp % 100;
+        $('levelNum').textContent = lv;
+        $('levelTitle').textContent = translateText(titleForLevel(lv));
+        $('xpFill').style.width = cur + '%';
+        $('xpText').textContent = currentLang === 'zh' ? (cur + ' / 100 XP（累计 ' + stats.xp + '）')
+            : currentLang === 'en' ? (cur + ' / 100 XP (total ' + stats.xp + ')')
+            : (cur + ' / 100 XP (tổng ' + stats.xp + ')');
+        $('streakDays').textContent = stats.streak;
+        renderBadges(stats);
+    }
+
+    function renderBadges(stats) {
+        const bar = $('badgesBar');
+        bar.innerHTML = '<span class="badges-label">🏅 我的勋章</span>';
+        Object.keys(ACHIEVEMENTS).forEach((key) => {
+            const a = ACHIEVEMENTS[key];
+            const unlocked = stats.achievements.includes(key);
+            const el = document.createElement('span');
+            el.className = 'badge-item' + (unlocked ? '' : ' locked');
+            el.title = translateText(a.desc);
+            el.innerHTML = '<span class="ico">' + (unlocked ? a.icon : '🔒') + '</span>' + translateText(a.name);
+            bar.appendChild(el);
+        });
+        applyLanguage(bar);
+    }
+
+    function unlockAchievement(key) {
+        if (!ACHIEVEMENTS[key]) return;
+        const stats = loadStats();
+        if (stats.achievements.includes(key)) return;
+        stats.achievements.push(key);
+        saveStats(stats);
+        renderHUD();
+        const a = ACHIEVEMENTS[key];
+        showToast('🏅 解锁新勋章：<b>' + a.icon + ' ' + translateText(a.name) + '</b><br>' + translateText(a.desc), 'success');
+        const badgeEls = $('badgesBar').querySelectorAll('.badge-item');
+        const idx = Object.keys(ACHIEVEMENTS).indexOf(key);
+        if (badgeEls[idx]) {
+            badgeEls[idx].classList.add('pop');
+            setTimeout(() => badgeEls[idx].classList.remove('pop'), 700);
+        }
+    }
+
+    function addXP(amount) {
+        const stats = loadStats();
+        const oldLevel = levelFromXP(stats.xp);
+        stats.xp += amount;
+        saveStats(stats);
+        renderHUD();
+        const newLevel = levelFromXP(stats.xp);
+        if (newLevel > oldLevel) {
+            showReward('🎉', '升级到 Lv.' + newLevel + '！', '新称号：' + titleForLevel(newLevel) + '，继续加油！');
+        }
+    }
+
+    function checkDailyLogin() {
+        const stats = loadStats();
+        const today = todayStr();
+        if (stats.lastActive === today) return;
+        const yesterday = new Date(Date.now() - 86400000);
+        const yStr = yesterday.getFullYear() + '-' + String(yesterday.getMonth() + 1).padStart(2, '0') + '-' + String(yesterday.getDate()).padStart(2, '0');
+        stats.streak = (stats.lastActive === yStr) ? (stats.streak + 1) : 1;
+        stats.lastActive = today;
+        stats.xp += 10;
+        saveStats(stats);
+        renderHUD();
+        if (stats.streak >= 3) unlockAchievement('streak_3');
+        showToast('👋 今天也来学习啦！签到 <b>+10 XP</b>，连续 <b>' + stats.streak + '</b> 天～', 'success');
+    }
+
+    // ---------- 知识库 ----------
+    function loadKnowledge() {
+        try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (!stored) return [];
+            const data = JSON.parse(stored);
+            return Array.isArray(data) ? data : [];
+        } catch (e) { console.warn('读取知识库失败', e); return []; }
+    }
+    function saveKnowledgeToStorage(items) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {
+            alert(translateText('保存失败，可能是浏览器存储空间已满。'));
+            console.error(e);
+        }
+    }
+    function renderKnowledgeList() {
+        const items = loadKnowledge();
+        knowledgeCountEl.textContent = translateText(items.length + ' 条');
+        if (items.length === 0) {
+            knowledgeListEl.innerHTML = '<div class="empty-message"><span class="big">🌱</span>宝库还空空的，去闯关保存第一条知识吧！</div>';
+            applyLanguage(knowledgeListEl);
+            return;
+        }
+        const sorted = [...items].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        let html = '';
+        sorted.forEach((item) => {
+            const q = escapeHtml(item.question || '未命名题目');
+            const a = escapeHtml(item.answer || '暂无解答');
+            const dateLocale = currentLang === 'en' ? 'en-US' : currentLang === 'vi' ? 'vi-VN' : 'zh-CN';
+            const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString(dateLocale, { hour12: false }) : translateText('未知时间');
+            const mastery = item.mastery || 1;
+            const stars = [1,2,3].map(s => '<button class="star-btn' + (s <= mastery ? ' on' : '') + '" data-id="' + escapeHtml(item.id) + '" data-star="' + s + '" title="点星星标记掌握度：1星=还不熟，3星=已掌握">⭐</button>').join('');
+            const label = mastery === 1 ? '<span class="mastery-label weak">待加强</span>' : mastery === 2 ? '<span class="mastery-label mid">熟悉中</span>' : '<span class="mastery-label strong">已掌握</span>';
+            html += '<div class="knowledge-item" data-id="' + escapeHtml(item.id) + '">' +
+                '<div class="knowledge-question"><span>💎 ' + q + '</span><span class="tag">' + dateStr + '</span></div>' +
+                '<div class="knowledge-answer">' + a.replace(/\n/g, '<br>') + '</div>' +
+                '<div class="knowledge-meta"><span>' + label + '</span><span class="mastery-stars">' + stars + '</span><button class="delete-btn" data-id="' + escapeHtml(item.id) + '" title="删除这条知识点">🗑️ 删除</button></div>' +
+                '</div>';
+        });
+        knowledgeListEl.innerHTML = html;
+        applyLanguage(knowledgeListEl);
+        knowledgeListEl.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => deleteKnowledgeItem(e.currentTarget.dataset.id));
+        });
+        knowledgeListEl.querySelectorAll('.star-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => setMastery(e.currentTarget.dataset.id, parseInt(e.currentTarget.dataset.star, 10)));
+        });
+        updateReviewStats();
+    }
+    function deleteKnowledgeItem(id) {
+        if (!confirm(translateText('确定要删除这条知识点吗？'))) return;
+        saveKnowledgeToStorage(loadKnowledge().filter(item => item.id !== id));
+        renderKnowledgeList();
+        showToast('🗑️ 已删除这条知识点', 'warn');
+    }
+    function addKnowledge(question, answer) {
+        const items = loadKnowledge();
+        items.push({
+            id: 'k_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+            question: question.trim(),
+            answer: answer.trim(),
+            createdAt: Date.now(),
+            mastery: 1
+        });
+        saveKnowledgeToStorage(items);
+        renderKnowledgeList();
+        saveQuestionInput.value = '';
+        saveAnswerInput.value = '';
+        addXP(15);
+        showToast('💎 已收进宝库！<b>+15 XP</b>，真棒！', 'success');
+        if (items.length === 1) unlockAchievement('first_save');
+        if (items.length >= 5) unlockAchievement('save_5');
+        if (items.length >= 20) unlockAchievement('save_20');
+    }
+    function handleSaveWithSmartFill() {
+        let question = saveQuestionInput.value.trim();
+        let answer = saveAnswerInput.value.trim();
+        if (!question && questionInput.value.trim()) {
+            question = questionInput.value.trim();
+            saveQuestionInput.value = question;
+        }
+        if (!question) { alert(translateText('请填写题目/知识点标题，或在上方提问框中输入问题')); return; }
+        if (!answer) { alert(translateText('请填写解答或解析内容')); return; }
+        addKnowledge(question, answer);
+    }
+
+    // ---------- 导出 / 导入 ----------
+    function downloadFile(content, filename, mime) {
+        try {
+            const blob = new Blob([content], { type: mime + ';charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            return true;
+        } catch (e) { console.error(e); return false; }
+    }
+    function sortedItems() {
+        return [...loadKnowledge()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+    function exportMarkdown() {
+        const items = sortedItems();
+        let md = '# 📚 我的知识宝库\n\n';
+        md += '> 导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }) + '\n';
+        md += '> 共 ' + items.length + ' 条知识点 · 学习助手\n\n---\n\n';
+        items.forEach((item, i) => {
+            const date = item.createdAt ? new Date(item.createdAt).toLocaleString('zh-CN', { hour12: false }) : '未知时间';
+            md += '## ' + (i + 1) + '. ' + (item.question || '未命名题目') + '\n\n';
+            md += (item.answer || '暂无解答') + '\n\n';
+            md += '<sub>记录于 ' + date + ' · 掌握度：' + '⭐'.repeat(item.mastery || 1) + '</sub>\n\n---\n\n';
+        });
+        if (downloadFile(md, '学习助手_复习笔记_' + fileDateStr() + '.md', 'text/markdown')) {
+            unlockAchievement('first_export');
+            showToast('📝 复习笔记已导出（Markdown）', 'success');
+        }
+    }
+    function exportJSON() {
+        const payload = {
+            app: '学习助手',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            count: loadKnowledge().length,
+            items: loadKnowledge()
+        };
+        if (downloadFile(JSON.stringify(payload, null, 2), '学习助手_备份_' + fileDateStr() + '.json', 'application/json')) {
+            unlockAchievement('first_export');
+            showToast('💾 备份已导出，记得保存好这个文件哦', 'success');
+        }
+    }
+    function exportTXT() {
+        const items = sortedItems();
+        let txt = '我的知识宝库（学习助手）\n导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }) + '\n共 ' + items.length + ' 条\n\n';
+        txt += '='.repeat(40) + '\n\n';
+        items.forEach((item, i) => {
+            const date = item.createdAt ? new Date(item.createdAt).toLocaleString('zh-CN', { hour12: false }) : '未知时间';
+            txt += (i + 1) + '. ' + (item.question || '未命名题目') + '\n';
+            txt += '   [' + date + ']\n';
+            txt += (item.answer || '暂无解答') + '\n\n';
+            txt += '-'.repeat(40) + '\n\n';
+        });
+        if (downloadFile(txt, '学习助手_知识点_' + fileDateStr() + '.txt', 'text/plain')) {
+            unlockAchievement('first_export');
+            showToast('📄 文本文件已导出', 'success');
+        }
+    }
+    function importJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                const incoming = Array.isArray(data) ? data : data.items;
+                if (!Array.isArray(incoming)) throw new Error('格式不正确');
+                const existing = loadKnowledge();
+                const existingIds = new Set(existing.map(x => x.id));
+                let added = 0;
+                incoming.forEach(item => {
+                    if (!item || !item.question || !item.answer) return;
+                    const copy = {
+                        id: item.id && !existingIds.has(item.id) ? item.id : 'k_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                        question: String(item.question),
+                        answer: String(item.answer),
+                        createdAt: item.createdAt || Date.now(),
+                        mastery: item.mastery || 1
+                    };
+                    existingIds.add(copy.id);
+                    existing.push(copy);
+                    added++;
+                });
+                saveKnowledgeToStorage(existing);
+                renderKnowledgeList();
+                showToast('📥 导入成功！新增 <b>' + added + '</b> 条知识点', 'success');
+            } catch (err) {
+                alert(translateText('导入失败：文件不是有效的备份文件。\n') + err.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // ---------- 复习闯关 ----------
+    function getMastery(item) { return item.mastery || 1; }
+
+    function setMastery(id, star) {
+        const items = loadKnowledge();
+        const item = items.find(x => x.id === id);
+        if (!item) return;
+        item.mastery = star;
+        saveKnowledgeToStorage(items);
+        renderKnowledgeList();
+        showToast(star === 3 ? '✅ 标记为已掌握！' : star === 2 ? '📖 标记为熟悉中' : '😟 标记为待加强，闯关会优先练它', 'success');
+    }
+
+    function updateReviewStats() {
+        const items = loadKnowledge();
+        $('statTotal').textContent = items.length;
+        $('statWeak').textContent = items.filter(i => getMastery(i) === 1).length;
+        $('statStrong').textContent = items.filter(i => getMastery(i) === 3).length;
+    }
+
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // 从解析文本里抓一个关键术语
+    function extractKeyTerm(text) {
+        const re = /[\u4e00-\u9fa5]{2,8}|[A-Za-z]{3,}|[0-9]+(?:\.[0-9]+)?/g;
+        const arr = [];
+        let m;
+        while ((m = re.exec(text)) !== null) arr.push(m[0]);
+        if (!arr.length) return '';
+        arr.sort((a, b) => b.length - a.length);
+        return arr[0];
+    }
+
+    const FAKE_TERMS = ['三角形', '平行四边形', '平均数', '方程式', '二次函数', '勾股定理', '光合作用', '文言文', '记叙文', '英语语法'];
+    function fakeTerm(key, exclude) {
+        for (let i = 0; i < FAKE_TERMS.length; i++) {
+            if (FAKE_TERMS[i] !== key && !exclude.includes(FAKE_TERMS[i])) return FAKE_TERMS[i];
+        }
+        return '其他选项' + Math.floor(Math.random() * 100);
+    }
+
+    // 挑一道题（优先薄弱 + 错题加权）
+    function pickQuizItem(usedIds) {
+        const items = loadKnowledge();
+        if (!items.length) return null;
+        let pool = items.filter(i => !usedIds.includes(i.id));
+        if (!pool.length) pool = items;
+        const weak = pool.filter(i => getMastery(i) <= 2);
+        const candidates = (weak.length && Math.random() < 0.75) ? weak : pool;
+        const weights = candidates.map(i => 1 + (i.wrongCount || 0) * 1.5 + (3 - getMastery(i)));
+        const total = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        let idx = 0;
+        for (; idx < weights.length; idx++) { r -= weights[idx]; if (r <= 0) break; }
+        if (idx >= candidates.length) idx = candidates.length - 1;
+        return candidates[idx];
+    }
+
+    function makeFillQuestion(item) {
+        const answer = (item.answer || '').trim();
+        const sentences = answer.split(/[。！？\n；;]/).filter(s => s.trim().length >= 6);
+        const sent = sentences.length ? sentences[Math.floor(Math.random() * sentences.length)].trim() : answer.slice(0, 60);
+        const candidates = [];
+        const re = /[\u4e00-\u9fa5]{2,6}|[A-Za-z]{3,}|[0-9]+(?:\.[0-9]+)?/g;
+        let m;
+        while ((m = re.exec(sent)) !== null) candidates.push(m[0]);
+        if (!candidates.length) return null;
+        candidates.sort((a, b) => b.length - a.length);
+        const key = candidates[Math.floor(Math.random() * Math.min(3, candidates.length))];
+        return { prompt: item.question, display: sent.replace(key, '______'), correctText: key, type: 'fill' };
+    }
+
+    function makeChoiceQuestion(item) {
+        const answer = (item.answer || '').trim();
+        const key = extractKeyTerm(answer);
+        if (!key) return null;
+        const distract = [];
+        loadKnowledge().filter(i => i.id !== item.id).forEach(o => {
+            const k = extractKeyTerm(o.answer || '');
+            if (k && k !== key && !distract.includes(k)) distract.push(k);
+        });
+        while (distract.length < 3) {
+            const fake = fakeTerm(key, distract);
+            if (!distract.includes(fake)) distract.push(fake);
+        }
+        const options = shuffle([key, ...distract.slice(0, 3)]);
+        return { prompt: item.question, display: '根据知识点，选出对应的关键内容：', options, correctIndex: options.indexOf(key), type: 'choice' };
+    }
+
+    function makeJudgeQuestion(item) {
+        const answer = (item.answer || '').trim();
+        const key = extractKeyTerm(answer);
+        if (!key) return null;
+        const isTrue = Math.random() < 0.5;
+        let display = answer.slice(0, 130);
+        if (!isTrue) {
+            const others = loadKnowledge().map(o => extractKeyTerm(o.answer || '')).filter(k => k && k !== key);
+            const wrongWord = others.length ? others[Math.floor(Math.random() * others.length)] : fakeTerm(key, []);
+            display = display.replace(key, wrongWord);
+        }
+        return { prompt: item.question, display: '下面这个说法对吗？\n' + display, correctIndex: isTrue ? 0 : 1, options: ['✅ 正确', '❌ 错误'], type: 'judge' };
+    }
+
+    function startQuiz(type) {
+        const items = loadKnowledge();
+        if (!items.length) { showToast('宝库还是空的，先保存知识点再来闯关吧～', 'warn'); return; }
+        quizState = { type, usedIds: [], index: 0, correct: 0, total: Math.min(5, items.length), current: null };
+        quizModal.classList.add('show');
+        renderNextQuiz();
+    }
+
+    function renderNextQuiz() {
+        if (!quizState) return;
+        if (quizState.index >= quizState.total) { finishQuiz(); return; }
+        const item = pickQuizItem(quizState.usedIds);
+        if (!item) { finishQuiz(); return; }
+        quizState.usedIds.push(item.id);
+        const type = quizState.type === 'mixed' ? ['fill', 'choice', 'judge'][Math.floor(Math.random() * 3)] : quizState.type;
+        let q;
+        if (type === 'fill') q = makeFillQuestion(item);
+        else if (type === 'choice') q = makeChoiceQuestion(item);
+        else q = makeJudgeQuestion(item);
+        if (!q) { quizState.index++; renderNextQuiz(); return; }
+        q.item = item;
+        quizState.current = q;
+
+        $('quizProgress').textContent = translateText('第 ' + (quizState.index + 1) + '/' + quizState.total + ' 题');
+        $('quizTitle').textContent = type === 'fill' ? '✏️ 填空闯关' : type === 'choice' ? '🔤 选择闯关' : type === 'judge' ? '⚖️ 判断闯关' : '🎲 混合闯关';
+
+        let html = '<div class="quiz-question">' + escapeHtml(q.prompt) + '</div>';
+        html += '<div style="font-size:0.95rem; color:#334155; line-height:1.75; margin-bottom:16px;">' + escapeHtml(q.display).replace(/\n/g, '<br>') + '</div>';
+        if (q.type === 'fill') {
+            html += '<input type="text" class="quiz-input" id="quizAnswerInput" placeholder="在这里填上你的答案…">';
+        } else {
+            html += '<div class="quiz-options" id="quizOptions">';
+            q.options.forEach((opt, i) => { html += '<button class="quiz-option" data-opt="' + i + '">' + String.fromCharCode(65 + i) + '. ' + escapeHtml(opt) + '</button>'; });
+            html += '</div>';
+        }
+        html += '<button class="quiz-submit" id="quizSubmitBtn">✅ 提交答案</button>';
+        html += '<div class="quiz-feedback" id="quizFeedback"></div>';
+        html += '<button class="quiz-next" id="quizNextBtn" style="display:none;">下一题 →</button>';
+        quizBody.innerHTML = html;
+        applyLanguage(quizBody);
+
+        let selected = null;
+        if (q.type !== 'fill') {
+            quizBody.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selected = parseInt(btn.dataset.opt, 10);
+                    quizBody.querySelectorAll('.quiz-option').forEach(b => { b.style.borderColor = ''; b.style.background = ''; });
+                    btn.style.borderColor = '#8b5cf6';
+                    btn.style.background = '#ede9fe';
+                });
+            });
+        }
+        $('quizSubmitBtn').addEventListener('click', () => {
+            let ok = false;
+            if (q.type === 'fill') {
+                const val = (quizBody.querySelector('#quizAnswerInput').value || '').trim();
+                if (!val) { showToast('先填上答案再提交哦', 'warn'); return; }
+                ok = val === q.correctText || (val.length >= 2 && q.correctText.includes(val));
+            } else {
+                if (selected === null) { showToast('先选一个答案再提交哦', 'warn'); return; }
+                ok = selected === q.correctIndex;
+            }
+            submitQuizAnswer(ok, selected);
+        });
+        $('quizNextBtn').addEventListener('click', () => { quizState.index++; renderNextQuiz(); });
+    }
+
+    function submitQuizAnswer(ok, selected) {
+        const q = quizState.current;
+        const item = q.item;
+        if (q.type !== 'fill') {
+            quizBody.querySelectorAll('.quiz-option').forEach((b, i) => {
+                b.disabled = true;
+                b.style.borderColor = '';
+                b.style.background = '';
+                if (i === q.correctIndex) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+            });
+        } else {
+            const inp = quizBody.querySelector('#quizAnswerInput');
+            if (inp) inp.disabled = true;
+        }
+        const items = loadKnowledge();
+        const it = items.find(x => x.id === item.id);
+        if (it) {
+            const cur = getMastery(it);
+            it.mastery = ok ? Math.min(3, cur + 1) : Math.max(1, cur - 1);
+            it.wrongCount = ok ? 0 : (it.wrongCount || 0) + 1;
+            saveKnowledgeToStorage(items);
+        }
+        if (ok) quizState.correct++;
+
+        const fb = $('quizFeedback');
+        fb.className = 'quiz-feedback show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = '<b class="big-fb">' + (ok ? '🎉 答对了！掌握度 +1 星，+5 XP' : '😅 答错了，已降 1 星，下次会优先练这道题') + '</b>' +
+            (q.type === 'fill' ? '正确答案：<b>' + escapeHtml(q.correctText) + '</b><br>' : '') +
+            '知识点：' + escapeHtml(item.question) + '<br>解析：' + escapeHtml((item.answer || '').slice(0, 200));
+        applyLanguage(fb);
+        $('quizSubmitBtn').style.display = 'none';
+        $('quizNextBtn').style.display = 'block';
+        if (ok) addXP(5);
+        renderKnowledgeList();
+        updateReviewStats();
+    }
+
+    function finishQuiz() {
+        const rate = quizState.total ? Math.round(quizState.correct / quizState.total * 100) : 0;
+        const lastType = quizState.type;
+        quizBody.innerHTML = '<div style="text-align:center; padding:18px 10px;">' +
+            '<div style="font-size:3.5rem;">' + (rate >= 80 ? '🏆' : rate >= 60 ? '👍' : '💪') + '</div>' +
+            '<h2 style="color:#7c3aed; margin:12px 0;">闯关完成！</h2>' +
+            '<p style="color:#64748b; font-size:1rem; margin-bottom:8px;">答对 <b style="color:#10b981;">' + quizState.correct + '</b> / ' + quizState.total + ' 题，正确率 ' + rate + '%</p>' +
+            '<p style="color:#94a3b8; font-size:0.85rem; margin-bottom:18px;">' + (rate >= 80 ? '太棒了，掌握得很牢！' : rate >= 60 ? '不错，继续加油！' : '别灰心，答错的题已经降星，下次会优先练～') + '</p>' +
+            '<button class="quiz-submit" id="quizAgainBtn">🔄 再来一轮</button>' +
+            '</div>';
+        applyLanguage(quizBody);
+        $('quizProgress').textContent = translateText('完成');
+        $('quizAgainBtn').addEventListener('click', () => startQuiz(lastType));
+        addXP(10);
+        const stats = loadStats();
+        stats.quizzesDone = (stats.quizzesDone || 0) + 1;
+        saveStats(stats);
+        unlockAchievement('quiz_1');
+        if (stats.quizzesDone >= 5) unlockAchievement('quiz_5');
+        showToast('🎯 闯关完成！答对 ' + quizState.correct + ' 题，+10 XP', 'success');
+    }
+
+    // ---------- 图片 ----------
+    // ---------- 图片压缩 ----------
+    // 过大的图片先压缩（最长边 1600px，JPEG 0.82），减少 AI 上传超时/失败
+    async function compressImageFile(file) {
+        const MAX_SIDE = 1600;
+        const QUALITY = 0.82;
+        try {
+            if (file.size < 400 * 1024) { // 小于 400KB 不处理
+                return await new Promise((resolve, reject) => {
+                    const r = new FileReader();
+                    r.onload = e => resolve(e.target.result);
+                    r.onerror = () => reject(new Error('read fail'));
+                    r.readAsDataURL(file);
+                });
+            }
+            const dataUrl = await new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = e => resolve(e.target.result);
+                r.onerror = () => reject(new Error('read fail'));
+                r.readAsDataURL(file);
+            });
+            const img = await new Promise((resolve, reject) => {
+                const im = new Image();
+                im.onload = () => resolve(im);
+                im.onerror = () => reject(new Error('img load fail'));
+                im.src = dataUrl;
+            });
+            let { width: w, height: h } = img;
+            if (w > MAX_SIDE || h > MAX_SIDE) {
+                const scale = MAX_SIDE / Math.max(w, h);
+                w = Math.round(w * scale); h = Math.round(h * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            return canvas.toDataURL('image/jpeg', QUALITY);
+        } catch (e) {
+            console.warn('图片压缩失败，使用原图', e);
+            return await new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = e2 => resolve(e2.target.result);
+                r.onerror = () => reject(new Error('read fail'));
+                r.readAsDataURL(file);
+            });
+        }
+    }
+
+    async function handlePhotoUpload(files) {
+        if (!files || !files.length) return;
+        const list = Array.prototype.filter.call(files, f => f.type.indexOf('image/') === 0);
+        if (!list.length) return;
+        const tip = $('photoCompressing');
+        if (tip) tip.style.display = 'block';
+        let added = 0;
+        for (let i = 0; i < list.length; i++) {
+            const dataUrl = await compressImageFile(list[i]);
+            uploadedPhotos.push(dataUrl);
+            renderPhotoPreview();
+            added++;
+            if (added === 1) unlockAchievement('first_photo');
+        }
+        if (tip) tip.style.display = 'none';
+    }
+    function renderPhotoPreview() {
+        if (!uploadedPhotos.length) { photoPreview.innerHTML = ''; return; }
+        let html = '';
+        uploadedPhotos.forEach((base64, index) => {
+            html += '<div class="preview-item" data-index="' + index + '">' +
+                '<img src="' + base64 + '" alt="题目图片" data-view="' + index + '">' +
+                '<button class="remove-photo" data-index="' + index + '" title="移除这张图片">✕</button>' +
+                '<button class="copy-photo" data-index="' + index + '" title="复制这张图片到剪贴板">📋</button>' +
+                '</div>';
+        });
+        photoPreview.innerHTML = html;
+        photoPreview.querySelectorAll('.remove-photo').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                uploadedPhotos.splice(parseInt(e.currentTarget.dataset.index, 10), 1);
+                renderPhotoPreview();
+            });
+        });
+        photoPreview.querySelectorAll('.copy-photo').forEach(btn => {
+            btn.addEventListener('click', (e) => copyOneImage(parseInt(e.currentTarget.dataset.index, 10)));
+        });
+        photoPreview.querySelectorAll('img[data-view]').forEach(img => {
+            img.addEventListener('click', (e) => {
+                viewerImg.src = e.currentTarget.src;
+                imageViewer.classList.add('show');
+            });
+        });
+    }
+    imageViewer.addEventListener('click', () => { imageViewer.classList.remove('show'); viewerImg.src = ''; });
+
+    function dataURLToBlob(dataURL) {
+        const parts = dataURL.split(',');
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+        const binary = atob(parts[1]);
+        const arr = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+    }
+
+    async function copyOneImage(index) {
+        if (!uploadedPhotos[index]) return false;
+        if (!navigator.clipboard || !window.ClipboardItem) {
+            showToast('⚠️ 当前浏览器不支持复制图片，请手动把图片发给 AI', 'warn');
+            return false;
+        }
+        try {
+            const blob = dataURLToBlob(uploadedPhotos[index]);
+            await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
+            showToast('🖼️ 第 ' + (index + 1) + ' 张图片已复制，去 AI 对话框粘贴吧！', 'success');
+            return true;
+        } catch (e) {
+            console.warn('复制图片失败', e);
+            showToast('⚠️ 复制图片失败，请手动把图片发给 AI', 'warn');
+            return false;
+        }
+    }
+
+    async function copyTextFallback(text) {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+        } catch (e) { console.warn(e); }
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            return true;
+        } catch (e) { return false; }
+    }
+
+    // 尝试一次把「文字 + 第一张图片」放进剪贴板
+    async function smartCopyForAI(text) {
+        let textCopied = false;
+        let imageCopied = false;
+        if (uploadedPhotos.length && navigator.clipboard && window.ClipboardItem) {
+            try {
+                const blob = dataURLToBlob(uploadedPhotos[0]);
+                const item = new ClipboardItem({
+                    'text/plain': new Blob([text], { type: 'text/plain' }),
+                    [blob.type]: blob
+                });
+                await navigator.clipboard.write([item]);
+                textCopied = true;
+                imageCopied = true;
+                return { textCopied, imageCopied };
+            } catch (e) {
+                console.warn('组合复制失败，改为只复制文字', e);
+            }
+        }
+        textCopied = await copyTextFallback(text);
+        return { textCopied, imageCopied };
+    }
+
+    // ---------- 内置 AI 问答 ----------
+    function appendAiText(text, className) {
+        const span = document.createElement('span');
+        if (className) span.className = className;
+        span.textContent = className && className.indexOf('ai-live') === 0 ? text : translateText(text);
+        aiChatBox.appendChild(span);
+        aiChatBox.scrollTop = aiChatBox.scrollHeight;
+        return span;
+    }
+
+    // 友好的错误展示 + 一键重试
+    function showAiError(e) {
+        const box = document.createElement('div');
+        box.className = 'ai-error-box';
+        const code = (e && e.error && String(e.error.code)) || '';
+        const detail = (e && e.error && String(e.error.message || '')) || '';
+        let msg;
+        if (!navigator.onLine) msg = '📡 好像断网了，连上网络后再问一次就好～';
+        else if (code.indexOf('auth_') === 0) msg = '🔑 DeepSeek 密钥验证没通过，请检查 index2.html 里的 DEEPSEEK_API_KEY 是否正确。';
+        else if (code.indexOf('quota_') === 0 || /insufficient|balance/i.test(detail)) msg = '😅 DeepSeek 余额不足或用得太快啦，过一会儿再问我吧。';
+        else if (e && e.name === 'TypeError') msg = '🌐 网络请求失败，请检查网络或稍后再试。';
+        else if (/image|vision|multimodal/i.test(detail)) msg = '🖼️ 这张图片没能识别成功，可以用文字描述题目再问一次。';
+        else msg = '🔧 DeepSeek 这会儿有点忙，没能答上来。可以点下面按钮再试一次，或换用下方的外部 AI。' + (detail ? '<br><small>' + escapeHtml(detail) + '</small>' : '');
+        box.innerHTML = msg + '<br><button class="retry-btn">🔄 再问一次</button>';
+        applyLanguage(box);
+        box.querySelector('.retry-btn').addEventListener('click', () => { box.remove(); askBuiltInAI(); });
+        aiChatBox.appendChild(box);
+        aiChatBox.scrollTop = aiChatBox.scrollHeight;
+    }
+
+    async function askBuiltInAI() {
+        const question = questionInput.value.trim();
+        const hasPhotos = uploadedPhotos.length > 0;
+        if (!question && !hasPhotos) {
+            showToast('请先拍照上传题目，或者写下你的问题', 'warn');
+            questionInput.focus();
+            return;
+        }
+        if ($('askAiBtn').disabled) return; // 防止重复点击
+
+        $('askAiBtn').disabled = true;
+        $('stopAiBtn').style.display = 'none';
+        $('aiAnswerToolbar').style.display = 'none';
+        lastAiAnswer = '';
+        let thinking = null;
+
+        // 1) 确保已配置 DeepSeek Key
+        const ok = await ensureAiReady();
+        if (!ok) {
+            $('askAiBtn').disabled = false;
+            showToast('还没有配置 DeepSeek Key，可以先用下方外部 AI', 'warn');
+            return;
+        }
+
+        lastAiQuestion = question || '请帮我看看这道题怎么做？';
+        const qDisplay = (hasPhotos ? '📸 [题目图片] ' : '') + lastAiQuestion;
+        aiChatBox.innerHTML = '';
+        appendAiText('🙋 我的问题：' + qDisplay + '\n\n', 'my-question');
+
+        // 2) 思考中状态（带动画）
+        function showThinking(text) {
+            if (thinking && thinking.parentNode) thinking.remove();
+            thinking = document.createElement('div');
+            thinking.className = 'ai-thinking';
+            thinking.innerHTML = translateText(text) + '<span class="ai-dots"><i></i><i></i><i></i></span>';
+            aiChatBox.appendChild(thinking);
+            aiChatBox.scrollTop = aiChatBox.scrollHeight;
+        }
+        showThinking('🤔 AI 小老师正在思考');
+        $('stopAiBtn').style.display = 'block';
+
+        // 组装消息：deepseek-flash 支持直接读图
+        let userContent;
+        if (hasPhotos) {
+            const parts = [{ type: 'text', text: lastAiQuestion }];
+            uploadedPhotos.forEach(dataUrl => parts.push({ type: 'image_url', image_url: { url: dataUrl, detail: 'high' } }));
+            userContent = parts;
+        } else {
+            userContent = lastAiQuestion;
+        }
+
+        // 3) 单次请求（DeepSeek SSE 流式）
+        async function requestOnce(signal) {
+            const res = await fetch(DEEPSEEK_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + (DEEPSEEK_API_KEY || '').trim()
+                },
+                body: JSON.stringify({
+                    model: DEEPSEEK_MODEL,
+                    messages: [
+                        { role: 'system', content: systemPrompt() },
+                        { role: 'user', content: userContent }
+                    ],
+                    stream: true,
+                    temperature: 0.7,
+                    thinking: { type: 'disabled' }
+                }),
+                signal: signal
+            });
+            if (!res.ok) {
+                let detail = '';
+                let apiCode = '';
+                try {
+                    const body = await res.json();
+                    detail = (body.error && body.error.message) || '';
+                    apiCode = (body.error && body.error.code) || '';
+                } catch (e) {}
+                const status = res.status;
+                const code = status === 401 || status === 403 ? 'auth_' + status
+                    : status === 402 || status === 429 ? 'quota_' + status
+                    : status >= 500 ? 'gateway_' + status
+                    : apiCode || 'http_' + status;
+                const err = new Error(detail || ('HTTP ' + status));
+                err.error = { code: code, message: detail };
+                throw err;
+            }
+            if (!res.body) throw new Error('当前浏览器不支持流式读取');
+
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder('utf-8');
+            let buffer = '';
+            let text = '';
+            let first = true;
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
+                for (const raw of lines) {
+                    const line = raw.trim();
+                    if (!line || line.charAt(0) !== ':' && line.indexOf('data:') !== 0) continue;
+                    const data = line.indexOf('data:') === 0 ? line.slice(5).trim() : '';
+                    if (!data || data === '[DONE]') continue;
+                    let json;
+                    try { json = JSON.parse(data); } catch (e) { continue; }
+                    if (json.error) {
+                        const err = new Error(json.error.message || 'API 错误');
+                        err.error = json.error;
+                        throw err;
+                    }
+                    const delta = json.choices && json.choices[0] && json.choices[0].delta;
+                    const piece = delta && delta.content;
+                    if (!piece) continue;
+                    if (first) { if (thinking) { thinking.remove(); thinking = null; } first = false; }
+                    text += piece;
+                    lastAiAnswer = text;
+                    let live = aiChatBox.querySelector('.ai-live');
+                    if (!live) live = appendAiText('', 'ai-live ai-streaming');
+                    live.textContent = text;
+                    aiChatBox.scrollTop = aiChatBox.scrollHeight;
+                }
+            }
+            return text;
+        }
+
+        const MAX_Q_RETRIES = 2; // 网络类错误最多自动重试 2 次（共 3 次尝试）
+        try {
+            for (let attempt = 0; attempt <= MAX_Q_RETRIES; attempt++) {
+                aiAbortController = new AbortController();
+                const signal = aiAbortController.signal;
+                try {
+                    const text = await requestOnce(signal);
+                    if (text && text.trim()) {
+                        const live = aiChatBox.querySelector('.ai-live');
+                        if (live) live.classList.remove('ai-streaming');
+                        $('aiAnswerToolbar').style.display = 'flex';
+                        const stats = loadStats();
+                        stats.asks = (stats.asks || 0) + 1;
+                        saveStats(stats);
+                        addXP(5);
+                        unlockAchievement('first_ask');
+                        return;
+                    }
+                    throw new Error('empty_answer'); // 空回复也走重试
+                } catch (e) {
+                    if (e && e.name === 'AbortError') {
+                        if (thinking) { thinking.remove(); thinking = null; }
+                        const live = aiChatBox.querySelector('.ai-live');
+                        if (live) live.classList.remove('ai-streaming');
+                        if (lastAiAnswer) appendAiText('\n\n（已停止）', '');
+                        else appendAiText('（已停止）', '');
+                        if (lastAiAnswer.trim()) $('aiAnswerToolbar').style.display = 'flex';
+                        return;
+                    }
+                    const c = (e && e.error && String(e.error.code)) || '';
+                    const noRetry = c.indexOf('quota_') === 0 || c.indexOf('auth_') === 0 || c.indexOf('http_4') === 0;
+                    if (attempt < MAX_Q_RETRIES && !noRetry) {
+                        lastAiAnswer = '';
+                        showThinking('🔄 没连稳，正在自动重试（第 ' + (attempt + 1) + ' 次）');
+                        await sleep(900 * (attempt + 1));
+                        aiChatBox.innerHTML = '';
+                        appendAiText('🙋 我的问题：' + qDisplay + '\n\n', 'my-question');
+                        continue;
+                    }
+                    if (thinking) { thinking.remove(); thinking = null; }
+                    showAiError(e);
+                    if (lastAiAnswer.trim()) $('aiAnswerToolbar').style.display = 'flex';
+                    return;
+                }
+            }
+        } finally {
+            $('askAiBtn').disabled = false;
+            $('stopAiBtn').style.display = 'none';
+            aiAbortController = null;
+        }
+    }
+
+    // ---------- AI 提问 ----------
+    function buildQuestionText() {
+        const question = questionInput.value.trim();
+        const hasPhotos = uploadedPhotos.length > 0;
+        if (!question && !hasPhotos) return '';
+        let text = question || '请帮我看看这道题怎么做？';
+        if (question && hasPhotos) text += '\n\n（我还上传了题目图片，请结合图片一起解答）';
+        return text;
+    }
+
+    async function handleAiButtonClick(aiType) {
+        const text = buildQuestionText();
+        if (!text) { alert(translateText('请先拍照上传题目，或者输入文字问题。')); return; }
+
+        let link = AI_LINKS[aiType];
+        if (aiType === 'custom') {
+            link = (customAiUrlInput.value || '').trim();
+            if (!link) {
+                showToast('⚠️ 请先在上面的"自定义网址"框里填入 AI 网站地址', 'warn');
+                customAiUrlInput.focus();
+                return;
+            }
+            if (!/^https?:\/\//i.test(link)) link = 'https://' + link;
+            try { localStorage.setItem(CUSTOM_URL_KEY, customAiUrlInput.value.trim()); } catch (e) {}
+        }
+
+        const result = await smartCopyForAI(text);
+        if (link) window.open(link, '_blank');
+
+        const stats = loadStats();
+        stats.asks = (stats.asks || 0) + 1;
+        saveStats(stats);
+        addXP(5);
+        unlockAchievement('first_ask');
+
+        if (result.textCopied && result.imageCopied) {
+            aiHint.innerHTML = '✅ 已复制 <b>文字问题 + 第一张图片</b>，并打开 <b>' + AI_NAMES[aiType] + '</b>！去对话框按 <b>Ctrl+V</b>（手机长按粘贴）试试～<br>还有更多图片？点图片上的 📋 逐张复制粘贴。';
+            showToast('🚀 出发去 <b>' + AI_NAMES[aiType] + '</b>！文字和第一张图片已复制，粘贴试试～', 'success');
+        } else if (result.textCopied) {
+            aiHint.innerHTML = '✅ 文字问题已复制，已打开 <b>' + AI_NAMES[aiType] + '</b>。图片请点图片上的 📋 或下方"复制图片"按钮，再粘贴到对话框。';
+            showToast('✅ 文字已复制！图片请点 📋 按钮复制后再粘贴', 'warn');
+        } else {
+            aiHint.innerHTML = '⚠️ 自动复制失败，请手动选中问题文字复制，图片请点 📋 按钮复制。';
+            showToast('⚠️ 自动复制失败，请手动复制内容', 'warn');
+        }
+        applyLanguage(aiHint);
+        setTimeout(() => {
+            aiHint.innerHTML = '⚡ 点 AI 按钮会自动复制【文字 + 第一张图片】并打开对应网站，到 AI 对话框按 <b>Ctrl+V</b>（手机长按粘贴）就能把内容贴进去。还有更多图片？点图片上的 📋 逐张复制粘贴即可。';
+            applyLanguage(aiHint);
+        }, 12000);
+    }
+
+    function handleSuggestionClick(promptText) {
+        const current = questionInput.value.trim();
+        questionInput.value = current ? current + ' ' + promptText : promptText;
+        questionInput.focus();
+    }
+
+    // 逐张复制全部图片：提示用户一张一张粘贴
+    async function copyAllPhotos() {
+        if (!uploadedPhotos.length) { showToast('还没有上传图片哦', 'warn'); return; }
+        showToast('📚 共 ' + uploadedPhotos.length + ' 张图片，会依次复制。每复制一张就去 AI 粘贴一次，按提示操作～', 'warn');
+        for (let i = 0; i < uploadedPhotos.length; i++) {
+            const ok = await copyOneImage(i);
+            if (!ok) break;
+            if (i < uploadedPhotos.length - 1) {
+                const go = confirm(translateText('第 ' + (i + 1) + ' 张图片已复制！\n\n请现在去 AI 对话框按 Ctrl+V 粘贴这一张。\n粘贴完成后点"确定"，继续复制第 ' + (i + 2) + ' 张。'));
+                if (!go) break;
+            }
+        }
+    }
+
+    // ---------- 年级切换 ----------
+    function renderGrade() {
+        const el = $('gradeSelect');
+        if (el) el.value = currentGrade;
+    }
+    function changeGrade() {
+        const selected = $('gradeSelect').value;
+        if (GRADES.indexOf(selected) === -1) return;
+        currentGrade = selected;
+        try { localStorage.setItem(GRADE_KEY, currentGrade); } catch (e) {}
+        renderGrade();
+        showToast('🎒 已切换到「' + currentGrade + '」，AI 小老师会按这个年级来讲题～', 'success');
+    }
+
+    function renderLang() {
+        const el = $('langSelect');
+        if (el) el.value = currentLang;
+    }
+    function changeLanguage() {
+        const selected = $('langSelect').value;
+        if (LANGS.indexOf(selected) === -1) return;
+        currentLang = selected;
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+        applyLanguage(document.body);
+        renderLang();
+        renderHUD();
+        renderKnowledgeList();
+        updateReviewStats();
+        showToast('🎒 已切换语言：' + selected + '，界面和 AI 讲解都会跟着变～', 'success');
+    }
+
+    // ---------- 初始化 ----------
+    function init() {
+        try {
+            const savedUrl = localStorage.getItem(CUSTOM_URL_KEY);
+            if (savedUrl) customAiUrlInput.value = savedUrl;
+        } catch (e) {}
+
+        applyLanguage(document.body);
+        renderLang();
+        renderHUD();
+        renderGrade();
+        renderKnowledgeList();
+        checkDailyLogin();
+        updateReviewStats();
+        ensureAiReady();
+
+        $('askAiBtn').addEventListener('click', askBuiltInAI);
+        $('stopAiBtn').addEventListener('click', () => { if (aiAbortController) aiAbortController.abort(); });
+        $('clearChatBtn').addEventListener('click', () => {
+            aiChatBox.innerHTML = '<span class="welcome">👋 已清空，写好新问题再问我吧～</span>';
+            applyLanguage(aiChatBox);
+            lastAiAnswer = '';
+            $('aiAnswerToolbar').style.display = 'none';
+        });
+        $('saveAiAnswerBtn').addEventListener('click', () => {
+            if (!lastAiAnswer.trim()) { showToast('还没有可保存的回答', 'warn'); return; }
+            saveQuestionInput.value = lastAiQuestion.slice(0, 60);
+            saveAnswerInput.value = lastAiAnswer;
+            document.querySelector('.card-green').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('📝 问题和回答已填好，确认后点「收进宝库」即可', 'success');
+        });
+        $('copyAiAnswerBtn').addEventListener('click', async () => {
+            if (!lastAiAnswer.trim()) { showToast('还没有可复制的回答', 'warn'); return; }
+            const ok = await copyTextFallback(lastAiAnswer);
+            showToast(ok ? '📋 回答已复制！' : '⚠️ 复制失败', ok ? 'success' : 'warn');
+        });
+
+        document.querySelectorAll('.quiz-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => startQuiz(btn.dataset.quiz));
+        });
+        $('quizCloseBtn').addEventListener('click', () => { quizModal.classList.remove('show'); quizState = null; });
+        quizModal.addEventListener('click', (e) => { if (e.target === quizModal) { quizModal.classList.remove('show'); quizState = null; } });
+
+        document.querySelectorAll('.ai-btn').forEach(btn => {
+            btn.addEventListener('click', () => handleAiButtonClick(btn.dataset.ai));
+        });
+        saveBtn.addEventListener('click', handleSaveWithSmartFill);
+        photoInput.addEventListener('change', (e) => handlePhotoUpload(e.target.files));
+        if (albumInput) albumInput.addEventListener('change', (e) => handlePhotoUpload(e.target.files));
+        const gradeSelect = $('gradeSelect');
+        if (gradeSelect) gradeSelect.addEventListener('change', changeGrade);
+        const langSelect = $('langSelect');
+        if (langSelect) langSelect.addEventListener('change', changeLanguage);
+
+        if (suggestionChips) {
+            suggestionChips.querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', () => handleSuggestionClick(chip.dataset.prompt));
+            });
+        }
+
+        $('copyTextBtn').addEventListener('click', async () => {
+            const text = buildQuestionText();
+            if (!text) { showToast('请先输入问题或上传图片', 'warn'); return; }
+            const ok = await copyTextFallback(text);
+            showToast(ok ? '📋 文字问题已复制！' : '⚠️ 复制失败，请手动复制', ok ? 'success' : 'warn');
+        });
+        $('copyFirstPhotoBtn').addEventListener('click', () => {
+            if (!uploadedPhotos.length) { showToast('还没有上传图片哦', 'warn'); return; }
+            copyOneImage(0);
+        });
+        $('copyAllPhotosBtn').addEventListener('click', copyAllPhotos);
+
+        $('exportMdBtn').addEventListener('click', exportMarkdown);
+        $('exportJsonBtn').addEventListener('click', exportJSON);
+        $('exportTxtBtn').addEventListener('click', exportTXT);
+        $('importJsonBtn').addEventListener('click', () => $('importInput').click());
+        $('importInput').addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) importJSON(e.target.files[0]);
+            e.target.value = '';
+        });
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === STORAGE_KEY) { renderKnowledgeList(); updateReviewStats(); }
+            if (e.key === STATS_KEY) renderHUD();
+        });
+
+        const uploadLabel = document.querySelector('.photo-upload-label');
+        if (uploadLabel) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(name => {
+                uploadLabel.addEventListener(name, (e) => { e.preventDefault(); e.stopPropagation(); });
+            });
+            uploadLabel.addEventListener('drop', (e) => handlePhotoUpload(e.dataTransfer.files));
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>
 </body>
 </html>

@@ -1473,6 +1473,63 @@
     }
 
     // ---------- 知识库 ----------
+    // 把一条知识点的题目/解析按当前界面语言取出（无翻译则回退中文原文）
+    function localizedQA(item) {
+        const lang = currentLang;
+        const zh = { question: (item.question || '').trim(), answer: (item.answer || '').trim() };
+        if (lang === 'zh' || !item || !item.i18n) return zh;
+        const t = item.i18n[lang];
+        return {
+            question: (t && t.question) ? t.question : zh.question,
+            answer: (t && t.answer) ? t.answer : zh.answer
+        };
+    }
+
+    // 保存知识点后，后台把题目和解析翻译成另外两种语言，写回 i18n 字段
+    async function translateKnowledgeItem(item) {
+        if (!DEEPSEEK_API_KEY || !(DEEPSEEK_API_KEY || '').trim()) return;
+        const q = (item.question || '').trim();
+        const a = (item.answer || '').trim();
+        if (!q && !a) return;
+        // 只取前 800 字翻译，避免长解析消耗过多 token
+        const qShort = q.slice(0, 400);
+        const aShort = a.slice(0, 800);
+        const sys = 'You are a translation assistant for a children\'s study app. Translate the given Chinese question and explanation into natural English and Vietnamese. Return ONLY a JSON object with this exact shape: {"en":{"question":"...","answer":"..."},"vi":{"question":"...","answer":"..."}}. Keep math symbols, numbers and formulas unchanged. Use simple, child-friendly language. No Markdown, no code fences, no extra text.';
+        const payload = {
+            model: DEEPSEEK_MODEL,
+            messages: [
+                { role: 'system', content: sys },
+                { role: 'user', content: '题目(question):\n' + qShort + '\n\n解析(answer):\n' + aShort }
+            ],
+            stream: false,
+            temperature: 0.3,
+            thinking: { type: 'disabled' }
+        };
+        try {
+            const res = await fetch(DEEPSEEK_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (DEEPSEEK_API_KEY || '').trim() },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            let content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+            if (!content) return;
+            content = String(content).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+            const parsed = JSON.parse(content);
+            const en = parsed && parsed.en, vi = parsed && parsed.vi;
+            if (!en || !vi) return;
+            const items = loadKnowledge();
+            const it = items.find(x => x.id === item.id);
+            if (!it) return;
+            it.i18n = {
+                en: { question: String(en.question || qShort), answer: String(en.answer || aShort) },
+                vi: { question: String(vi.question || qShort), answer: String(vi.answer || aShort) }
+            };
+            saveKnowledgeToStorage(items);
+        } catch (e) { console.warn('知识点翻译失败（不影响中文使用）', e); }
+    }
+
     function loadKnowledge() {
         try {
             const stored = localStorage.getItem(STORAGE_KEY);
@@ -1500,8 +1557,9 @@
         const sorted = [...items].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         let html = '';
         sorted.forEach((item) => {
-            const q = escapeHtml(item.question || '未命名题目');
-            const a = escapeHtml(item.answer || '暂无解答');
+            const qa = qaForLang(item);
+            const q = escapeHtml(qa.question || '未命名题目');
+            const a = escapeHtml(qa.answer || '暂无解答');
             const dateLocale = currentLang === 'en' ? 'en-US' : currentLang === 'vi' ? 'vi-VN' : 'zh-CN';
             const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString(dateLocale, { hour12: false }) : translateText('未知时间');
             const mastery = item.mastery || 1;
@@ -1531,13 +1589,14 @@
     }
     function addKnowledge(question, answer) {
         const items = loadKnowledge();
-        items.push({
+        const newItem = {
             id: 'k_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
             question: question.trim(),
             answer: answer.trim(),
             createdAt: Date.now(),
             mastery: 1
-        });
+        };
+        items.push(newItem);
         saveKnowledgeToStorage(items);
         renderKnowledgeList();
         saveQuestionInput.value = '';
@@ -1547,6 +1606,8 @@
         if (items.length === 1) unlockAchievement('first_save');
         if (items.length >= 5) unlockAchievement('save_5');
         if (items.length >= 20) unlockAchievement('save_20');
+        // 后台生成三语版本，供英文/越南语界面出题使用（失败不影响中文）
+        translateKnowledgeItem(newItem);
     }
     function handleSaveWithSmartFill() {
         let question = saveQuestionInput.value.trim();
@@ -1685,23 +1746,41 @@
         return a;
     }
 
-    // 从解析文本里抓一个关键术语
-    function extractKeyTerm(text) {
-        const re = /[\u4e00-\u9fa5]{2,8}|[A-Za-z]{3,}|[0-9]+(?:\.[0-9]+)?/g;
-        const arr = [];
-        let m;
-        while ((m = re.exec(text)) !== null) arr.push(m[0]);
-        if (!arr.length) return '';
-        arr.sort((a, b) => b.length - a.length);
-        return arr[0];
+    // 从解析文本里抓一个关键术语（按当前界面语言匹配，避免中英混杂）
+    // 若当前语言抽不到（例如旧数据只有中文），回退用中文正则抽取，保证旧知识点仍可出题
+    function extractKeyTerm(text, allowFallback) {
+        if (!text) return '';
+        function collect(regex) {
+            const arr = [];
+            let m;
+            regex.lastIndex = 0;
+            while ((m = regex.exec(text)) !== null) arr.push(m[0]);
+            arr.sort((a, b) => b.length - a.length);
+            return arr;
+        }
+        let re;
+        if (currentLang === 'en') re = /[A-Za-z][A-Za-z'-]{2,}/g;
+        else if (currentLang === 'vi') re = /[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ'-]{2,}/g;
+        else re = /[\u4e00-\u9fa5]{2,8}/g;
+        let arr = collect(re);
+        if (!arr.length && allowFallback !== false && currentLang !== 'zh') {
+            arr = collect(/[\u4e00-\u9fa5]{2,8}/g);
+        }
+        return arr[0] || '';
     }
 
-    const FAKE_TERMS = ['三角形', '平行四边形', '平均数', '方程式', '二次函数', '勾股定理', '光合作用', '文言文', '记叙文', '英语语法'];
+    // 干扰项词库：按当前界面语言取，避免中英混杂
+    const FAKE_TERMS = {
+        zh: ['三角形', '平行四边形', '平均数', '方程式', '二次函数', '勾股定理', '光合作用', '文言文', '记叙文', '英语语法'],
+        en: ['Triangle', 'Circle', 'Average', 'Equation', 'Fraction', 'Gravity', 'Photosynthesis', 'Rectangle', 'Velocity', 'Polygon'],
+        vi: ['Tam giác', 'Hình tròn', 'Trung bình', 'Phương trình', 'Phân số', 'Trọng lực', 'Quang hợp', 'Hình chữ nhật', 'Vận tốc', 'Đa giác']
+    };
     function fakeTerm(key, exclude) {
-        for (let i = 0; i < FAKE_TERMS.length; i++) {
-            if (FAKE_TERMS[i] !== key && !exclude.includes(FAKE_TERMS[i])) return FAKE_TERMS[i];
+        const pool = FAKE_TERMS[currentLang] || FAKE_TERMS.zh;
+        for (let i = 0; i < pool.length; i++) {
+            if (pool[i] !== key && !exclude.includes(pool[i])) return pool[i];
         }
-        return '其他选项' + Math.floor(Math.random() * 100);
+        return (pool[0] || 'Option') + ' ' + Math.floor(Math.random() * 100);
     }
 
     // 挑一道题（优先薄弱 + 错题加权）
@@ -1721,27 +1800,39 @@
         return candidates[idx];
     }
 
+    // 按当前界面语言取出题目文本（三语知识点用对应语言，旧数据回退中文）
+    function qaForLang(item) { return localizedQA(item); }
+
     function makeFillQuestion(item) {
-        const answer = (item.answer || '').trim();
-        const sentences = answer.split(/[。！？\n；;]/).filter(s => s.trim().length >= 6);
-        const sent = sentences.length ? sentences[Math.floor(Math.random() * sentences.length)].trim() : answer.slice(0, 60);
+        const qa = qaForLang(item);
+        const answer = qa.answer;
+        // 按语言分句：中文用中文标点，英文/越南语用句点
+        const splitRe = currentLang === 'zh' ? /[。！？\n；;]/ : /[.!?\n;]/;
+        const minLen = currentLang === 'zh' ? 6 : 20;
+        const sentences = answer.split(splitRe).filter(s => s.trim().length >= minLen);
+        const sent = sentences.length ? sentences[Math.floor(Math.random() * sentences.length)].trim() : answer.slice(0, 80);
         const candidates = [];
-        const re = /[\u4e00-\u9fa5]{2,6}|[A-Za-z]{3,}|[0-9]+(?:\.[0-9]+)?/g;
+        let re;
+        if (currentLang === 'en') re = /[A-Za-z][A-Za-z'-]{2,}/g;
+        else if (currentLang === 'vi') re = /[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ'-]{2,}/g;
+        else re = /[\u4e00-\u9fa5]{2,6}/g;
         let m;
         while ((m = re.exec(sent)) !== null) candidates.push(m[0]);
         if (!candidates.length) return null;
         candidates.sort((a, b) => b.length - a.length);
         const key = candidates[Math.floor(Math.random() * Math.min(3, candidates.length))];
-        return { prompt: item.question, display: sent.replace(key, '______'), correctText: key, type: 'fill' };
+        return { prompt: qa.question, display: sent.replace(key, '______'), correctText: key, type: 'fill' };
     }
 
     function makeChoiceQuestion(item) {
-        const answer = (item.answer || '').trim();
+        const qa = qaForLang(item);
+        const answer = qa.answer;
         const key = extractKeyTerm(answer);
         if (!key) return null;
         const distract = [];
         loadKnowledge().filter(i => i.id !== item.id).forEach(o => {
-            const k = extractKeyTerm(o.answer || '');
+            const oa = qaForLang(o);
+            const k = extractKeyTerm(oa.answer);
             if (k && k !== key && !distract.includes(k)) distract.push(k);
         });
         while (distract.length < 3) {
@@ -1749,21 +1840,25 @@
             if (!distract.includes(fake)) distract.push(fake);
         }
         const options = shuffle([key, ...distract.slice(0, 3)]);
-        return { prompt: item.question, display: '根据知识点，选出对应的关键内容：', options, correctIndex: options.indexOf(key), type: 'choice' };
+        // 题干提示语按当前语言取（字典已收录）
+        const display = translateText('根据知识点，选出对应的关键内容：');
+        return { prompt: qa.question, display, options, correctIndex: options.indexOf(key), type: 'choice' };
     }
 
     function makeJudgeQuestion(item) {
-        const answer = (item.answer || '').trim();
+        const qa = qaForLang(item);
+        const answer = qa.answer;
         const key = extractKeyTerm(answer);
         if (!key) return null;
         const isTrue = Math.random() < 0.5;
         let display = answer.slice(0, 130);
         if (!isTrue) {
-            const others = loadKnowledge().map(o => extractKeyTerm(o.answer || '')).filter(k => k && k !== key);
+            const others = loadKnowledge().map(o => extractKeyTerm(qaForLang(o).answer)).filter(k => k && k !== key);
             const wrongWord = others.length ? others[Math.floor(Math.random() * others.length)] : fakeTerm(key, []);
             display = display.replace(key, wrongWord);
         }
-        return { prompt: item.question, display: '下面这个说法对吗？\n' + display, correctIndex: isTrue ? 0 : 1, options: ['✅ 正确', '❌ 错误'], type: 'judge' };
+        const prefix = translateText('下面这个说法对吗？');
+        return { prompt: qa.question, display: prefix + '\n' + display, correctIndex: isTrue ? 0 : 1, options: ['✅ 正确', '❌ 错误'], type: 'judge' };
     }
 
     function startQuiz(type) {
@@ -1862,7 +1957,7 @@
         fb.className = 'quiz-feedback show ' + (ok ? 'ok' : 'no');
         fb.innerHTML = '<b class="big-fb">' + (ok ? '🎉 答对了！掌握度 +1 星，+5 XP' : '😅 答错了，已降 1 星，下次会优先练这道题') + '</b>' +
             (q.type === 'fill' ? '正确答案：<b>' + escapeHtml(q.correctText) + '</b><br>' : '') +
-            '知识点：' + escapeHtml(item.question) + '<br>解析：' + escapeHtml((item.answer || '').slice(0, 200));
+            '知识点：' + escapeHtml(qaForLang(item).question) + '<br>解析：' + escapeHtml((qaForLang(item).answer || '').slice(0, 200));
         applyLanguage(fb);
         $('quizSubmitBtn').style.display = 'none';
         $('quizNextBtn').style.display = 'block';

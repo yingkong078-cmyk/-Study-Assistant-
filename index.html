@@ -1287,12 +1287,12 @@
     function systemPrompt() {
         const g = gradeName();
         if (currentLang === 'en') {
-            return 'You are a patient, friendly tutor for a ' + g + ' student. Explain in simple, step-by-step English with reasons and everyday analogies. Keep everything within the ' + g + ' curriculum. Read the image carefully if a problem photo is attached. At the end, add a short summary, common mistakes, and a plain-text glossary of 3-5 key terms in Chinese / English / Vietnamese. Encourage the student warmly. Do not use Markdown tables.';
+            return 'You are a patient, friendly tutor for a ' + g + ' student. Explain in simple, step-by-step English with reasons and everyday analogies. Keep everything within the ' + g + ' curriculum. Read the image carefully if a problem photo is attached. At the end, add a short summary, common mistakes, and a plain-text glossary of 3-5 key terms in Chinese / English / Vietnamese. Encourage the student warmly.\n\nFORMATTING RULES (very important — the audience is a child): Write like a teacher on a blackboard, using PLAIN TEXT ONLY. NEVER use Markdown symbols: no # headings, no **bold**, no *italics*, no backticks, no Markdown tables, no bullet dashes. Write math the way a teacher writes by hand, using everyday symbols such as a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — do NOT use LaTeX commands, backslashes, or \( \) delimiters. Use「Step 1:」「Step 2:」or simple numbering for steps. Keep it lively, warm and inspiring so the child enjoys learning.';
         }
         if (currentLang === 'vi') {
-            return 'Bạn là gia sư kiên nhẫn, thân thiện cho học sinh ' + g + '. Hãy giải thích bằng tiếng Việt dễ hiểu, từng bước có lý do và ví dụ đời thường. Nội dung phải phù hợp chương trình ' + g + '. Nếu có ảnh bài, hãy đọc kỹ trước khi giải. Cuối cùng thêm tóm tắt, lỗi thường gặp và bảng thuật ngữ 3-5 từ bằng tiếng Trung / tiếng Anh / tiếng Việt dưới dạng văn bản thuần. Khuyến khích học sinh nhẹ nhàng. Không dùng bảng Markdown.';
+            return 'Bạn là gia sư kiên nhẫn, thân thiện cho học sinh ' + g + '. Hãy giải thích bằng tiếng Việt dễ hiểu, từng bước có lý do và ví dụ đời thường. Nội dung phải phù hợp chương trình ' + g + '. Nếu có ảnh bài, hãy đọc kỹ trước khi giải. Cuối cùng thêm tóm tắt, lỗi thường gặp và danh sách 3-5 thuật ngữ bằng tiếng Trung / tiếng Anh / tiếng Việt dưới dạng văn bản thuần. Khuyến khích học sinh nhẹ nhàng.\n\nQUY TẮC ĐỊNH DẠNG (rất quan trọng — người đọc là trẻ em): Hãy viết như thầy cô viết trên bảng, CHỈ dùng văn bản thuần. TUYỆT ĐỐI không dùng ký hiệu Markdown: không dùng # cho tiêu đề, không dùng **in đậm**, *in nghiêng*, dấu backtick, bảng Markdown hay dấu gạch đầu dòng. Viết toán như thầy cô viết tay, dùng ký hiệu quen thuộc như a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — KHÔNG dùng lệnh LaTeX, dấu gạch chéo ngược hay \( \). Dùng「Bước 1:」「Bước 2:」hoặc đánh số đơn giản cho các bước. Hãy viết sinh động, ấm áp và truyền cảm hứng để bé thích học.';
         }
-        return '你是一位耐心、亲切的' + g + '家教老师，正在辅导一名' + g + '学生。请用简单易懂的中文分步骤讲解思路和理由，善用生活化比喻，内容符合' + g + '知识范围。如果题目是图片，请仔细读图后再解答。讲解完给出关键知识点总结、易错点提醒，并用纯文本列出 3–5 个关键术语的中文 / English / Tiếng Việt 三语对照。语气温暖鼓励学生。不要使用 Markdown 表格。';
+        return '你是一位耐心、亲切的' + g + '家教老师，正在辅导一名' + g + '学生。请用简单易懂的中文分步骤讲解思路和理由，善用生活化比喻，内容符合' + g + '知识范围。如果题目是图片，请仔细读图后再解答。讲解完给出关键知识点总结、易错点提醒，并用纯文本列出 3–5 个关键术语的中文 / English / Tiếng Việt 三语对照。语气温暖鼓励学生，生动有趣，让孩子愿意学。\n\n【格式要求，非常重要——面向的是孩子】像老师在黑板上板书一样，只用纯文本书写。绝对不要使用任何 Markdown 符号：不要写 # 标题、不要写 **加粗**、*斜体*、反引号 `、Markdown 表格或 - 列表符号。数学式子要像老师手写那样，用孩子熟悉的符号表达，例如 a²、√、∠、△、×、÷、≤、≥、∥、π，不要用 LaTeX 命令、反斜杠或 \\( \\) 定界符。分步骤请用「第一步：」「第二步：」或简单的数字编号。讲解要生动、温暖、有启发性，让孩子觉得有趣、愿意用这个工具。';
     }
     let aiReady = false;
     let aiAbortController = null;
@@ -2054,6 +2054,48 @@
     }
 
     // ---------- 内置 AI 问答 ----------
+    // 把 AI 回复里的 Markdown / LaTeX 标记转成适合孩子阅读的纯文本板书
+    function cleanAiText(raw) {
+        if (!raw) return raw;
+        let s = String(raw);
+        // 1) LaTeX 数学命令 → 孩子熟悉的手写符号
+        const latexMap = {
+            '\\parallel': '∥', '\\perp': '⊥', '\\times': '×', '\\div': '÷',
+            '\\leq': '≤', '\\le': '≤', '\\geq': '≥', '\\ge': '≥',
+            '\\neq': '≠', '\\ne': '≠', '\\approx': '≈', '\\pm': '±',
+            '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\delta': 'δ',
+            '\\theta': 'θ', '\\lambda': 'λ', '\\mu': 'μ', '\\pi': 'π',
+            '\\sigma': 'σ', '\\phi': 'φ', '\\omega': 'ω', '\\epsilon': 'ε',
+            '\\sqrt': '√', '\\angle': '∠', '\\triangle': '△', '\\circ': '°',
+            '\\cdot': '·', '\\infty': '∞', '\\sum': '∑', '\\int': '∫', '\\degree': '°'
+        };
+        for (const k in latexMap) { if (s.indexOf(k) !== -1) s = s.split(k).join(latexMap[k]); }
+        // 分数 \frac{a}{b} → a/b
+        s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2');
+        // 上标下标 ^{2} → ² 、_{1} → ₁
+        const sup = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','x':'ˣ' };
+        const sub = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ' };
+        s = s.replace(/\^\{([^{}]+)\}/g, (m, g) => g.split('').map(c => sup[c] || c).join(''));
+        s = s.replace(/_\{([^{}]+)\}/g, (m, g) => g.split('').map(c => sub[c] || c).join(''));
+        // 裸上标 ^2 → ²（单个字符）
+        s = s.replace(/\^([0-9nx])\b/g, (m, c) => sup[c] || m);
+        s = s.replace(/_([0-9n])\b/g, (m, c) => sub[c] || m);
+        // 2) 去掉 LaTeX 数学定界符：成对的 \(…\) 先去定界，再清理零散的 \( \) \[ \] $$
+        s = s.replace(/\\\(([\s\S]*?)\\\)/g, '$1');
+        s = s.replace(/\\\(|\\\)|\\\[|\\\]|\$\$/g, '');
+        // 3) 加粗 **x** / __x__ → x
+        s = s.replace(/\*\*([\s\S]*?)\*\*/g, '$1').replace(/__([\s\S]*?)__/g, '$1');
+        // 4) 斜体 *x* → x（成对，避免误伤单独的乘号）
+        s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1$2');
+        // 5) 行内代码 `x` 与代码块 ``` → 去掉
+        s = s.replace(/```/g, '').replace(/`([^`\n]+)`/g, '$1');
+        // 6) 行首 Markdown 标题 ### → 去掉井号，保留标题文字
+        s = s.replace(/^[ \t]*#{1,6}[ \t]*/gm, '');
+        // 7) 去掉行首列表符号 "- " / "+ "（数字列表 1. 保留，老师也这么写）
+        s = s.replace(/^[ \t]*[-+][ \t]+/gm, '');
+        return s;
+    }
+
     function appendAiText(text, className) {
         const span = document.createElement('span');
         if (className) span.className = className;
@@ -2201,10 +2243,10 @@
                     if (!piece) continue;
                     if (first) { if (thinking) { thinking.remove(); thinking = null; } first = false; }
                     text += piece;
-                    lastAiAnswer = text;
+                    lastAiAnswer = cleanAiText(text);
                     let live = aiChatBox.querySelector('.ai-live');
                     if (!live) live = appendAiText('', 'ai-live ai-streaming');
-                    live.textContent = text;
+                    live.textContent = lastAiAnswer;
                     aiChatBox.scrollTop = aiChatBox.scrollHeight;
                 }
             }

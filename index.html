@@ -488,9 +488,34 @@
         .ai-chat-card { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); }
         .ai-chat-box {
             background: white; border: 2px solid #ddd6fe; border-radius: 18px;
-            padding: 15px 16px; min-height: 60px; max-height: 320px; overflow-y: auto;
+            padding: 15px 16px; min-height: 60px; max-height: 70vh; overflow-y: auto;
+            resize: vertical;
             font-size: 0.92rem; line-height: 1.7; color: #334155; white-space: pre-wrap;
             word-break: break-word; margin-bottom: 12px;
+        }
+        .ai-chat-box.chat-expanded {
+            position: fixed; top: 5vh; left: 5vw; width: 90vw; height: 90vh;
+            max-height: none; min-height: 0; z-index: 10001; resize: none;
+            padding: 26px 30px; font-size: 1.05rem; line-height: 1.95;
+            box-shadow: 0 22px 70px rgba(76, 29, 149, 0.38);
+            border-color: #8b5cf6; margin-bottom: 0;
+        }
+        .chat-expand-backdrop {
+            display: none; position: fixed; inset: 0; z-index: 10000;
+            background: rgba(30, 20, 60, 0.55);
+        }
+        .chat-expand-backdrop.show { display: block; }
+        .chat-close-btn {
+            display: none; position: fixed; top: calc(5vh + 12px); right: calc(5vw + 12px);
+            z-index: 10002; width: 44px; height: 44px; border: none; border-radius: 50%;
+            background: #8b5cf6; color: #fff; font-size: 1.4rem; font-weight: 800;
+            cursor: pointer; box-shadow: 0 4px 16px rgba(76, 29, 149, 0.45);
+        }
+        .chat-close-btn.show { display: block; }
+        .chat-close-btn:hover { filter: brightness(1.08); }
+        @media (max-width: 640px) {
+            .ai-chat-box.chat-expanded { top: 2vh; left: 2vw; width: 96vw; height: 96vh; padding: 20px 18px; font-size: 1rem; }
+            .chat-close-btn { top: calc(2vh + 10px); right: calc(2vw + 10px); }
         }
         .ai-chat-box .welcome { color: #8b5cf6; font-weight: 700; }
         .ai-chat-box .thinking { color: #a855f7; font-style: italic; }
@@ -521,6 +546,61 @@
         .ai-answer-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
         .ai-status { font-size: 0.8rem; padding: 8px 12px; border-radius: 12px; margin-bottom: 10px; }
         .ai-status.warn { background: #fffbeb; color: #b45309; border: 1.5px solid #fde68a; }
+        .ai-voice-row {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+            margin-top: 8px; padding: 8px 12px; background: #f5f3ff;
+            border-radius: 12px; font-size: 0.8rem; color: #6d28d9; font-weight: 700;
+        }
+        .ai-voice-row select {
+            flex: 1 1 170px; min-width: 120px; max-width: 280px;
+            padding: 6px 8px; border: 1.5px solid #ddd6fe; border-radius: 10px;
+            background: #fff; color: #4c1d95; font-family: inherit; font-size: 0.78rem;
+        }
+        .ai-voice-row input[type="range"] { flex: 0 1 110px; accent-color: #8b5cf6; }
+        .voice-edge-tip {
+            display: block; margin-top: 8px; padding: 8px 12px; border-radius: 10px;
+            background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe;
+            font-size: 0.78rem; line-height: 1.6;
+        }
+        .selection-hint {
+            display: none; margin-top: 8px; padding: 7px 12px; border-radius: 10px;
+            background: #ecfdf5; color: #047857; font-size: 0.8rem; font-weight: 700;
+        }
+        .ai-diagram {
+            margin: 14px 0; padding: 12px; background: #fff;
+            border: 1.5px solid #ddd6fe; border-radius: 14px; text-align: center;
+        }
+        .ai-diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .ai-diagram.drawing { color: #8b5cf6; font-weight: 700; }
+        .ai-anim {
+            margin: 14px 0; padding: 12px; background: #fff;
+            border: 1.5px solid #ddd6fe; border-radius: 14px;
+        }
+        .ai-anim-title { font-weight: 700; color: #5b21b6; margin-bottom: 8px; font-size: 0.9rem; }
+        .ai-anim-stage { background: #faf5ff; border-radius: 12px; padding: 8px; }
+        .ai-anim-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; touch-action: none; }
+        .ai-anim-controls, .ai-anim-actions {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
+        }
+        .ai-anim-controls button, .ai-anim-controls select, .ai-anim-actions button {
+            font-family: inherit; font-size: 0.75rem; padding: 5px 9px;
+            border: 1.5px solid #ddd6fe; border-radius: 9px;
+            background: #f5f3ff; color: #5b21b6; cursor: pointer;
+        }
+        .ai-anim-controls input[type="range"] { flex: 1 1 100px; accent-color: #8b5cf6; }
+        .ai-anim-params { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .ai-anim-param { flex: 1 1 140px; font-size: 0.75rem; color: #5b21b6; }
+        .ai-anim-param label { display: block; margin-bottom: 2px; font-weight: 700; }
+        .ai-anim-param input { width: 100%; accent-color: #8b5cf6; }
+        .ai-anim-challenge {
+            margin-top: 10px; padding: 9px 11px; border-radius: 10px;
+            background: #ecfdf5; color: #065f46; font-size: 0.8rem; line-height: 1.6;
+        }
+        .ai-anim-feedback { margin-top: 6px; font-size: 0.78rem; font-weight: 700; }
+        .ai-anim-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(15,10,35,.55); align-items: center; justify-content: center; padding: 16px; }
+        .ai-anim-modal.show { display: flex; }
+        .ai-anim-modal-inner { background: #fff; border-radius: 18px; max-width: 620px; width: 100%; max-height: 90vh; overflow: auto; padding: 16px; position: relative; }
+        .ai-anim-modal-close { position: absolute; right: 10px; top: 8px; border: none; background: none; font-size: 1.3rem; cursor: pointer; color: #6d28d9; }
 
         /* ---------- 复习闯关 ---------- */
         .review-card { background: linear-gradient(135deg, #fffaf0, #f5f3ff); }
@@ -772,7 +852,8 @@
                             <button data-page-node-id="50AufgijjI7deasSG50ub0" class="chip" data-prompt="请帮我讲解一下这道题的解题思路"><!--pnid:nHxdI3MxAlddAm6rSOl7Mo-->🔍 讲解解题思路</button>
                             <button data-page-node-id="kl6kLyDWj4uT6svkPFCM0h" class="chip" data-prompt="这道题用到了哪些知识点？"><!--pnid:1HIaH9ggN7zBavnNrG2L3f-->📚 用到哪些知识点</button>
                             <button data-page-node-id="yupSrNNoXuY07dNrFojsjc" class="chip" data-prompt="请分步骤详细解答，并说明每一步的理由"><!--pnid:QCtZ3hJKAvu0AInvOaxZU4-->📝 分步骤解答</button>
-                            <button data-page-node-id="wwfdC9gj8mGXfEC4yF6lf8" class="chip" data-prompt="请画图帮我理解这道题：用简单的字符画一幅示意图，把已知条件标在图上，再对照图一步一步讲解，让我看图就能明白解题思路。"><!--pnid:Mtq0tcu8jHtaPG5ayxIEi4--><!--pnid:chipDrawHelp--><!--pnid:NvfrQvTce0xxPQkXcV8ue0-->📐 画图帮我理解</button>
+                            <button data-page-node-id="wwfdC9gj8mGXfEC4yF6lf8" class="chip" data-prompt="请画图帮我理解这道题：画一幅清晰的 SVG 矢量示意图（用 [[SVG]] 和 [[/SVG]] 包起来），把已知条件标在图上，再对照图一步一步讲解，让我看图就能明白解题思路。"><!--pnid:Mtq0tcu8jHtaPG5ayxIEi4--><!--pnid:chipDrawHelp--><!--pnid:NvfrQvTce0xxPQkXcV8ue0-->📐 画图帮我理解</button>
+                            <button data-page-node-id="animChipNode" class="chip" data-prompt="请为这道题做一个可以播放、我还能拖动参数动手试的动画演示。先用短短几句话讲思路，然后按规则输出一个 [[ANIM]] 动画块，不要只画静态图。"><!--pnid:l4h2Io8AYutLlvXRHgkDnX--><!--pnid:chipAnimHelp--><!--pnid:VbaWOhczKI8Y8muKg8uGP7-->🎬 动画演示（可拖动）</button>
                             <button data-page-node-id="simFyIDVRvgARQ7RQqJsdj" class="chip" data-prompt="这道题还有其他解法吗？"><!--pnid:EgCd3aio2hxL4ZEh5s1OYl-->🔄 还有其他解法</button>
                             <button data-page-node-id="ycaYQDyi84K5Y8Ny0HGfiS" class="chip" data-prompt="我哪里做错了？请帮我分析错误原因"><!--pnid:2mAPOKG4UepzeiVKaJDEje-->❌ 我哪里做错了</button>
                             <button data-page-node-id="dJNVggHBLtL5g5bhDPbvJY" class="chip" data-prompt="请出一道类似的题目给我练习"><!--pnid:NiFfpHyZJQtYr1yzcg5fKF-->✏️ 出一道类似题</button>
@@ -790,15 +871,31 @@
                 <div data-page-node-id="xe7a4ky7nYmOQcN1OPxo22" class="ai-chat-box" id="aiChatBox">
                     <span data-page-node-id="v7VJ69IOmq5rRLEYrs8N12" class="welcome"><!--pnid:dgvHZIIgNaO17p91E1BlL5-->👋 你好呀！在上面拍好题目、写好问题后，点下面的「直接问 AI 小老师」，我就会在这里一步一步给你讲明白～</span>
                 </div>
+                <div data-page-node-id="chatBackdropNode" class="chat-expand-backdrop" id="chatBackdrop"></div>
+                <button data-page-node-id="chatCloseBtnNode" class="chat-close-btn" id="chatCloseBtn" title="关闭放大"><!--pnid:abMKcUNMhgz4tO59eY97Nk-->✕</button>
                 <div data-page-node-id="SXgCrmMKH6AEQcFPDpEb0P" class="ai-chat-actions">
                     <button data-page-node-id="ZpldrHzqVohZK0So81VRZV" class="btn-primary" id="askAiBtn" style="flex:1; margin-top:0"><!--pnid:qJmd1JlYZbQB1gmJeYNdQA-->🚀 直接问 AI 小老师</button>
                     <button data-page-node-id="R5fPalnLAVeIsqgpeGFepM" class="mini-btn" id="stopAiBtn" style="display:none"><!--pnid:78Oj1hk29iOxWjH21BBQxq-->⏹ 停止</button>
                     <button data-page-node-id="26DTMuho89JE0ZwMqayzac" class="mini-btn" id="clearChatBtn"><!--pnid:gMmsqvPREzl933lfS5BOB2-->🧹 清空</button>
+                    <button data-page-node-id="expandChatBtnNode" class="mini-btn" id="expandChatBtn"><!--pnid:f2DhA8rJwYxZr0NlS5Y8ZR--><!--pnid:expandChatBtn--><!--pnid:RvrqcxL4WTdiXfT8X46H9p-->⛶ 放大</button>
                 </div>
                 <div data-page-node-id="q3aCCqrd6xu4tHLkXPKxqe" class="ai-answer-toolbar" id="aiAnswerToolbar" style="display:none">
+                    <button data-page-node-id="speakAiBtnNode" class="mini-btn" id="speakAiBtn"><!--pnid:t1ftqAaAARQkRXUtiknKjy--><!--pnid:speakAiBtn--><!--pnid:fuHpsRjqUKXLcNxCvpANC5-->🔊 朗读</button>
+                    <button data-page-node-id="stopSpeakBtnNode" class="mini-btn" id="stopSpeakBtn" style="display:none"><!--pnid:mnyvmjrUuzqcw08ciSw48R--><!--pnid:stopSpeakBtn--><!--pnid:VcWOClPifVnqD3wCWdiueL-->⏹ 停止朗读</button>
+                    <button data-page-node-id="readAllBtnNode" class="mini-btn" id="readAllBtn"><!--pnid:ZWzlFQdkXjHBictj1qEh25--><!--pnid:readAllBtn--><!--pnid:697sqLAZAt0aW7frDeFSY4-->📖 读全文</button>
                     <button data-page-node-id="nnQIFVSTiRNoSQDV3qi8VQ" class="mini-btn" id="saveAiAnswerBtn"><!--pnid:MZ5KHhvK2CAgvPybZAd8aS-->💾 把回答收进宝库</button>
                     <button data-page-node-id="WLYnQg4I4PzlThX9t05Kv1" class="mini-btn" id="copyAiAnswerBtn"><!--pnid:DwkiwJAbPEj2o8RiPcxr7s-->📋 复制回答</button>
                 </div>
+                <div data-page-node-id="voiceRowNode" class="ai-voice-row" id="voiceRow" style="display:none">
+                    <span data-page-node-id="BfoUHki3QwyAcen9sMt3e3"><!--pnid:MEZBQxPL6kSw5IJhVARiH1--><!--pnid:voiceLabel--><!--pnid:SAIXur9i4wSr7BXM941a3t-->🗣️ 朗读声音</span>
+                    <select data-page-node-id="rA0W6UWx6JQn3IGkr743FB" id="voiceSelect" title="选择朗读声音"></select>
+                    <button data-page-node-id="previewVoiceNode" class="mini-btn" id="previewVoiceBtn"><!--pnid:MaljiB4kolH2lypEdKWbTn--><!--pnid:previewVoiceBtn--><!--pnid:Qk7TfLm2Wp9ZnBv3Rs8YdH-->▶️ 试听</button>
+                    <span data-page-node-id="y3SC6PU9KFIX0NMERQmfES"><!--pnid:Zdrx3hpswlQhztd5M46tzc--><!--pnid:rateLabel--><!--pnid:45U7o1TJGM6uhKwj3DRLTX-->🐢 语速</span>
+                    <input data-page-node-id="L4gpoEBpuI8WghADk2Pr8z" id="speechRate" max="1.2" min="0.7" step="0.05" title="调整语速" type="range" value="0.95">
+                    <span data-page-node-id="oLYTBNwXt6nTRQDrWM22RZ" id="rateValue"><!--pnid:wPNb2idhJI8c9YOS13A2Hf-->0.95</span>
+                </div>
+                <div data-page-node-id="selHintNode" class="selection-hint" id="selHint"><!--pnid:YTjLnWc2lp6WJ9NPqkLWAc--><!--pnid:selHintText--><!--pnid:U9FAw3Ef4t0nHKt3iL9VcZ-->✂️ 已从你选中的位置开始朗读，会一直读到结尾（想停随时点「停止朗读」）；点「读全文」则从头朗读全部回答。</div>
+                <div data-page-node-id="edgeTipNode" class="voice-edge-tip" id="edgeTip"><!--pnid:f6sm0mLfaIe4yv8ocxpJTY--><!--pnid:edgeTipText--><!--pnid:liX9dwrsxdofHE5Va8gBds--><!--pnid:Lm3Nk8Qw7Vr2Yt6Bs9XcHdF--><!--pnid:bcbZRmkPJhZopay84kWbiy-->💡 想要像真人一样自然的朗读？请用 Microsoft Edge 浏览器打开本页面（而不是普通预览窗口），在「朗读声音」里选带 ⭐ 的「晓晓 / 云希 Natural」声音，就能听到自然亲切的普通话啦。点「试听」可以先听一句。</div>
                 <div data-page-node-id="0gnsyw04mEnuHGR0SEQQeI" class="hint" style="margin-top:12px"><!--pnid:e9PpAFABg5vy8WPGXkSgMk-->
                     ✨ 这里直接调用你配置的 DeepSeek（deepseek-flash，能看懂题目照片），不用复制到别的网站。回答会一口气"写"出来，点 ⏹ 可以中途停下。觉得讲得好就收进宝库，以后能复习、还能出题考你！
                 </div>
@@ -1033,6 +1130,12 @@
         '📚 用到哪些知识点': ["📚 Which concepts are used", "📚 Dùng kiến thức nào"],
         '📝 分步骤解答': ["📝 Solve step by step", "📝 Giải từng bước"],
         '📐 画图帮我理解': ["📐 Draw it to help me", "📐 Vẽ hình giúp con"],
+        '🎬 动画演示（可拖动）': ["🎬 Animated demo (drag to try)", "🎬 Hoạt hình (kéo thử)"],
+        '请为这道题做一个可以播放、我还能拖动参数动手试的动画演示。先用短短几句话讲思路，然后按规则输出一个 [[ANIM]] 动画块，不要只画静态图。': ["Make a playable animation for this problem that I can drag and change. Explain briefly first, then output one [[ANIM]] block following the format rules. Do not only draw a static picture.", "Hãy tạo một hoạt hình có thể phát và kéo đổi thông số cho bài này. Giải thích ngắn gọn trước, rồi xuất một khối [[ANIM]] theo đúng quy định. Đừng chỉ vẽ hình tĩnh."],
+        '（正在生成动画）': ["(Building animation…)", "(Đang tạo hoạt hình…)"],
+        '（动画生成失败，请看文字讲解）': ["(Animation unavailable, see the text explanation)", "(Không tạo được hoạt hình, xem phần giải thích)"],
+        '（这里有一个动画演示）': ["(See the animation above)", "(Xem hoạt hình ở trên)"],
+        '🎬 再看动画': ["🎬 Replay animation", "🎬 Xem lại hoạt hình"],
         '🔄 还有其他解法': ["🔄 Any other methods", "🔄 Có cách nào khác"],
         '❌ 我哪里做错了': ["❌ Where did I go wrong", "❌ Em sai ở đâu"],
         '✏️ 出一道类似题': ["✏️ Give me a similar problem", "✏️ Ra một bài tương tự"],
@@ -1041,7 +1144,7 @@
         '请帮我讲解一下这道题的解题思路': ["Please explain the approach to this problem.", "Xin hãy giải thích cách làm bài này."],
         '这道题用到了哪些知识点？': ["Which concepts does this problem use?", "Bài này dùng kiến thức gì?"],
         '请分步骤详细解答，并说明每一步的理由': ["Please solve it step by step and explain each step.", "Xin hãy giải chi tiết từng bước và giải thích lý do."],
-        '请画图帮我理解这道题：用简单的字符画一幅示意图，把已知条件标在图上，再对照图一步一步讲解，让我看图就能明白解题思路。': ["Please draw a picture to help me understand: sketch a simple diagram with plain characters, label the known values on it, then explain step by step referring to the picture so I can see the solution.", "Hãy vẽ hình giúp con hiểu bài này: dùng ký tự thường vẽ một sơ đồ đơn giản, ghi các dữ kiện lên hình, rồi giải thích từng bước theo hình để con nhìn vào là hiểu cách làm."],
+        '请画图帮我理解这道题：画一幅清晰的 SVG 矢量示意图（用 [[SVG]] 和 [[/SVG]] 包起来），把已知条件标在图上，再对照图一步一步讲解，让我看图就能明白解题思路。': ["Please draw a clear SVG vector diagram to help me understand (wrap it with [[SVG]] and [[/SVG]]), label the known values on it, then explain step by step referring to the picture so I can see the solution.", "Hãy vẽ một sơ đồ SVG rõ ràng để con hiểu bài này (đặt trong [[SVG]] và [[/SVG]]), ghi các dữ kiện lên hình, rồi giải thích từng bước theo hình để con nhìn vào là hiểu cách làm."],
         '这道题还有其他解法吗？': ["Is there another way to solve this?", "Có cách giải khác cho bài này không?"],
         '我哪里做错了？请帮我分析错误原因': ["Where did I go wrong? Please analyze my mistake.", "Em sai ở đâu? Xin hãy phân tích lỗi sai."],
         '请出一道类似的题目给我练习': ["Please give me a similar problem to practice.", "Xin hãy ra một bài tương tự để em luyện."],
@@ -1055,6 +1158,29 @@
         '🧹 清空': ["🧹 Clear", "🧹 Xóa"],
         '💾 把回答收进宝库': ["💾 Save answer to vault", "💾 Lưu câu trả lời"],
         '📋 复制回答': ["📋 Copy answer", "📋 Chép câu trả lời"],
+        '🔊 朗读': ["🔊 Read aloud", "🔊 Đọc to"],
+        '⏹ 停止朗读': ["⏹ Stop reading", "⏹ Dừng đọc"],
+        '⛶ 放大': ["⛶ Expand", "⛶ Phóng to"],
+        '关闭放大': ["Close expanded view", "Đóng chế độ phóng to"],
+        '还没有可朗读的回答': ["No answer to read yet", "Chưa có câu trả lời để đọc"],
+        '这个浏览器不支持语音朗读，请换用 Chrome 或 Edge 试试': ["This browser does not support reading aloud. Please try Chrome or Edge.", "Trình duyệt này không hỗ trợ đọc to. Hãy thử Chrome hoặc Edge."],
+        '🔊 开始朗读啦，想停就再点一次': ["🔊 Reading aloud now. Tap again to stop.", "🔊 Đang đọc to. Chạm lại để dừng."],
+        '⏹ 已停止朗读': ["⏹ Reading stopped", "⏹ Đã dừng đọc"],
+        '朗读出了一点小问题，请再点一次试试': ["Reading had a small problem. Please try again.", "Đọc to gặp chút vấn đề. Vui lòng thử lại."],
+        '📖 读全文': ["📖 Read all", "📖 Đọc toàn bộ"],
+        '🗣️ 朗读声音': ["🗣️ Voice", "🗣️ Giọng đọc"],
+        '🐢 语速': ["🐢 Speed", "🐢 Tốc độ"],
+        '✂️ 已从你选中的位置开始朗读，会一直读到结尾（想停随时点「停止朗读」）；点「读全文」则从头朗读全部回答。': ["✂️ Reading starts from where you selected and continues to the end (tap Stop reading anytime). Tap Read all to start from the beginning.", "✂️ Việc đọc bắt đầu từ chỗ bạn chọn và tiếp tục đến hết (chạm Dừng đọc bất cứ lúc nào). Chạm Đọc toàn bộ để đọc từ đầu."],
+        '正在朗读选中的文字': ["Reading the selected text", "Đang đọc đoạn đã chọn"],
+        '正在从选中位置朗读到结尾': ["Reading from the selected spot to the end", "Đang đọc từ chỗ đã chọn đến hết"],
+        '▶️ 试听': ["▶️ Preview", "▶️ Nghe thử"],
+        '💡 想要像真人一样自然的朗读？请用 Microsoft Edge 浏览器打开本页面（而不是普通预览窗口），在「朗读声音」里选带 ⭐ 的「晓晓 / 云希 Natural」声音，就能听到自然亲切的普通话啦。点「试听」可以先听一句。': ["💡 Want a natural, human-like voice? Open this page in Microsoft Edge (not a plain preview window), then pick a ⭐ voice like Xiaoxiao / Yunxi Natural in Voice to hear a warm, natural reading. Tap Preview to try a sentence first.", "💡 Muốn giọng đọc tự nhiên như người thật? Hãy mở trang này bằng Microsoft Edge (thay vì cửa sổ xem trước thường), rồi chọn giọng có ⭐ như Xiaoxiao / Yunxi Natural trong Giọng đọc để nghe giọng ấm áp, tự nhiên. Chạm Nghe thử để thử một câu."],
+        '💡 用 Mac 的话，想要自然的朗读只需设置一次：打开「系统设置 → 辅助功能 → 朗读内容 → 系统嗓音 → 管理嗓音」，下载中文的「增强」或「高级」语音（Apple 芯片建议选「高级」），然后重新打开本页面，在「朗读声音」里选带 ⭐ 的 Tingting 声音即可。点「试听」先听一句。': ["💡 On a Mac, getting a natural voice is a one-time setup: open System Settings → Accessibility → Spoken Content → Voices → Manage Voices, download a Chinese Enhanced or Premium voice (Premium is best on Apple silicon), then reopen this page and pick a ⭐ Tingting voice. Tap Preview to try a sentence first.", "💡 Trên Mac, để có giọng đọc tự nhiên chỉ cần thiết lập một lần: mở Cài đặt Hệ thống → Trợ năng → Nội dung nói → Giọng nói → Quản lý giọng nói, tải giọng tiếng Trung Enhanced hoặc Premium (Premium tốt nhất trên chip Apple), rồi mở lại trang này và chọn giọng ⭐ Tingting. Chạm Nghe thử để thử một câu."],
+        '🌐 正在加载可用声音…': ["🌐 Loading available voices…", "🌐 Đang tải các giọng đọc…"],
+        '这个语言暂时没有可用的语音，换用其他语言或浏览器试试': ["No voice available for this language. Try another language or browser.", "Chưa có giọng đọc cho ngôn ngữ này. Thử ngôn ngữ hoặc trình duyệt khác."],
+        '（正在画图）': ["(Drawing…)", "(Đang vẽ…)"],
+        '（图示生成失败，请看文字讲解）': ["(Diagram unavailable, see the text explanation)", "(Không vẽ được hình, hãy xem phần giải thích)"],
+        '（这里有一幅示意图）': ["(See the diagram above)", "(Xem hình minh họa ở trên)"],
         '✨ 这里直接调用你配置的 DeepSeek（deepseek-flash，能看懂题目照片），不用复制到别的网站。回答会一口气"写"出来，点 ⏹ 可以中途停下。觉得讲得好就收进宝库，以后能复习、还能出题考你！': ["✨ This uses your DeepSeek (deepseek-flash, it can read problem photos) right here. Answers stream out live; tap ⏹ to stop anytime. Save good answers to your vault for later review and quizzes!", "✨ Trang này dùng trực tiếp DeepSeek của bạn (deepseek-flash có thể đọc ảnh bài). Câu trả lời hiện dần; chạm ⏹ để dừng bất cứ lúc nào. Lưu câu hay vào kho để ôn và làm bài sau!"],
         '更多 AI（跳到外部网站）': ["More AI (open external sites)", "Thêm AI (mở trang ngoài)"],
         '可选': ["Optional", "Tùy chọn"],
@@ -1263,7 +1389,7 @@
             acceptNode(node) {
                 if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
                 const p = node.parentElement;
-                if (!p || p.closest('script, style, .ai-live, .knowledge-answer, .my-question')) return NodeFilter.FILTER_REJECT;
+                if (!p || p.closest('script, style, .ai-live, .ai-anim, .ai-anim-modal, .knowledge-answer, .my-question, .voice-edge-tip')) return NodeFilter.FILTER_REJECT;
                 return NodeFilter.FILTER_ACCEPT;
             }
         });
@@ -1290,12 +1416,12 @@
     function systemPrompt() {
         const g = gradeName();
         if (currentLang === 'en') {
-            return 'You are a patient, friendly tutor for a ' + g + ' student. Explain in simple, step-by-step English with reasons and everyday analogies. Keep everything within the ' + g + ' curriculum. Read the image carefully if a problem photo is attached. At the end, add a short summary, common mistakes, and a plain-text glossary of 3-5 key terms in Chinese / English / Vietnamese. Encourage the student warmly.\n\nFORMATTING RULES (very important — the audience is a child): Write like a teacher on a blackboard, using PLAIN TEXT ONLY. NEVER use Markdown symbols: no # headings, no **bold**, no *italics*, no backticks, no Markdown tables, no bullet dashes. Write math the way a teacher writes by hand, using everyday symbols such as a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — do NOT use LaTeX commands, backslashes, or \( \) delimiters. Use「Step 1:」「Step 2:」or simple numbering for steps. Keep it lively, warm and inspiring so the child enjoys learning.\n\nDRAWING TO HELP (important): When a problem is easier to understand with a picture (geometry, distance/speed, number lines, fractions, patterns, direction, area), draw a simple sketch the way a teacher does on a blackboard — use plain characters to make a diagram (line segment, number line, rectangle, triangle, axes, direction map), label the known values on it, then explain while referring to it. Use only plain text characters (like ┌─┐ │ ─ ╱ ╲ △ □ ○ ● → ← ↑ ↓, numbers and letters); never use image links or complex graphics. Keep the sketch simple and clear; if the problem does not need a picture, explain in words instead.';
+            return 'You are a patient, friendly tutor for a ' + g + ' student. Explain in simple, step-by-step English with reasons and everyday analogies. Keep everything within the ' + g + ' curriculum. Read the image carefully if a problem photo is attached. At the end, add a short summary, common mistakes, and a plain-text glossary of 3-5 key terms in Chinese / English / Vietnamese. Encourage the student warmly.\n\nFORMATTING RULES (very important — the audience is a child): Write like a teacher on a blackboard, using PLAIN TEXT ONLY. NEVER use Markdown symbols: no # headings, no **bold**, no *italics*, no backticks, no Markdown tables, no bullet dashes. Write math the way a teacher writes by hand, using everyday symbols such as a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — do NOT use LaTeX commands, backslashes, or \( \) delimiters. Use「Step 1:」「Step 2:」or simple numbering for steps. Keep it lively, warm and inspiring so the child enjoys learning.\n\nDRAW A REAL DIAGRAM (important): When a picture helps (geometry, distance/speed, number lines, fractions, patterns, direction, area), draw a clear SVG vector diagram. Put [[SVG]] on its own line, then a complete <svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"> ... </svg>, then [[/SVG]] on its own line. SVG rules: use viewBox=\"0 0 400 240\"; light background; bright strokes (#7c3aed, #2563eb, #e11d48) with stroke-width 2-3; label given values with <text> at font-size 16-20; keep it simple, accurate and helpful; never write JavaScript or <script>. Explain in words before and after the picture. NEVER draw with plain characters (no ASCII art with pipes, slashes, plus or minus signs) — always output a [[SVG]] vector diagram. If no picture is needed, do not write [[SVG]].\n\nINTERACTIVE ANIMATION (important): When the idea is a changing process (two vehicles meeting, a balance equation, adding fractions, area, a sequence of steps, moving on a number line), make a playable, draggable animation instead of only a static picture. Put [[ANIM]] on its own line, then ONE line of JSON, then [[/ANIM]] on its own line. The JSON has exactly five fields: template, title, params, challenge, steps. template must be one of motion / balance / fraction / rectangle / geometry / flow / numberline. Use rectangle for rectangles, sides and perimeter problems; use geometry only for triangle area. NEVER draw a rectangle as a triangle. title is a short title. params contains numbers only, with allowed keys: motion: distance,v1,v2; balance: a,b,x; fraction: a,b,c; rectangle: perimeter,w,target (perimeter, one side, target area; the other side is calculated by the page); geometry: w,h,angle,target; flow: progress; numberline: min,max,point,target. Numbers must look like a real school problem: sides usually 1-30, perimeter 4-100; never use huge values like 220 or 121. challenge must match the parameters of the chosen template. steps has 2-6 short steps. No comments, JavaScript, HTML or extra words inside the JSON. If no process needs showing, keep using [[SVG]].';
         }
         if (currentLang === 'vi') {
-            return 'Bạn là gia sư kiên nhẫn, thân thiện cho học sinh ' + g + '. Hãy giải thích bằng tiếng Việt dễ hiểu, từng bước có lý do và ví dụ đời thường. Nội dung phải phù hợp chương trình ' + g + '. Nếu có ảnh bài, hãy đọc kỹ trước khi giải. Cuối cùng thêm tóm tắt, lỗi thường gặp và danh sách 3-5 thuật ngữ bằng tiếng Trung / tiếng Anh / tiếng Việt dưới dạng văn bản thuần. Khuyến khích học sinh nhẹ nhàng.\n\nQUY TẮC ĐỊNH DẠNG (rất quan trọng — người đọc là trẻ em): Hãy viết như thầy cô viết trên bảng, CHỈ dùng văn bản thuần. TUYỆT ĐỐI không dùng ký hiệu Markdown: không dùng # cho tiêu đề, không dùng **in đậm**, *in nghiêng*, dấu backtick, bảng Markdown hay dấu gạch đầu dòng. Viết toán như thầy cô viết tay, dùng ký hiệu quen thuộc như a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — KHÔNG dùng lệnh LaTeX, dấu gạch chéo ngược hay \( \). Dùng「Bước 1:」「Bước 2:」hoặc đánh số đơn giản cho các bước. Hãy viết sinh động, ấm áp và truyền cảm hứng để bé thích học.\n\nVẼ HÌNH MINH HỌA (quan trọng): Khi bài dễ hiểu hơn có hình (hình học, quãng đường - vận tốc, trục số, phân số, quy luật hình, hướng, diện tích), hãy vẽ một bản phác thảo đơn giản như thầy cô vẽ trên bảng — dùng ký tự thường để tạo sơ đồ (đoạn thẳng, trục số, hình chữ nhật, tam giác, trục tọa độ, sơ đồ hướng), ghi các dữ kiện lên hình rồi giải thích theo hình. Chỉ dùng ký tự văn bản thuần (như ┌─┐ │ ─ ╱ ╲ △ □ ○ ● → ← ↑ ↓, số và chữ cái); không dùng liên kết ảnh hay hình phức tạp. Hình phải đơn giản, rõ ràng; nếu bài không cần vẽ thì giải thích bằng lời.';
+            return 'Bạn là gia sư kiên nhẫn, thân thiện cho học sinh ' + g + '. Hãy giải thích bằng tiếng Việt dễ hiểu, từng bước có lý do và ví dụ đời thường. Nội dung phải phù hợp chương trình ' + g + '. Nếu có ảnh bài, hãy đọc kỹ trước khi giải. Cuối cùng thêm tóm tắt, lỗi thường gặp và danh sách 3-5 thuật ngữ bằng tiếng Trung / tiếng Anh / tiếng Việt dưới dạng văn bản thuần. Khuyến khích học sinh nhẹ nhàng.\n\nQUY TẮC ĐỊNH DẠNG (rất quan trọng — người đọc là trẻ em): Hãy viết như thầy cô viết trên bảng, CHỈ dùng văn bản thuần. TUYỆT ĐỐI không dùng ký hiệu Markdown: không dùng # cho tiêu đề, không dùng **in đậm**, *in nghiêng*, dấu backtick, bảng Markdown hay dấu gạch đầu dòng. Viết toán như thầy cô viết tay, dùng ký hiệu quen thuộc như a², √, ∠, △, ×, ÷, ≤, ≥, ∥, π — KHÔNG dùng lệnh LaTeX, dấu gạch chéo ngược hay \( \). Dùng「Bước 1:」「Bước 2:」hoặc đánh số đơn giản cho các bước. Hãy viết sinh động, ấm áp và truyền cảm hứng để bé thích học.\n\nVẼ HÌNH THẬT (quan trọng): Khi bài dễ hiểu hơn nhờ hình (hình học, quãng đường - vận tốc, trục số, phân số, quy luật, hướng, diện tích), hãy vẽ một sơ đồ SVG rõ ràng. Đặt [[SVG]] trên một dòng riêng, rồi viết đầy đủ <svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"> ... </svg>, rồi [[/SVG]] trên một dòng riêng. Quy tắc SVG: dùng viewBox=\"0 0 400 240\"; nền sáng; nét màu rõ (#7c3aed, #2563eb, #e11d48) với stroke-width 2-3; ghi dữ kiện bằng <text> cỡ chữ 16-20; vẽ đơn giản, đúng và hữu ích; tuyệt đối không viết JavaScript hay <script>. Giải thích bằng lời trước và sau hình. TUYỆT ĐỐI không vẽ bằng ký tự thường (không dùng nghệ thuật ASCII với gạch đứng, gạch chéo, dấu cộng, dấu trừ) — luôn xuất sơ đồ [[SVG]]. Nếu bài không cần hình thì không viết [[SVG]].\n\nHOẠT HÌNH TƯƠNG TÁC (quan trọng): Khi ý cần học là một quá trình thay đổi (hai xe gặp nhau, cân bằng phương trình, cộng phân số, diện tích, các bước, di chuyển trên trục số), hãy tạo hoạt hình có thể phát và kéo thử thay vì chỉ vẽ hình tĩnh. Đặt [[ANIM]] trên một dòng riêng, rồi MỘT dòng JSON, rồi [[/ANIM]] trên dòng riêng. JSON chỉ có năm trường: template, title, params, challenge, steps. template chỉ được chọn một trong motion / balance / fraction / rectangle / geometry / flow / numberline. Dùng rectangle cho hình chữ nhật, cạnh và chu vi; chỉ dùng geometry cho diện tích tam giác. TUYỆT ĐỐI không vẽ hình chữ nhật thành tam giác. title là tiêu đề ngắn. params chỉ chứa số, với các khóa được phép: motion: distance,v1,v2; balance: a,b,x; fraction: a,b,c; rectangle: perimeter,w,target (chu vi, một cạnh, diện tích mục tiêu; cạnh còn lại do trang tự tính); geometry: w,h,angle,target; flow: progress; numberline: min,max,point,target. Số phải hợp lý với bài tiểu học: cạnh thường 1-30, chu vi 4-100; đừng ghi số lớn như 220 hay 121. challenge là một câu ngắn mời bé thay đổi thông số và phải khớp với template đã chọn. steps có 2-6 bước ngắn. Không viết chú thích, JavaScript, HTML hay lời thừa trong JSON. Nếu không cần mô tả quá trình, cứ dùng [[SVG]].';
         }
-        return '你是一位耐心、亲切的' + g + '家教老师，正在辅导一名' + g + '学生。请用简单易懂的中文分步骤讲解思路和理由，善用生活化比喻，内容符合' + g + '知识范围。如果题目是图片，请仔细读图后再解答。讲解完给出关键知识点总结、易错点提醒，并用纯文本列出 3–5 个关键术语的中文 / English / Tiếng Việt 三语对照。语气温暖鼓励学生，生动有趣，让孩子愿意学。\n\n【格式要求，非常重要——面向的是孩子】像老师在黑板上板书一样，只用纯文本书写。绝对不要使用任何 Markdown 符号：不要写 # 标题、不要写 **加粗**、*斜体*、反引号 `、Markdown 表格或 - 列表符号。数学式子要像老师手写那样，用孩子熟悉的符号表达，例如 a²、√、∠、△、×、÷、≤、≥、∥、π，不要用 LaTeX 命令、反斜杠或 \\( \\) 定界符。分步骤请用「第一步：」「第二步：」或简单的数字编号。讲解要生动、温暖、有启发性，让孩子觉得有趣、愿意用这个工具。\n\n【画图辅助，很重要】如果题目适合用图来理解（几何、行程、数轴、分数、图形规律、方位、面积等），请像老师在黑板上画草图那样，用普通字符拼出一幅简单的示意图（线段图、数轴、长方形、三角形、坐标轴、方位图等），并在图上标注已知条件，再对照图讲解。画图要用纯文本字符（如 ┌─┐ │ ─ ╱ ╲ △ □ ○ ● → ← ↑ ↓ 数字和字母），不要画复杂图、不要用图片链接。图要简单清楚、帮助理解就好；如果题目不适合画图，就用文字讲清楚，不必勉强。';
+        return '你是一位耐心、亲切的' + g + '家教老师，正在辅导一名' + g + '学生。请用简单易懂的中文分步骤讲解思路和理由，善用生活化比喻，内容符合' + g + '知识范围。如果题目是图片，请仔细读图后再解答。讲解完给出关键知识点总结、易错点提醒，并用纯文本列出 3–5 个关键术语的中文 / English / Tiếng Việt 三语对照。语气温暖鼓励学生，生动有趣，让孩子愿意学。\n\n【格式要求，非常重要——面向的是孩子】像老师在黑板上板书一样，只用纯文本书写。绝对不要使用任何 Markdown 符号：不要写 # 标题、不要写 **加粗**、*斜体*、反引号 `、Markdown 表格或 - 列表符号。数学式子要像老师手写那样，用孩子熟悉的符号表达，例如 a²、√、∠、△、×、÷、≤、≥、∥、π，不要用 LaTeX 命令、反斜杠或 \\( \\) 定界符。分步骤请用「第一步：」「第二步：」或简单的数字编号。讲解要生动、温暖、有启发性，让孩子觉得有趣、愿意用这个工具。\n\n【画真图，很重要】遇到适合画图的题（几何、行程、数轴、分数、图形规律、方位、面积等），请画一幅清晰的 SVG 矢量示意图，让孩子看图就懂。做法：在讲解中插入一行 [[SVG]]，紧接着写完整的 <svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"> ... </svg> 代码，最后另起一行写 [[/SVG]]。SVG 要求：用 viewBox=\"0 0 400 240\"；白色或浅色背景；图形用醒目颜色（#7c3aed、#2563eb、#e11d48），线宽 2-3；用 <text> 标注已知条件和数字，字号 16-20；只画简单、准确、有帮助的图，不要写 JavaScript 或 <script>。图形前后用文字讲解。绝对不要用竖线、反斜杠、加号、减号等字符拼画示意图（不要字符画），必须输出 [[SVG]] 矢量图。如果题目不需要图，就不用写 [[SVG]] 标记。\n\n【可互动动画，很重要】遇到"会变化的过程"（行程相遇、天平等式、分数相加、图形面积、步骤流程、数轴移动），优先做一个能播放、能拖动的动画，而不是只画静态图。做法：在讲解文字中插入一行 [[ANIM]]，下一行写一行 JSON，再另起一行写 [[/ANIM]]。JSON 只写这五个字段：template、title、params、challenge、steps。template 只能从 motion / balance / fraction / rectangle / geometry / flow / numberline 里选一个。长方形、矩形、周长一定求长宽的问题必须用 rectangle，只有三角形面积才用 geometry，绝不能把长方形画成三角形。title 是不超过 12 字的短标题；params 里只能放数字，允许的键为：motion: distance,v1,v2；balance: a,b,x；fraction: a,b,c；rectangle: perimeter,w,target（周长、其中一条边、目标面积；另一条边由页面自动算出来）；geometry: w,h,angle,target；flow: progress；numberline: min,max,point,target。数值必须符合小学题目：边长一般 1–30，周长一般 4–100，绝对不要填 220、121 这种超大数。challenge 是一句让孩子动手试的话，必须与选中的模板参数一致；steps 是 2-6 个短步骤。不要在 JSON 里写注释、JavaScript、HTML 或多余说明。没有过程需要演示时，继续用 [[SVG]]。';
     }
     let aiReady = false;
     let aiAbortController = null;
@@ -1568,13 +1694,19 @@
             html += '<div class="knowledge-item" data-id="' + escapeHtml(item.id) + '">' +
                 '<div class="knowledge-question"><span>💎 ' + q + '</span><span class="tag">' + dateStr + '</span></div>' +
                 '<div class="knowledge-answer">' + a.replace(/\n/g, '<br>') + '</div>' +
-                '<div class="knowledge-meta"><span>' + label + '</span><span class="mastery-stars">' + stars + '</span><button class="delete-btn" data-id="' + escapeHtml(item.id) + '" title="删除这条知识点">🗑️ 删除</button></div>' +
+                '<div class="knowledge-meta"><span>' + label + '</span><span class="mastery-stars">' + stars + '</span>' + (item.anim ? '<button class="delete-btn open-anim-btn" data-id="' + escapeHtml(item.id) + '" title="🎬 再看动画">🎬 再看动画</button>' : '') + '<button class="delete-btn" data-id="' + escapeHtml(item.id) + '" title="删除这条知识点">🗑️ 删除</button></div>' +
                 '</div>';
         });
         knowledgeListEl.innerHTML = html;
         applyLanguage(knowledgeListEl);
-        knowledgeListEl.querySelectorAll('.delete-btn').forEach(btn => {
+        knowledgeListEl.querySelectorAll('.delete-btn:not(.open-anim-btn)').forEach(btn => {
             btn.addEventListener('click', (e) => deleteKnowledgeItem(e.currentTarget.dataset.id));
+        });
+        knowledgeListEl.querySelectorAll('.open-anim-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const saved = loadKnowledge().find(x => x.id === e.currentTarget.dataset.id);
+                if (saved && saved.anim) openAnimModal(saved.anim);
+            });
         });
         knowledgeListEl.querySelectorAll('.star-btn').forEach(btn => {
             btn.addEventListener('click', (e) => setMastery(e.currentTarget.dataset.id, parseInt(e.currentTarget.dataset.star, 10)));
@@ -1608,6 +1740,7 @@
         if (items.length >= 20) unlockAchievement('save_20');
         // 后台生成三语版本，供英文/越南语界面出题使用（失败不影响中文）
         translateKnowledgeItem(newItem);
+        return newItem;
     }
     function handleSaveWithSmartFill() {
         let question = saveQuestionInput.value.trim();
@@ -2151,6 +2284,703 @@
         return { textCopied, imageCopied };
     }
 
+    // ---------- 语音朗读（优选自然语音 + 选区朗读） ----------
+    let speechUtterance = null;
+    let speechKeepTimer = null;
+    let capturedSelection = '';
+    let capturedSpeechText = '';   // 从选中起点一直到回答结尾的文本
+    const SPEAK_LANGS = { zh: 'zh-CN', en: 'en-US', vi: 'vi-VN' };
+    const VOICE_KEY_PREFIX = 'STUDY_VOICE_V1_';
+    const RATE_KEY = 'STUDY_RATE_V1';
+
+    // 给语音打分：自然/神经语音优先，老式机械音降权
+    function voiceScore(v, wantLang) {
+        if (!v || !v.lang) return -100;
+        const lang = String(v.lang).toLowerCase().replace(/_/g, '-');
+        const name = String(v.name || '').toLowerCase();
+        const want = String(wantLang || '').toLowerCase();
+        let s = 0;
+        if (lang.indexOf(want) === 0) s += 25;
+        else if (lang.slice(0, 2) === want.slice(0, 2)) s += 10;
+        else return -100;
+        const isNatural = /natural|neural|premium|enhanced|online/.test(name);
+        const isAppleGood = /tingting|ting-ting|mei-jia|sin-ji|ting-ting/.test(name);
+        // 自然/神经/在线语音最优
+        if (isNatural) s += 42;
+        // 优质音色名：Edge 晓晓云希、Mac 自带的 Tingting/Mei-Jia、Google、Siri 等
+        if (/xiaoxiao|yunxi|yunyang|xiaoyi|xiaomo|siri|aria|jenny|hoai|namminh|google|tingting|ting-ting|mei-jia|sin-ji/.test(name)) s += 26;
+        // 老式机械音重罚（注意：Mac 的 Tingting 是高质量本地音，不在惩罚名单）
+        if (/huihui|kangkang|yaoyao|lili|hanhan|desktop|microsoft han/.test(name) && !isNatural) s -= 32;
+        // 纯本地且非自然音略降权；但 Mac 的 Tingting/Mei-Jia 等优质本地音豁免
+        if (v.localService && !isNatural && !isAppleGood) s -= 10;
+        return s;
+    }
+    function availableVoices() {
+        try { return (typeof speechSynthesis !== 'undefined' && speechSynthesis.getVoices()) || []; }
+        catch (e) { return []; }
+    }
+    function pickVoice(voices, wantLang) {
+        if (!voices.length) return null;
+        let saved = '';
+        try { saved = localStorage.getItem(VOICE_KEY_PREFIX + currentLang) || ''; } catch (e) {}
+        if (saved) {
+            const hit = voices.find(v => v.voiceURI === saved || v.name === saved);
+            if (hit) return hit;
+        }
+        let best = null, bestScore = -Infinity;
+        voices.forEach(v => { const s = voiceScore(v, wantLang); if (s > bestScore) { bestScore = s; best = v; } });
+        return best;
+    }
+    // 根据设备自动切换语音提示：Mac 显示系统语音设置指引，其它显示 Edge 指引
+    function applyVoiceTip() {
+        const tip = $('edgeTip');
+        if (!tip) return;
+        const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '');
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(ua);
+        const macTip = '💡 用 Mac 的话，想要自然的朗读只需设置一次：打开「系统设置 → 辅助功能 → 朗读内容 → 系统嗓音 → 管理嗓音」，下载中文的「增强」或「高级」语音（Apple 芯片建议选「高级」），然后重新打开本页面，在「朗读声音」里选带 ⭐ 的 Tingting 声音即可。点「试听」先听一句。';
+        const edgeTip = '💡 想要像真人一样自然的朗读？请用 Microsoft Edge 浏览器打开本页面（而不是普通预览窗口），在「朗读声音」里选带 ⭐ 的「晓晓 / 云希 Natural」声音，就能听到自然亲切的普通话啦。点「试听」可以先听一句。';
+        tip.textContent = translateText(isMac ? macTip : edgeTip);
+    }
+
+    function renderVoiceOptions() {
+        const sel = $('voiceSelect');
+        if (!sel) return;
+        const wantLang = SPEAK_LANGS[currentLang] || 'zh-CN';
+        const voices = availableVoices().filter(v => voiceScore(v, wantLang) > -100)
+            .sort((a, b) => voiceScore(b, wantLang) - voiceScore(a, wantLang));
+        const prev = sel.value;
+        sel.innerHTML = '';
+        if (!voices.length) {
+            const opt = document.createElement('option');
+            opt.textContent = translateText('🌐 正在加载可用声音…');
+            sel.appendChild(opt);
+            return;
+        }
+        voices.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v.voiceURI;
+            opt.textContent = v.name + (voiceScore(v, wantLang) >= 30 ? ' ⭐' : '');
+            sel.appendChild(opt);
+        });
+        const chosen = pickVoice(voices, wantLang);
+        if (chosen) sel.value = chosen.voiceURI;
+        else if (prev) sel.value = prev;
+    }
+    function currentRate() {
+        let r = 0.95;
+        try { const saved = localStorage.getItem(RATE_KEY); if (saved) r = parseFloat(saved) || 0.95; } catch (e) {}
+        return r;
+    }
+    function showSelectionHint() {
+        const hint = $('selHint');
+        if (hint) hint.style.display = capturedSelection ? 'block' : 'none';
+    }
+    function captureSelection() {
+        const sel = window.getSelection();
+        let txt = '';
+        try {
+            if (sel && !sel.isCollapsed && sel.toString().trim() && sel.anchorNode && aiChatBox.contains(sel.anchorNode)) {
+                txt = sel.toString().trim();
+                // 选中的位置作为"起点"：从这儿一直读到回答结尾，而不是只读选中的几个字
+                const r = sel.getRangeAt(0).cloneRange();
+                r.setEnd(aiChatBox, aiChatBox.childNodes.length);
+                capturedSpeechText = r.toString().trim();
+            }
+        } catch (e) {}
+        if (!txt) capturedSpeechText = '';
+        capturedSelection = txt;
+        showSelectionHint();
+    }
+    function showSpeakState(speaking) {
+        if ($('speakAiBtn')) $('speakAiBtn').style.display = speaking ? 'none' : '';
+        if ($('stopSpeakBtn')) $('stopSpeakBtn').style.display = speaking ? '' : 'none';
+    }
+
+    function stopSpeech(silent) {
+        if (speechKeepTimer) { clearInterval(speechKeepTimer); speechKeepTimer = null; }
+        if (typeof speechSynthesis !== 'undefined') {
+            try { speechSynthesis.cancel(); } catch (e) {}
+        }
+        speechUtterance = null;
+        showSpeakState(false);
+        if (!silent) showToast('⏹ 已停止朗读', 'success');
+    }
+
+    function speakText(text, note) {
+        if (!text || !text.trim()) { showToast('还没有可朗读的回答', 'warn'); return false; }
+        if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+            showToast('这个浏览器不支持语音朗读，请换用 Chrome 或 Edge 试试', 'warn');
+            return false;
+        }
+        try { speechSynthesis.cancel(); } catch (e) {}
+        const utter = new SpeechSynthesisUtterance(String(text));
+        const wantLang = SPEAK_LANGS[currentLang] || 'zh-CN';
+        utter.lang = wantLang;
+        utter.rate = currentRate();
+        utter.pitch = 1;
+        const voices = availableVoices();
+        const selEl = $('voiceSelect');
+        let chosen = null;
+        if (selEl && selEl.value) chosen = voices.find(v => v.voiceURI === selEl.value) || null;
+        if (!chosen) chosen = pickVoice(voices, wantLang);
+        if (chosen) utter.voice = chosen;
+        speechUtterance = utter;
+        showSpeakState(true);
+        utter.onend = () => {
+            if (speechUtterance !== utter) return;
+            if (speechKeepTimer) { clearInterval(speechKeepTimer); speechKeepTimer = null; }
+            speechUtterance = null;
+            showSpeakState(false);
+        };
+        utter.onerror = (e) => {
+            if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+            stopSpeech(true);
+            showToast('朗读出了一点小问题，请再点一次试试', 'warn');
+        };
+        try { speechSynthesis.speak(utter); }
+        catch (e) {
+            stopSpeech(true);
+            showToast('朗读出了一点小问题，请再点一次试试', 'warn');
+            return false;
+        }
+        // 长文本约 15 秒会自动暂停，定时唤醒
+        speechKeepTimer = setInterval(() => {
+            if (!speechUtterance) return;
+            try { speechSynthesis.pause(); speechSynthesis.resume(); } catch (e) {}
+        }, 5000);
+        showToast(note || '🔊 开始朗读啦，想停就再点一次', 'success');
+        return true;
+    }
+    function toggleSpeak() {
+        if (speechUtterance) { stopSpeech(); return; }
+        const fromSel = !!(capturedSpeechText && capturedSpeechText.trim());
+        speakText(fromSel ? capturedSpeechText : lastAiAnswer,
+                  fromSel ? translateText('正在从选中位置朗读到结尾') : undefined);
+    }
+    function readAllAnswer() {
+        capturedSelection = '';
+        capturedSpeechText = '';
+        showSelectionHint();
+        if (speechUtterance) stopSpeech(true);
+        speakText(lastAiAnswer);
+    }
+
+    // 试听当前选中的声音（用一句简单的示例句，按界面语言）
+    function previewVoice() {
+        if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+            showToast('这个浏览器不支持语音朗读，请换用 Chrome 或 Edge 试试', 'warn');
+            return;
+        }
+        try { speechSynthesis.cancel(); } catch (e) {}
+        if (speechUtterance) { speechUtterance = null; showSpeakState(false); }
+        const demo = currentLang === 'en'
+            ? 'Hello! I am your little teacher. Let us solve this problem together.'
+            : currentLang === 'vi'
+                ? 'Xin chào! Mình là cô giáo nhỏ của bạn. Cùng nhau giải bài này nhé.'
+                : '你好呀！我是你的小老师，我们一起把这道题弄明白吧。';
+        const utter = new SpeechSynthesisUtterance(demo);
+        const wantLang = SPEAK_LANGS[currentLang] || 'zh-CN';
+        utter.lang = wantLang;
+        utter.rate = currentRate();
+        utter.pitch = 1;
+        const voices = availableVoices();
+        const selEl = $('voiceSelect');
+        let chosen = selEl && selEl.value ? voices.find(v => v.voiceURI === selEl.value) : null;
+        if (!chosen) chosen = pickVoice(voices, wantLang);
+        if (chosen) utter.voice = chosen;
+        speechUtterance = utter;
+        showSpeakState(true);
+        utter.onend = () => {
+            if (speechUtterance !== utter) return;
+            speechUtterance = null;
+            showSpeakState(false);
+        };
+        utter.onerror = (e) => {
+            if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+            speechUtterance = null;
+            showSpeakState(false);
+        };
+        try { speechSynthesis.speak(utter); }
+        catch (e) { speechUtterance = null; showSpeakState(false); }
+    }
+
+    // ---------- 放大查看对话框 ----------
+    function setChatExpanded(expanded) {
+        const box = $('aiChatBox');
+        if (!box) return;
+        box.classList.toggle('chat-expanded', expanded);
+        $('chatBackdrop').classList.toggle('show', expanded);
+        $('chatCloseBtn').classList.toggle('show', expanded);
+        if ($('expandChatBtn')) $('expandChatBtn').style.display = expanded ? 'none' : '';
+        document.body.style.overflow = expanded ? 'hidden' : '';
+        if (expanded) box.scrollTop = box.scrollHeight;
+    }
+
+    // ---------- 可播放、可拖动的数学动画 ----------
+    const ANIM_TEXT = {
+        play: ['▶️ 播放', '▶️ Play', '▶️ Chơi'],
+        pause: ['⏸ 暂停', '⏸ Pause', '⏸ Tạm dừng'],
+        replay: ['↻ 重播', '↻ Replay', '↻ Phát lại'],
+        speed: ['速度', 'Speed', 'Tốc độ'],
+        slow: ['0.5x 慢速', '0.5x slow', '0.5x chậm'],
+        normal: ['1x 正常', '1x normal', '1x bình thường'],
+        fast: ['2x 快速', '2x fast', '2x nhanh'],
+        prev: ['上一步', 'Previous', 'Bước trước'],
+        next: ['下一步', 'Next', 'Bước sau'],
+        challenge: ['✋ 你来试一试', '✋ Your turn', '✋ Đến bạn thử'],
+        check: ['✅ 检查一下', '✅ Check', '✅ Kiểm tra'],
+        save: ['💾 收进宝库', '💾 Save to vault', '💾 Cất vào kho'],
+        export: ['🖼️ 导出图片', '🖼️ Export image', '🖼️ Xuất ảnh'],
+        correct: ['太棒了，你做到了！', 'Great job, you did it!', 'Tuyệt vời, con làm được rồi!'],
+        wrong: ['还差一点点，再拖动试试～', 'Almost there, try dragging again~', 'Gần đúng rồi, thử kéo lại nhé~'],
+        animTitle: ['动画演示', 'Animation', 'Hoạt hình'],
+        mySetting: ['我调的设置', 'My settings', 'Cài đặt của con'],
+        challengeLabel: ['动手任务', 'Try this', 'Thử này'],
+        saved: ['🎬 动画已收进宝库，以后可以再打开', '🎬 Animation saved to your vault', '🎬 Đã lưu hoạt hình vào kho'],
+        dragHint: ['拖动滑块，或直接拖图上的圆点', 'Drag the sliders or the dots on the picture', 'Kéo thanh trượt hoặc chấm trên hình'],
+        step1: ['开始', 'Start', 'Bắt đầu'],
+        step2: ['进行中', 'In progress', 'Đang làm'],
+        step3: ['完成', 'Finish', 'Hoàn thành'],
+        distance: ['路程', 'Distance', 'Quãng đường'],
+        v1: ['左车速度', 'Left speed', 'Tốc độ xe trái'],
+        v2: ['右车速度', 'Right speed', 'Tốc độ xe phải'],
+        a: ['左边 a', 'Left a', 'Bên trái a'],
+        b: ['右边 b', 'Right b', 'Bên phải b'],
+        x: ['未知数 x', 'Unknown x', 'Ẩn số x'],
+        c: ['第二个分子', 'Second numerator', 'Tử số thứ hai'],
+        w: ['底边', 'Base', 'Cạnh đáy'],
+        h: ['高', 'Height', 'Chiều cao'],
+        angle: ['旋转角度', 'Rotation', 'Góc xoay'],
+        target: ['目标值', 'Target', 'Mục tiêu'],
+        progress: ['当前步骤', 'Current step', 'Bước hiện tại'],
+        min: ['最小值', 'Minimum', 'Giá trị nhỏ nhất'],
+        max: ['最大值', 'Maximum', 'Giá trị lớn nhất'],
+        point: ['点的位置', 'Point', 'Vị trí điểm'],
+        meetTime: ['相遇时间', 'Meeting time', 'Thời gian gặp nhau'],
+        rectangle: ['长方形', 'Rectangle', 'Hình chữ nhật'],
+        perimeter: ['周长', 'Perimeter', 'Chu vi'],
+        area: ['面积', 'Area', 'Diện tích'],
+        length: ['长', 'Length', 'Chiều dài'],
+        width: ['宽', 'Width', 'Chiều rộng'],
+        fixed: ['周长保持不变', 'Perimeter stays the same', 'Chu vi giữ nguyên']
+    };
+    function at(key) {
+        const row = ANIM_TEXT[key];
+        if (!row) return key;
+        if (currentLang === 'zh') return row[0];
+        const i = LANG_IDX[currentLang];
+        return (i !== undefined && row[i + 1]) || row[0];
+    }
+    const ANIM_SCHEMA = {
+        motion: { distance: [100, 1000, 400, 10], v1: [10, 120, 60, 1], v2: [10, 120, 40, 1] },
+        balance: { a: [1, 20, 8, 1], b: [1, 20, 12, 1], x: [0, 20, 2, 1] },
+        fraction: { a: [1, 9, 1, 1], b: [2, 12, 4, 1], c: [1, 9, 1, 1] },
+        rectangle: { perimeter: [4, 200, 10, 1], w: [1, 99, 3, 1], target: [1, 2500, 6, 1] },
+        geometry: { w: [10, 120, 60, 2], h: [10, 100, 50, 2], angle: [0, 90, 0, 5], target: [10, 5000, 1500, 50] },
+        flow: { progress: [0, 5, 0, 1] },
+        numberline: { min: [-20, 0, -10, 1], max: [1, 40, 10, 1], point: [-20, 40, 0, 1], target: [-20, 40, 5, 1] }
+    };
+    function parseAnim(raw) {
+        if (!raw) return null;
+        let s = String(raw).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+        const start = s.indexOf('{'), end = s.lastIndexOf('}');
+        if (start < 0 || end <= start) return null;
+        let obj;
+        try { obj = JSON.parse(s.slice(start, end + 1)); } catch (e) { return null; }
+        if (!obj || !ANIM_SCHEMA[obj.template]) return null;
+        const hint = [obj.title, obj.challenge].concat(Array.isArray(obj.steps) ? obj.steps : []).join(' ');
+        if (/长方形|矩形|周长|rectangle|perimeter|hình chữ nhật|chu vi/i.test(hint) && obj.template !== 'rectangle') obj.template = 'rectangle';
+        else if (/三角形|triangle|tam giác/i.test(hint) && obj.template === 'rectangle') obj.template = 'geometry';
+        const schema = ANIM_SCHEMA[obj.template];
+        const params = {};
+        for (const k in schema) {
+            const rule = schema[k];
+            let v = Number(obj.params && obj.params[k]);
+            if (!isFinite(v)) v = rule[2];
+            params[k] = Math.max(rule[0], Math.min(rule[1], v));
+        }
+        let steps = Array.isArray(obj.steps) ? obj.steps.slice(0, 6).map(x => String(x).slice(0, 40)) : [];
+        if (obj.template === 'flow' && steps.length < 2) steps = [at('step1'), at('step2'), at('step3')];
+        const spec = {
+            template: obj.template,
+            title: String(obj.title || at('animTitle')).slice(0, 24),
+            params: params,
+            challenge: String(obj.challenge || at('dragHint')).slice(0, 120),
+            steps: steps
+        };
+        clampAnimParams(spec, spec.params);
+        return spec;
+    }
+    function clampAnimParams(spec, p) {
+        const schema = ANIM_SCHEMA[spec.template];
+        for (const k in schema) {
+            const r = schema[k];
+            const v = Number(p[k]);
+            p[k] = Math.max(r[0], Math.min(r[1], isFinite(v) ? v : r[2]));
+        }
+        if (spec.template === 'rectangle') {
+            const half = Math.max(2, p.perimeter / 2);
+            p.w = Math.max(1, Math.min(Math.max(1, Math.floor(half) - 1), Math.round(p.w)));
+            const maxArea = Math.max(1, Math.floor(half * half / 4));
+            p.target = Math.max(1, Math.min(maxArea, Math.round(p.target)));
+        }
+        if (spec.template === 'flow') p.progress = Math.max(0, Math.min(Math.max(1, spec.steps.length - 1), Math.round(p.progress)));
+        if (spec.template === 'fraction') { p.a = Math.min(p.a, p.b); p.c = Math.min(p.c, p.b); }
+        if (spec.template === 'numberline') {
+            if (p.max <= p.min) p.max = p.min + 1;
+            p.point = Math.max(p.min, Math.min(p.max, p.point));
+        }
+    }
+    function animSvg(spec, state) {
+        const p = state.params, esc = escapeHtml;
+        const t = Math.max(0, Math.min(1, state.t));
+        let b = '<rect x="0" y="0" width="400" height="240" rx="14" fill="#ffffff"/>';
+        b += '<text x="200" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#5b21b6">' + esc(spec.title.slice(0, 24)) + '</text>';
+        if (spec.template === 'motion') {
+            const d = p.distance, v1 = p.v1, v2 = p.v2, meet = d / (v1 + v2), s = t * meet;
+            const x1 = 40 + (v1 * s / d) * 320, x2 = 360 - (v2 * s / d) * 320;
+            const mx = 40 + (v1 / (v1 + v2)) * 320;
+            b += '<line x1="40" y1="140" x2="360" y2="140" stroke="#ddd6fe" stroke-width="8" stroke-linecap="round"/>';
+            b += '<line x1="' + mx.toFixed(1) + '" y1="54" x2="' + mx.toFixed(1) + '" y2="164" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>';
+            const car = (x, color) => '<g><rect x="' + x.toFixed(1) + '" y="112" width="42" height="22" rx="6" fill="' + color + '"/><circle cx="' + (x + 11).toFixed(1) + '" cy="135" r="5" fill="#374151"/><circle cx="' + (x + 31).toFixed(1) + '" cy="135" r="5" fill="#374151"/></g>';
+            b += car(x1 - 21, '#7c3aed') + car(x2 - 21, '#2563eb');
+            b += '<text x="60" y="100" font-size="14" fill="#7c3aed">v₁=' + v1 + '</text>';
+            b += '<text x="300" y="100" font-size="14" fill="#2563eb">v₂=' + v2 + '</text>';
+            b += '<text x="200" y="190" text-anchor="middle" font-size="15" fill="#065f46">' + at('distance') + ' ' + d + '，' + at('meetTime') + ' ≈ ' + meet.toFixed(1) + '</text>';
+            b += '<circle data-drag="v1" cx="' + mx.toFixed(1) + '" cy="54" r="10" fill="#e11d48" opacity=".85" style="cursor:grab"/>';
+        } else if (spec.template === 'balance') {
+            const need = p.b - p.a, tilt = Math.max(-13, Math.min(13, (p.x - need) * 1.8));
+            b += '<polygon points="185,190 215,190 200,155" fill="#a78bfa"/>';
+            b += '<g transform="rotate(' + tilt.toFixed(2) + ' 200 108)">';
+            b += '<line x1="70" y1="108" x2="330" y2="108" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>';
+            b += '<line x1="105" y1="108" x2="105" y2="150" stroke="#a78bfa" stroke-width="2"/>';
+            b += '<line x1="295" y1="108" x2="295" y2="150" stroke="#a78bfa" stroke-width="2"/>';
+            b += '<rect x="70" y="150" width="70" height="14" rx="5" fill="#ddd6fe"/>';
+            b += '<rect x="260" y="150" width="70" height="14" rx="5" fill="#ddd6fe"/>';
+            b += '</g>';
+            b += '<text x="105" y="182" text-anchor="middle" font-size="14" fill="#5b21b6">' + (p.a + p.x) + '</text>';
+            b += '<text x="295" y="182" text-anchor="middle" font-size="14" fill="#5b21b6">' + p.b + '</text>';
+            b += '<text x="200" y="58" text-anchor="middle" font-size="14" fill="#065f46">' + p.a + ' + x = ' + p.b + '，x = ' + p.x + '</text>';
+            b += '<line x1="80" y1="214" x2="320" y2="214" stroke="#ddd6fe" stroke-width="5" stroke-linecap="round"/>';
+            b += '<circle data-drag="x" cx="' + (80 + (p.x / 20) * 240).toFixed(1) + '" cy="214" r="10" fill="#16a34a" style="cursor:grab"/>';
+        } else if (spec.template === 'fraction') {
+            const seg = 300 / p.b;
+            const bar = (y, count, color) => {
+                let s = '';
+                for (let i = 0; i < p.b; i++) {
+                    s += '<rect x="' + (50 + i * seg).toFixed(1) + '" y="' + y + '" width="' + (seg - 2).toFixed(1) + '" height="26" rx="4" fill="' + (i < count ? color : '#ede9fe') + '"/>';
+                }
+                return s;
+            };
+            b += bar(60, p.a, '#7c3aed') + bar(112, p.c, '#2563eb') + bar(164, Math.min(p.b, p.a + p.c), '#e11d48');
+            b += '<text x="360" y="80" font-size="13" fill="#7c3aed">' + p.a + '/' + p.b + '</text>';
+            b += '<text x="360" y="132" font-size="13" fill="#2563eb">' + p.c + '/' + p.b + '</text>';
+            b += '<text x="360" y="184" font-size="13" fill="#e11d48">' + (p.a + p.c) + '/' + p.b + '</text>';
+            b += '<circle data-drag="a" cx="' + (50 + p.a * seg).toFixed(1) + '" cy="60" r="9" fill="#7c3aed" style="cursor:grab"/>';
+            b += '<circle data-drag="c" cx="' + (50 + p.c * seg).toFixed(1) + '" cy="112" r="9" fill="#2563eb" style="cursor:grab"/>';
+            b += '<text x="200" y="222" text-anchor="middle" font-size="13" fill="#065f46">' + p.a + '/' + p.b + ' + ' + p.c + '/' + p.b + ' = ' + (p.a + p.c) + '/' + p.b + '</text>';
+        } else if (spec.template === 'rectangle') {
+            const half = Math.max(2, p.perimeter / 2);
+            const maxW = Math.max(1, Math.floor(half) - 1);
+            const w = state.playing ? 1 + Math.min(maxW - 1, Math.floor(t * maxW)) : p.w;
+            const h = half - w;
+            const pxW = Math.max(30, (w / half) * 250), pxH = Math.max(30, (h / half) * 120);
+            const x = 200 - pxW / 2, y = 128 - pxH / 2;
+            b += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + pxW.toFixed(1) + '" height="' + pxH.toFixed(1) + '" rx="4" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>';
+            b += '<text x="200" y="58" text-anchor="middle" font-size="14" fill="#7c3aed">' + at('fixed') + '：' + at('perimeter') + ' ' + p.perimeter + '</text>';
+            b += '<text x="200" y="222" text-anchor="middle" font-size="14" fill="#065f46">' + at('width') + ' ' + w.toFixed(1) + '，' + at('length') + ' ' + h.toFixed(1) + '，' + at('area') + ' ' + (w * h).toFixed(1) + '，' + at('target') + ' ' + p.target + '</text>';
+            b += '<circle data-drag="w" cx="' + (x + pxW).toFixed(1) + '" cy="' + (y + pxH).toFixed(1) + '" r="10" fill="#e11d48" style="cursor:grab"/>';
+        } else if (spec.template === 'geometry') {
+            const w = p.w, h = p.h, ang = p.angle * Math.PI / 180;
+            const cx = 60 + w / 2, cy = 190 - h / 3;
+            const rot = pt => {
+                const dx = pt[0] - cx, dy = pt[1] - cy;
+                return [(cx + dx * Math.cos(ang) - dy * Math.sin(ang)).toFixed(1), (cy + dx * Math.sin(ang) + dy * Math.cos(ang)).toFixed(1)];
+            };
+            const A = rot([60, 190]), B = rot([60 + w, 190]), C = rot([60 + w / 2, 190 - h]);
+            b += '<polygon points="' + A.join(',') + ' ' + B.join(',') + ' ' + C.join(',') + '" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/>';
+            b += '<text x="200" y="225" text-anchor="middle" font-size="14" fill="#065f46">' + at('w') + ' ' + w + ' × ' + at('h') + ' ' + h + ' ÷ 2 = ' + (w * h / 2) + '，' + at('target') + ' ' + p.target + '</text>';
+            b += '<circle data-drag="w" cx="' + B[0] + '" cy="' + B[1] + '" r="10" fill="#7c3aed" style="cursor:grab"/>';
+            b += '<circle data-drag="h" cx="' + C[0] + '" cy="' + C[1] + '" r="10" fill="#e11d48" style="cursor:grab"/>';
+        } else if (spec.template === 'flow') {
+            const n = Math.max(2, spec.steps.length);
+            const active = state.playing ? Math.min(n - 1, Math.floor(t * n)) : Math.max(0, Math.min(n - 1, p.progress));
+            b += '<line x1="55" y1="110" x2="345" y2="110" stroke="#ddd6fe" stroke-width="5" stroke-linecap="round"/>';
+            for (let i = 0; i < n; i++) {
+                const x = 55 + i * (290 / (n - 1)), on = i === active;
+                b += '<circle cx="' + x.toFixed(1) + '" cy="110" r="' + (on ? 22 : 18) + '" fill="' + (on ? '#7c3aed' : '#ede9fe') + '" stroke="#7c3aed" stroke-width="2"/>';
+                b += '<text x="' + x.toFixed(1) + '" y="115" text-anchor="middle" font-size="14" fill="' + (on ? '#ffffff' : '#5b21b6') + '">' + (i + 1) + '</text>';
+                b += '<text x="' + x.toFixed(1) + '" y="158" text-anchor="middle" font-size="12" fill="#5b21b6">' + esc(String(spec.steps[i] || '').slice(0, 8)) + '</text>';
+            }
+            b += '<line x1="55" y1="200" x2="345" y2="200" stroke="#ddd6fe" stroke-width="4" stroke-linecap="round"/>';
+            b += '<circle data-drag="progress" cx="' + (55 + (p.progress / Math.max(1, n - 1)) * 290).toFixed(1) + '" cy="200" r="10" fill="#16a34a" style="cursor:grab"/>';
+            b += '<text x="200" y="225" text-anchor="middle" font-size="13" fill="#065f46">' + at('progress') + ' ' + (active + 1) + '/' + n + '</text>';
+        } else if (spec.template === 'numberline') {
+            const lo = p.min, hi = p.max, xAt = v => 60 + ((v - lo) / (hi - lo)) * 280;
+            b += '<line x1="60" y1="130" x2="340" y2="130" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>';
+            for (let i = 0; i <= 4; i++) {
+                const v = lo + (hi - lo) * i / 4, x = xAt(v);
+                b += '<line x1="' + x.toFixed(1) + '" y1="124" x2="' + x.toFixed(1) + '" y2="138" stroke="#7c3aed" stroke-width="2"/>';
+                b += '<text x="' + x.toFixed(1) + '" y="158" text-anchor="middle" font-size="12" fill="#5b21b6">' + Math.round(v) + '</text>';
+            }
+            const pv = state.playing ? lo + (p.point - lo) * t : p.point;
+            b += '<circle cx="' + xAt(pv).toFixed(1) + '" cy="130" r="11" fill="' + (state.playing ? '#f59e0b' : '#e11d48') + '" opacity=".9"/>';
+            b += '<line x1="' + xAt(p.point).toFixed(1) + '" y1="145" x2="' + xAt(p.point).toFixed(1) + '" y2="185" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 4"/>';
+            b += '<circle data-drag="point" cx="' + xAt(p.point).toFixed(1) + '" cy="195" r="10" fill="#e11d48" style="cursor:grab"/>';
+            b += '<text x="200" y="225" text-anchor="middle" font-size="14" fill="#065f46">' + at('point') + ' = ' + p.point + '，' + at('target') + ' = ' + p.target + '</text>';
+        }
+        return '<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:540px;display:block;margin:0 auto">' + b + '</svg>';
+    }
+    function animDragValue(template, key, x, y, p, n) {
+        if (template === 'motion') {
+            const ratio = Math.max(0.05, Math.min(0.95, (x - 40) / 320));
+            return Math.round(p.v2 * ratio / (1 - ratio));
+        }
+        if (template === 'rectangle') return Math.round(Math.max(0, 2 * (x - 200)) / 250 * Math.max(2, p.perimeter / 2));
+        if (template === 'balance') return Math.round((x - 80) / 240 * 20);
+        if (template === 'fraction') return Math.round((x - 50) / 300 * p.b);
+        if (template === 'geometry' && key === 'w') return Math.round(x - 60);
+        if (template === 'geometry' && key === 'h') return Math.round(190 - y);
+        if (template === 'flow') return Math.round((x - 55) / 290 * Math.max(1, n - 1));
+        if (template === 'numberline') return Math.round(p.min + (x - 60) / 280 * (p.max - p.min));
+        return p[key];
+    }
+    function animCheck(spec, state) {
+        const p = state.params, t = spec.template;
+        const result = (ok, msg) => ({ ok: ok, msg: msg });
+        if (t === 'balance') {
+            const need = p.b - p.a, ok = Math.abs(p.x - need) < 0.5;
+            return result(ok, ok ? at('correct') : at('wrong') + '（x = ' + need + '）');
+        }
+        if (t === 'fraction') {
+            const ok = p.a + p.c === p.b;
+            return result(ok, ok ? at('correct') : at('wrong') + '（' + at('target') + ' = ' + p.b + '）');
+        }
+        if (t === 'rectangle') {
+            const half = Math.max(2, p.perimeter / 2), area = p.w * (half - p.w);
+            const ok = Math.abs(area - p.target) < 1;
+            return result(ok, ok ? at('correct') : at('wrong') + '（' + at('target') + ' ' + p.target + '）');
+        }
+        if (t === 'geometry') {
+            const area = p.w * p.h / 2, ok = Math.abs(area - p.target) < 1;
+            return result(ok, ok ? at('correct') : at('wrong') + '（' + at('target') + ' = ' + p.target + '）');
+        }
+        if (t === 'numberline') {
+            const ok = p.point === p.target;
+            return result(ok, ok ? at('correct') : at('wrong') + '（' + at('target') + ' = ' + p.target + '）');
+        }
+        if (t === 'motion') {
+            return result(true, at('distance') + ' ' + p.distance + ' ÷ (' + p.v1 + ' + ' + p.v2 + ') ≈ ' + (p.distance / (p.v1 + p.v2)).toFixed(1));
+        }
+        const ok = p.progress >= spec.steps.length - 1;
+        return result(ok, ok ? at('correct') : at('wrong'));
+    }
+    let animMounts = [];
+    function createAnimPlayer(root, spec, savedState) {
+        const state = savedState || { params: Object.assign({}, spec.params), t: 0, playing: false, speed: 1 };
+        const mount = { root: root, spec: spec, state: state, raf: 0, rebuild: null, destroy: null };
+        animMounts.push(mount);
+        mount.destroy = function () { if (mount.raf) cancelAnimationFrame(mount.raf); mount.raf = 0; };
+        mount.rebuild = function () {
+            mount.destroy();
+            root.innerHTML = '';
+            const wrap = document.createElement('div');
+            wrap.className = 'ai-anim';
+            wrap.innerHTML =
+                '<div class="ai-anim-title">🎬 ' + escapeHtml(spec.title || at('animTitle')) + '</div>' +
+                '<div class="ai-anim-stage"></div>' +
+                '<div class="ai-anim-controls">' +
+                    '<button data-act="toggle"></button>' +
+                    '<button data-act="replay">' + at('replay') + '</button>' +
+                    '<select data-act="speed"><option value="0.5">' + at('slow') + '</option><option value="1">' + at('normal') + '</option><option value="2">' + at('fast') + '</option></select>' +
+                    '<input type="range" data-act="progress" min="0" max="100" value="0">' +
+                    '<button data-act="prev">' + at('prev') + '</button>' +
+                    '<button data-act="next">' + at('next') + '</button>' +
+                '</div>' +
+                '<div class="ai-anim-params"></div>' +
+                '<div class="ai-anim-challenge">' + at('challenge') + '：' + escapeHtml(spec.challenge || at('dragHint')) + '</div>' +
+                '<div class="ai-anim-actions">' +
+                    '<button data-act="check">' + at('check') + '</button>' +
+                    '<button data-act="save">' + at('save') + '</button>' +
+                    '<button data-act="export">' + at('export') + '</button>' +
+                '</div>' +
+                '<div class="ai-anim-feedback"></div>';
+            root.appendChild(wrap);
+            const stage = wrap.querySelector('.ai-anim-stage');
+            const paramsBox = wrap.querySelector('.ai-anim-params');
+            const toggleBtn = wrap.querySelector('[data-act="toggle"]');
+            const progressInput = wrap.querySelector('[data-act="progress"]');
+            const speedSel = wrap.querySelector('[data-act="speed"]');
+            const feedback = wrap.querySelector('.ai-anim-feedback');
+            speedSel.value = String(state.speed);
+            const sliders = {};
+            const schema = ANIM_SCHEMA[spec.template];
+            for (const key in schema) {
+                const r = schema[key];
+                const max = (spec.template === 'flow' && key === 'progress') ? Math.max(1, spec.steps.length - 1) : r[1];
+                const box = document.createElement('div');
+                box.className = 'ai-anim-param';
+                box.innerHTML = '<label>' + at(key) + ' <span data-val></span></label><input type="range" min="' + r[0] + '" max="' + max + '" step="' + r[3] + '" value="' + state.params[key] + '">';
+                paramsBox.appendChild(box);
+                const input = box.querySelector('input'), val = box.querySelector('[data-val]');
+                sliders[key] = { input: input, val: val };
+                val.textContent = state.params[key];
+                input.addEventListener('input', () => {
+                    state.params[key] = Number(input.value);
+                    clampAnimParams(spec, state.params);
+                    val.textContent = state.params[key];
+                    draw();
+                });
+            }
+            function syncSliders() {
+                for (const key in sliders) { sliders[key].input.value = state.params[key]; sliders[key].val.textContent = state.params[key]; }
+            }
+            function draw() {
+                stage.innerHTML = animSvg(spec, state);
+                progressInput.value = Math.round(state.t * 100);
+                toggleBtn.textContent = state.playing ? at('pause') : at('play');
+            }
+            let last = 0;
+            function loop(ts) {
+                if (!state.playing) return;
+                if (!last) last = ts;
+                state.t += (ts - last) / (4200 / state.speed);
+                last = ts;
+                if (state.t >= 1) state.t = 0;
+                draw();
+                mount.raf = requestAnimationFrame(loop);
+            }
+            function play() {
+                if (state.playing) return;
+                state.playing = true; last = 0;
+                mount.raf = requestAnimationFrame(loop);
+                draw();
+            }
+            function pause() {
+                state.playing = false;
+                if (mount.raf) cancelAnimationFrame(mount.raf);
+                mount.raf = 0; draw();
+            }
+            toggleBtn.addEventListener('click', () => state.playing ? pause() : play());
+            wrap.querySelector('[data-act="replay"]').addEventListener('click', () => { state.t = 0; play(); });
+            speedSel.addEventListener('change', () => { state.speed = Number(speedSel.value) || 1; if (state.playing) { pause(); play(); } });
+            progressInput.addEventListener('input', () => { pause(); state.t = Number(progressInput.value) / 100; draw(); });
+            wrap.querySelector('[data-act="prev"]').addEventListener('click', () => { pause(); state.t = Math.max(0, state.t - 0.25); draw(); });
+            wrap.querySelector('[data-act="next"]').addEventListener('click', () => { pause(); state.t = Math.min(1, state.t + 0.25); draw(); });
+            wrap.querySelector('[data-act="check"]').addEventListener('click', () => {
+                const r = animCheck(spec, state);
+                feedback.textContent = r.msg;
+                feedback.style.color = r.ok ? '#059669' : '#d97706';
+            });
+            wrap.querySelector('[data-act="save"]').addEventListener('click', () => saveAnimWork(spec, state));
+            wrap.querySelector('[data-act="export"]').addEventListener('click', () => exportAnimImage(stage.querySelector('svg'), spec.title));
+            stage.addEventListener('pointerdown', e => {
+                const handle = e.target.closest && e.target.closest('[data-drag]');
+                if (!handle) return;
+                e.preventDefault();
+                pause();
+                const key = handle.getAttribute('data-drag');
+                try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+                const move = ev => {
+                    const svg = stage.querySelector('svg');
+                    if (!svg) return;
+                    const rect = svg.getBoundingClientRect();
+                    if (!rect.width) return;
+                    const x = 400 * (ev.clientX - rect.left) / rect.width;
+                    const y = 240 * (ev.clientY - rect.top) / rect.height;
+                    state.params[key] = animDragValue(spec.template, key, x, y, state.params, spec.steps.length);
+                    clampAnimParams(spec, state.params);
+                    syncSliders(); draw();
+                };
+                const up = () => {
+                    stage.removeEventListener('pointermove', move);
+                    stage.removeEventListener('pointerup', up);
+                    stage.removeEventListener('pointercancel', up);
+                };
+                stage.addEventListener('pointermove', move);
+                stage.addEventListener('pointerup', up);
+                stage.addEventListener('pointercancel', up);
+            });
+            draw();
+        };
+        mount.rebuild();
+        return mount;
+    }
+    function disposeAnimMountsIn(root) {
+        if (!root) return;
+        animMounts.slice().forEach(m => {
+            if (root.contains(m.root) || m.root === root) { m.destroy(); animMounts = animMounts.filter(x => x !== m); }
+        });
+    }
+    function refreshAnimations() {
+        animMounts.slice().forEach(m => {
+            if (!m.root.isConnected) { m.destroy(); animMounts = animMounts.filter(x => x !== m); }
+            else m.rebuild();
+        });
+    }
+    function saveAnimWork(spec, state) {
+        const title = String(spec.title || at('animTitle')).slice(0, 60);
+        const lines = (spec.steps || []).map(s => '• ' + s);
+        const setting = Object.keys(state.params).map(k => at(k) + '=' + state.params[k]).join('，');
+        const answer = lines.join('\n') + '\n' + at('challengeLabel') + '：' + (spec.challenge || '') + '\n' + at('mySetting') + '：' + setting;
+        const item = addKnowledge(title, answer);
+        if (item) {
+            item.anim = { template: spec.template, title: spec.title, params: Object.assign({}, state.params), challenge: spec.challenge, steps: spec.steps.slice() };
+            saveKnowledgeToStorage(loadKnowledge());
+            renderKnowledgeList();
+        }
+        showToast(at('saved'), 'success');
+    }
+    function exportAnimImage(svgEl, title) {
+        if (!svgEl) return;
+        try {
+            const clone = svgEl.cloneNode(true);
+            clone.querySelectorAll('[data-drag]').forEach(n => n.remove());
+            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            const text = new XMLSerializer().serializeToString(clone);
+            const name = String(title || at('animTitle')).replace(/[\\/:*?"<>|]/g, '_').slice(0, 40);
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 800; canvas.height = 480;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 800, 480);
+                    ctx.drawImage(img, 0, 0, 800, 480);
+                    const a = document.createElement('a');
+                    a.download = name + '.png'; a.href = canvas.toDataURL('image/png'); a.click();
+                } catch (e) { downloadFile(text, name + '.svg', 'image/svg+xml'); }
+            };
+            img.onerror = () => downloadFile(text, name + '.svg', 'image/svg+xml');
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text);
+        } catch (e) { showToast('🖼️ 导出失败，可以截图保存', 'warn'); }
+    }
+    function openAnimModal(spec) {
+        let modal = document.getElementById('animModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.className = 'ai-anim-modal';
+            modal.id = 'animModal';
+            modal.innerHTML = '<div class="ai-anim-modal-inner"><button class="ai-anim-modal-close">✕</button><div id="animModalBody"></div></div>';
+            document.body.appendChild(modal);
+            modal.addEventListener('click', e => {
+                if (e.target === modal || e.target.classList.contains('ai-anim-modal-close')) closeAnimModal();
+            });
+        }
+        const body = modal.querySelector('#animModalBody');
+        body.innerHTML = '';
+        modal.classList.add('show');
+        createAnimPlayer(body, spec);
+    }
+    function closeAnimModal() {
+        const modal = document.getElementById('animModal');
+        if (!modal) return;
+        animMounts.slice().forEach(m => {
+            if (modal.contains(m.root)) { m.destroy(); animMounts = animMounts.filter(x => x !== m); }
+        });
+        modal.classList.remove('show');
+    }
+
     // ---------- 内置 AI 问答 ----------
     // 把 AI 回复里的 Markdown / LaTeX 标记转成适合孩子阅读的纯文本板书
     function cleanAiText(raw) {
@@ -2192,6 +3022,87 @@
         // 7) 去掉行首列表符号 "- " / "+ "（数字列表 1. 保留，老师也这么写）
         s = s.replace(/^[ \t]*[-+][ \t]+/gm, '');
         return s;
+    }
+
+    // 把 AI 输出的 [[SVG]] ... [[/SVG]] 指令清洗并渲染成真正的矢量图
+    function sanitizeSvg(raw) {
+        if (!raw) return null;
+        let s = String(raw).trim();
+        s = s.replace(/^```(?:svg|xml|html)?\s*/i, '').replace(/```\s*$/, '').trim();
+        const start = s.indexOf('<svg');
+        const end = s.lastIndexOf('</svg>');
+        if (start === -1 || end === -1 || end < start) return null;
+        s = s.slice(start, end + 6);
+        if (s.length > 24000) return null;
+        if (/<script|javascript:|on[a-z]+\s*=|foreignObject|<iframe|<image\b/i.test(s)) return null;
+        if (!/xmlns\s*=/i.test(s)) s = s.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+        if (!/viewBox\s*=/i.test(s)) {
+            const w = (s.match(/width="(\d+)"/) || [])[1] || 400;
+            const h = (s.match(/height="(\d+)"/) || [])[1] || 240;
+            s = s.replace(/<svg/i, '<svg viewBox="0 0 ' + w + ' ' + h + '"');
+        }
+        s = s.replace(/<svg([^>]*)>/i, (m, attrs) => {
+            const a = attrs.replace(/\s(width|height)\s*=\s*["'][^"']*["']/gi, '');
+            return '<svg' + a + ' style="width:100%;height:auto;max-width:540px;display:block;margin:0 auto">';
+        });
+        return s;
+    }
+
+    // 流式渲染：文字纯文本，SVG 出图，ANIM 出可播放可拖动的动画；lastAiAnswer 始终是纯文本副本
+    function renderAiAnswerInto(live, raw) {
+        const re = /\[\[(SVG|ANIM)\]\]([\s\S]*?)\[\[\/\1\]\]/g;
+        const blocks = [];
+        let m, last = 0, hasDiagram = false;
+        while ((m = re.exec(raw)) !== null) {
+            if (m.index > last) blocks.push({ type: 'text', value: raw.slice(last, m.index) });
+            blocks.push({ type: m[1].toLowerCase(), value: m[2] });
+            hasDiagram = true;
+            last = re.lastIndex;
+        }
+        let tail = raw.slice(last);
+        let cut = -1;
+        ['[[SVG]]', '[[ANIM]]'].forEach(tag => {
+            const i = tail.lastIndexOf(tag);
+            if (i !== -1 && (cut === -1 || i > cut)) cut = i;
+        });
+        if (cut !== -1) tail = tail.slice(0, cut); // 未闭合的指令先不显示
+        if (tail) blocks.push({ type: 'text', value: tail });
+
+        disposeAnimMountsIn(live);
+        live.innerHTML = '';
+        let plain = '';
+        blocks.forEach(b => {
+            if (b.type === 'svg') {
+                const wrap = document.createElement('div');
+                wrap.className = 'ai-diagram';
+                const svg = sanitizeSvg(b.value);
+                if (svg) wrap.innerHTML = svg;
+                else wrap.textContent = translateText('（图示生成失败，请看文字讲解）');
+                live.appendChild(wrap);
+                plain += '\n' + translateText('（这里有一幅示意图）') + '\n';
+            } else if (b.type === 'anim') {
+                const wrap = document.createElement('div');
+                const spec = parseAnim(b.value);
+                if (spec) {
+                    createAnimPlayer(wrap, spec);
+                    plain += '\n' + translateText('（这里有一个动画演示）') + '\n';
+                } else {
+                    wrap.className = 'ai-diagram drawing';
+                    wrap.textContent = translateText('（动画生成失败，请看文字讲解）');
+                }
+                live.appendChild(wrap);
+            } else {
+                const t = cleanAiText(b.value);
+                plain += t;
+                if (t) {
+                    const node = document.createElement('span');
+                    node.textContent = t;
+                    live.appendChild(node);
+                }
+            }
+        });
+        lastAiAnswer = plain.trim();
+        return hasDiagram;
     }
 
     function appendAiText(text, className) {
@@ -2236,6 +3147,9 @@
         $('askAiBtn').disabled = true;
         $('stopAiBtn').style.display = 'none';
         $('aiAnswerToolbar').style.display = 'none';
+            $('voiceRow').style.display = 'none';
+            capturedSelection = ''; capturedSpeechText = ''; showSelectionHint();
+        if (speechUtterance) stopSpeech(true);
         lastAiAnswer = '';
         let thinking = null;
 
@@ -2249,6 +3163,7 @@
 
         lastAiQuestion = question || '请帮我看看这道题怎么做？';
         const qDisplay = (hasPhotos ? '📸 [题目图片] ' : '') + lastAiQuestion;
+        disposeAnimMountsIn(aiChatBox);
         aiChatBox.innerHTML = '';
         appendAiText('🙋 我的问题：' + qDisplay + '\n\n', 'my-question');
 
@@ -2341,10 +3256,9 @@
                     if (!piece) continue;
                     if (first) { if (thinking) { thinking.remove(); thinking = null; } first = false; }
                     text += piece;
-                    lastAiAnswer = cleanAiText(text);
                     let live = aiChatBox.querySelector('.ai-live');
                     if (!live) live = appendAiText('', 'ai-live ai-streaming');
-                    live.textContent = lastAiAnswer;
+                    renderAiAnswerInto(live, text);
                     aiChatBox.scrollTop = aiChatBox.scrollHeight;
                 }
             }
@@ -2362,6 +3276,8 @@
                         const live = aiChatBox.querySelector('.ai-live');
                         if (live) live.classList.remove('ai-streaming');
                         $('aiAnswerToolbar').style.display = 'flex';
+                        $('voiceRow').style.display = 'flex';
+                        renderVoiceOptions();
                         const stats = loadStats();
                         stats.asks = (stats.asks || 0) + 1;
                         saveStats(stats);
@@ -2378,6 +3294,8 @@
                         if (lastAiAnswer) appendAiText('\n\n（已停止）', '');
                         else appendAiText('（已停止）', '');
                         if (lastAiAnswer.trim()) $('aiAnswerToolbar').style.display = 'flex';
+                        $('voiceRow').style.display = 'flex';
+                        renderVoiceOptions();
                         return;
                     }
                     const c = (e && e.error && String(e.error.code)) || '';
@@ -2386,6 +3304,7 @@
                         lastAiAnswer = '';
                         showThinking('🔄 没连稳，正在自动重试（第 ' + (attempt + 1) + ' 次）');
                         await sleep(900 * (attempt + 1));
+                        disposeAnimMountsIn(aiChatBox);
                         aiChatBox.innerHTML = '';
                         appendAiText('🙋 我的问题：' + qDisplay + '\n\n', 'my-question');
                         continue;
@@ -2393,6 +3312,8 @@
                     if (thinking) { thinking.remove(); thinking = null; }
                     showAiError(e);
                     if (lastAiAnswer.trim()) $('aiAnswerToolbar').style.display = 'flex';
+                        $('voiceRow').style.display = 'flex';
+                        renderVoiceOptions();
                     return;
                 }
             }
@@ -2498,11 +3419,15 @@
         if (LANGS.indexOf(selected) === -1) return;
         currentLang = selected;
         try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+        if (speechUtterance) stopSpeech(true);
         applyLanguage(document.body);
+        applyVoiceTip();
         renderLang();
         renderHUD();
         renderKnowledgeList();
         updateReviewStats();
+        renderVoiceOptions();
+        refreshAnimations();
         showToast('🎒 已切换语言：' + selected + '，界面和 AI 讲解都会跟着变～', 'success');
     }
 
@@ -2514,6 +3439,7 @@
         } catch (e) {}
 
         applyLanguage(document.body);
+        applyVoiceTip();
         renderLang();
         renderHUD();
         renderGrade();
@@ -2524,11 +3450,44 @@
 
         $('askAiBtn').addEventListener('click', askBuiltInAI);
         $('stopAiBtn').addEventListener('click', () => { if (aiAbortController) aiAbortController.abort(); });
+        $('speakAiBtn').addEventListener('click', toggleSpeak);
+        $('speechRate').value = currentRate();
+        $('rateValue').textContent = currentRate().toFixed(2);
+        $('stopSpeakBtn').addEventListener('click', () => stopSpeech());
+        $('readAllBtn').addEventListener('click', readAllAnswer);
+        $('previewVoiceBtn').addEventListener('click', previewVoice);
+        aiChatBox.addEventListener('mouseup', () => setTimeout(captureSelection, 10));
+        aiChatBox.addEventListener('touchend', () => setTimeout(captureSelection, 50));
+        $('voiceSelect').addEventListener('change', (e) => {
+            try { localStorage.setItem(VOICE_KEY_PREFIX + currentLang, e.target.value); } catch (err) {}
+            if (speechUtterance) stopSpeech(true);
+        });
+        $('speechRate').addEventListener('input', (e) => {
+            const r = parseFloat(e.target.value) || 0.95;
+            $('rateValue').textContent = r.toFixed(2);
+            try { localStorage.setItem(RATE_KEY, String(r)); } catch (err) {}
+        });
+        if (typeof speechSynthesis !== 'undefined') {
+            try { speechSynthesis.addEventListener('voiceschanged', renderVoiceOptions); } catch (err) {}
+            setTimeout(renderVoiceOptions, 200);
+            setTimeout(renderVoiceOptions, 1200);
+        }
+        $('expandChatBtn').addEventListener('click', () => setChatExpanded(true));
+        $('chatCloseBtn').addEventListener('click', () => setChatExpanded(false));
+        $('chatBackdrop').addEventListener('click', () => setChatExpanded(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && $('aiChatBox').classList.contains('chat-expanded')) setChatExpanded(false);
+        });
+        window.addEventListener('beforeunload', () => { if (speechUtterance) stopSpeech(true); });
         $('clearChatBtn').addEventListener('click', () => {
+            if (speechUtterance) stopSpeech(true);
+            disposeAnimMountsIn(aiChatBox);
             aiChatBox.innerHTML = '<span class="welcome">👋 已清空，写好新问题再问我吧～</span>';
             applyLanguage(aiChatBox);
             lastAiAnswer = '';
             $('aiAnswerToolbar').style.display = 'none';
+            $('voiceRow').style.display = 'none';
+            capturedSelection = ''; capturedSpeechText = ''; showSelectionHint();
         });
         $('saveAiAnswerBtn').addEventListener('click', () => {
             if (!lastAiAnswer.trim()) { showToast('还没有可保存的回答', 'warn'); return; }
